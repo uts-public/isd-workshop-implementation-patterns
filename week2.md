@@ -1,0 +1,114 @@
+# Client-Server Web Architecture
+
+## The Client-Server Architecuture
+
+### Illustration
+```mermaid
+flowchart LR
+    Client["Client (Browser/Frontend)"]
+    Server["Server (Backend/API)"]
+    Database["Database"]
+
+    Client -- "HTTP/HTTPS Requests" --> Server
+    Server -- "HTTP/HTTPS Responses" --> Client
+
+    Server -- "Database Queries" --> Database
+    Database -- "Query Results" --> Server
+```
+
+### Explanation
+
+> A Full-Stack Application
+- Client (Frontend)
+    * Runs in the browser or client application.
+    * Responsible for rendering the user interface, capturing user input, sending requests to the server, and displaying responses from the server.
+    * Doesn't contain business logic or access the database directly.
+- Server (Backend)
+    * Handles application logic.
+    * Responsible for defining API endpoints (routes), validating user input, enforcing authentication and authorization, implementing business rules, and coordinating data access, etc. 
+- Database
+    * The database stores and manages the application's persistent data.
+    * Examples include SQLite, PostgreSQL, MySQL.
+    * Responsible for storing application data, enforcing data integrity and constraints, executing queries sent by the server, etc.
+- Caveat
+    * Client and server describe roles, not physical machines.
+    * Even if client code is hosted on a server, it doesn't execute there. The client code renders in the user's web browser.
+    * Example correct statement: "When I access the Google website, Google’s servers deliver the frontend resources (HTML, CSS, and JavaScript). These resources are then executed and rendered locally in my browser, where the user interface is displayed and user interactions occur."
+- localhost
+    * `localhost` refers to your own computer acting as the server.
+    * Typically resolves to IP address `127.0.0.1`.
+    * Network requests sent to `localhost` never leave your machine.
+    * Typically used for development and testing.
+    * For local development, specify a port number in the URL, e.g., `http://127.0.0.1:<port-number>`, following standard port conventions.
+
+> Client-Server Communication
+
+- The client communicates with the server using the HTTP or HTTPS protocol. 
+- When a user performs an action, such as submitting a form or clicking a button, the client sends an HTTP request to the server. 
+- This request usually includes the request method (e.g. GET or POST), the target URL, and any required data.
+- The server receives the request, processes it and generatess an appropriate HTTP response. 
+- The response may contain data, status codes indicating success or failure, and headers. 
+- The server sends this response back to the client, which then updates the user interface accordingly.
+
+> Server-Database Communication
+- The server interacts with the database to create, retrieve, update, or delete (CRUD) data. 
+- This communication typically occurs through database queries, such as SQL statements.
+- The database executes the query and returns the result set or confirmation of the operation. 
+- The server then processes this data and incorporates it into its response to the client.
+
+> API
+- Short for Application Programming Interface.
+- Refers to the Interface Between Client and Server in web development.
+- Typically refers to RESTful (Representational State Transfer, an architectural style) APIs using HTTP methods (GET, POST, PUT, DELETE).
+- Provides a contract (between the client and the server) for:
+    * What data can be requested or modified
+    * How requests should be structured
+    * What responses will be returned
+- APIs decouple the frontend from the backend, improving maintainability and scalability.
+
+## HTTP Requests & Responses
+
+> HTTP Headers
+
+HTTP headers let the client and the server pass additional information with a message in a request or response.
+
+Example HTTP Request headers
+
+| <header> | <value> | Description |
+| ----------- | ----------- | ----------- |
+| Host | http://127.0.0.1:8080 | Specifies the hostname and port number of the target server handling the request. |
+| Content-Type | application/json | Indicates that the request payload is formatted as json. |
+| Authorization | Bearer <token> | Provides a bearer token [^1] used by the server to authenticate the client. `Bearer` is part of the header value string. |
+
+Example HTTP Response headers [^2]
+| <header> | <value> | Description |
+| ----------- | ----------- | ----------- |
+| Content-Type | text/html, application/json | text/html for a string return or application/json for a json. |
+| Cotnent-Length | 512 | Specifies the size of the response body. |
+| Server | SimpleHTTP/0.6 Python/3.12.1 | Identifies the web server software (Python's built-in http.server). |
+| Date | Thu, 22 Jan 2026 01:15:30 GMT | Indicates the date and time at which the response was generated (in GMT). |
+
+More details on [HTTP Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers).
+
+> Response Status Code
+
+HTTP response status codes indicate whether a specific HTTP request has been successfully completed.
+
+Common status codes
+
+| Status Code | Description | Example Error Message |
+| ----------- | ----------- | ----------- |
+| 200 OK | The request succeeded. | "Allocation retrieved successfully." |
+| 201 Created | The request succeeded, and a new resource was created as a result. | "New allocation created." |
+| 400 Bad Request | The server cannot or will not process the request due to something perceived to be a client error. | "Missing 'project' field." |
+| 500 Internal Server Error | The server has encountered a situation it does not know how to handle. | "Unexpected Database Error." |
+| 409 Conflict | This response is sent when a request conflicts with the current state of the server. | "Project 'Community Website Redesign' already exists." |
+| 404 Not Found | The server cannot find the requested resource (the URL is not recognized). | "No allocation found for 'Community Website Redesign'." |
+
+More details on [MDN HTTP Response Status Code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+
+## Notes
+
+[^1]: In HTTP authentication, Bearer refers to a type of authorization token used in the Authorization request header. The client that bears (possesses) the token is trusted.
+
+[^2]: In Flask, these essential headers are automatically set.
