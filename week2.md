@@ -107,6 +107,18 @@ Common status codes
 
 More details on [MDN HTTP Response Status Code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
 
+## Web Servers
+
+Web servers, or more specifically, web server software, are programs that listen for HTTP requests and serve web pages or application content. They are not to be confused with the "server" of the "client-server architecture". Some of the popular web servers are as follow.
+
+| Web Server | Description |
+| ----------- | ----------- |
+| Apache HTTP Server | Popular open-source web server, can serve static files and proxy requests to app servers. |
+| Nginx | High-performance web server and reverse proxy; often used to serve static files or forward requests to application servers. |
+| Python http.server | Built-in Python module for simple local testing; serves static files by default. |
+| Node.js with Express | Node.js runtime + Express framework can act as a web server for dynamic content. |
+| Gunicorn / uWSGI | Application servers for Python apps, often paired with Nginx to serve dynamic content. |
+
 <!-- footnotes -->
 [^1]: In HTTP authentication, Bearer refers to a type of authorization token used in the Authorization request header. The client that bears (possesses) the token is trusted.
 
