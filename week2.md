@@ -107,8 +107,7 @@ Common status codes
 
 More details on [MDN HTTP Response Status Code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
 
-## Notes
-
+<!-- footnotes -->
 [^1]: In HTTP authentication, Bearer refers to a type of authorization token used in the Authorization request header. The client that bears (possesses) the token is trusted.
 
 [^2]: In Flask, these essential headers are automatically set.

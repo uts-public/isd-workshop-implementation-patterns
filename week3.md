@@ -126,7 +126,9 @@ If you start your project locally, you can later add a remote with `$ git remote
 - Use the keyword `Closes #40` in the PR description to automatically close `Issue #40` when the PR is merged, other recognized keywords are `Fixes` and `Resolves`.
 - You can also close relevant sub-issues with the keyword `Closes` in a PR's description.
 
-# Notes
+<!-- footnotes -->
 [^1] Include the full official name to clearly identify the author in assignment marking.
+
 [^2] This will be used to understand individual contributions in assignment marking.
+
 [^3] markers should be able to just follow the instruction and run your code
