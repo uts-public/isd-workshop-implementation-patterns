@@ -53,9 +53,14 @@ JavaScript is used to control the behavior of HTML elements, such as what happen
 
 We want to create a page for a user to register. The file `register.html` contains a registration form (of type `<form>`) with several `<input>` fields that are monitored. When the form is submitted (i.e., the `Register <button>` is clicked), the user is taken to a `welcome.html` page. The values of the input fields, such as `name` and `email`, can either be passed through the URL or stored in `sessionStorage`.
 
-You can include the JavaScript file `register.js` and refer to it in `register.html` with `<script src="register.js"></script>`. Place it at the end of the `<body>` so that the DOM elements are loaded before the script executes. 
+You can include the JavaScript file `register.js` and refer to it in `register.html` with `<script src="register.js"></script>`. Place it at the end of the `<body>` so that the DOM elements are loaded before the script executes. The following code snippet shows a simple `register.js` where
 
-Example `register.js`
+- `document.addEventListener("DOMContentLoaded", function () {});` adds an event listener to the HTML document. The `DOMContentLoaded` event fires when the DOM has been fully loaded and parsed. 
+- the callback function (unnamed in this case) runs when the DOM content is loaded. Callback functions are an essential concept in JavaScript for handling asynchronous events.
+- `const form = document.getElementById("register-form");` finds the HTML element with id `register-form` and stores it in the form variable. Similarly, `const name = document.getElementById("name").value` gets the value the user typed into the input with id `name`.
+- `form.addEventListener("submit", function (event) { ... });` adds a listener for the `submit` event of the form.
+- `event.preventDefault();` prevents the form from performing its default action, which is to send data to the server and reload the page. This is essential for client-side validation or custom handling.
+
 
 ```
 document.addEventListener("DOMContentLoaded", function () {
@@ -67,15 +72,79 @@ document.addEventListener("DOMContentLoaded", function () {
     const name = document.getElementById("name").value;
     const email = document.getElementById("email").value;
 
-    // Option 1: storing data in the url (exposing sensitive info)
-    // if (name.trim() === "" || email.trim() === "") {
-    //   alert("Please enter your name and email.");
-    // } else {
-    //   // Redirect to welcome page with name in URL
-    //   window.location.href = `welcome.html?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}`;
-    // }
+    // do something
 
-    // Option 2: storing data in sessionStorage
+  });
+});
+```
+<!-- TODO: add more about callback functions -->
+
+> Dynamic Data Passing via URL
+
+*query parameters* are a common method to pass dynamic data from the client (browser) to the server via the URL. You can construct a URL like `http://example.com/page?name=Jane&age=55` to send "Jane" as the name and 55 as the age. All query parameters are sent as strings in the URL, so their types need to be handled by the server. Continue with `register.js`, we've added the logic to redirect user to the welcome page with the user name shown in the URL, where
+
+- `if (name.trim() === "" || email.trim() === "")` checks if either the name or email field is empty. `name.trim` removes leading and trailing spaces from the input.
+- `alert("Please enter your name and email.");` shows a popup message prompting the user to fill in the fields on the browser.
+- `window.location.href` changes the current page URL, effectively redirecting the browser to another page.
+- `welcome.html?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}` uses *template literal* to embed variables into strings, `encodeURIComponent(name)` ensures special characters like spaces, &, ? are URL-safe.
+
+```
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("register-form");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault(); // stop form from automatically submitting, required
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+
+    if (name.trim() === "" || email.trim() === "") {
+      alert("Please enter your name and email.");
+    } else {
+      // Redirect to welcome page with name in URL
+      window.location.href = `welcome.html?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}`;
+    }
+  });
+});
+```
+
+To retrive the variables on the welcome page, we can create a `welcome.js`, we can use `URLSearchParams(window.location.search)` as shown below. 
+```
+document.addEventListener("DOMContentLoaded", function () {
+  const welcomeMessage = document.getElementById("welcome-message");
+  const logoutButton = document.getElementById("logoutBtn");
+
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get("name");
+  const email = params.get("email");
+
+  if (welcomeMessage) {
+    if (name) {
+      welcomeMessage.textContent = `Welcome, ${name}! \n Your email address is ${email}.`;
+    } else {
+      welcomeMessage.textContent = "Please register!";
+    }
+  }
+});
+```
+
+Query parameters, however, expose all data in the URL (visible to users and browser history) and are unsuitable for sensitive or complex data.
+
+>Using `sessionStorage` 
+
+`sessionStorage` allows you to store data for the current browser session. The data is cleared when the tab or browser is closed. In the code below, `sessionStorage.setItem("user", JSON.stringify(user))` stores the user as a json in the `sessionStorage`, which can be retrieved on `welcome.js` with `const user = JSON.parse(sessionStorage.getItem("user"));`. You should clear the `sessionStorage` with `sessionStorage.clear();` to remove all data stored in the browser session, e.g., when a user logs out. 
+
+Example `register.js`
+```
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("register-form");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault(); // stop form from automatically submitting, required
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+
     const user = {"name":name, "email":email}
     sessionStorage.setItem("user", JSON.stringify(user))
     window.location.href = "welcome.html"
@@ -83,17 +152,99 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 ```
 
-- `DOMContentLoaded` event: `document.addEventListener("DOMContentLoaded", function () {});` adds an event listener to the HTML document. The `DOMContentLoaded` event fires when the DOM has been fully loaded and parsed. - The callback function (unnamed in this case) runs when the DOM content is loaded. Callback functions are an essential concept in JavaScript for handling asynchronous events.
-<!-- to add more about callback functions -->
-- Dynamic Data Passing via URL
-    * *query parameters* are a common method to pass dynamic data from the client (browser) to the server via the URL. 
-    * You can construct a URL like `http://example.com/page?name=Jane&age=55` to send "Jane" as the name and 55 as the age. All query parameters are sent as strings in the URL, so their types need to be handled by the server.
-    * Drawbacks: Query parameters expose all data in the URL (visible to users and browser history) and are unsuitable for sensitive or complex data.
-- Using `sessionStorage` 
-    * `sessionStorage` allows you to store data for the current browser session. The data is cleared when the tab or browser is closed.
-    * E.g., `sessionStorage.setItem("user", JSON.stringify(user))` stores the user as a json in the `sessionStorage`, which can be retrieved on `welcome.html` with `const user = JSON.parse(sessionStorage.getItem("user"));`
+Example `welcome.js`
+```
+document.addEventListener("DOMContentLoaded", function () {
+  const welcomeMessage = document.getElementById("welcome-message");
+  const logoutButton = document.getElementById("logoutBtn");
+
+  const user = JSON.parse(sessionStorage.getItem("user"));
+
+  if (user) {
+    welcomeMessage.textContent = `Welcome, ${user.name}! \n Your email address is ${user.email}.`;
+  } else {
+    welcomeMessage.textContent = "Please register!";
+  }
+
+  logoutButton.addEventListener("click", function () {
+    sessionStorage.clear();
+    window.location.href = "logout.html"
+  })
+});
+```
 
 ## Styling with Plain CSS
+
+Include your CSS style sheet in the `<head>` element on your HTML files as follow.
+
+```
+<head>
+  <title>Account Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+```
+
+> *Element Selector* styles all elements of a given type. E.g., the following code snippet applies the defined style to all `<h1>` elements. More specifically, `color: #0000FF;` and `font-size: 40px;` sets the color and font size. `text-align: center;` centers the text horizontally within its parent container. `margin-bottom: 20px; ` adds 20 pixels of space below the heading.
+
+```
+h1 {
+  color: #0000FF;
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+```
+
+The following code snippet uses *descendant styling* to target all `<a>` elements (for links) that are inside a `<nav>` element (a container for navigation links).
+```
+nav a {
+  display: inline-block;
+  margin: 0 10px;
+  text-decoration: none;
+  color: #007bff;
+}
+```
+
+> *Class Selector* styles all elements with a specific class. Classes can be reused on the same page (multiple elements can share the same class) and across different pages.
+
+```
+.content-container {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 600px;
+  text-align: center;
+}
+```
+
+In the example above, `.content-container` targets any HTML element with the class `content-container`. `background: white;` sets the background color of the container to white. `padding: 30px 40px;` adds inner space between the content and the container border. `border-radius: 8px;` rounds the corners of the container by 8 pixels. `box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);` creates a shadow effect behind the container.
+
+> *ID Selector* styles one unique element.
+  * IDs should be unique per page.
+  * IDs can be reused across different pages.
+
+```
+.content-container #project-search {
+  margin-bottom: 12px;
+  padding: 6px;
+  width: 100%;
+}
+```
+
+The code snippet above shows how we style an element with the id `project-search` inside any element with the class `content-container`. `margin-bottom: 12px;` adds 12 pixels of space below the element, separating it from whatever comes next. `padding: 6px;` adds 6 pixels of space inside the element, between its content (e.g., text) and its border. `width: 100%;` makes the element take up the full width of its parent container (in this case, the `content-container`).
+
+> Remarks
+
+Styling can be complex and tricky as CSS styles can "override" each other because of specificity, source order, and importance. In general,
+- More specific selectors win over less specific ones.
+- When two rules have the same specificity, the last one in the CSS wins.
+- A rule with `!important` will override almost everything else, unless another rule with higher specificity also has !important. e.g., `color: blue !important;`.
+- Some properties come from parent elements (inheritance) unless explicitly overridden
+
+Please refer to the [CSS: Cascading Style Sheets](https://developer.mozilla.org/en-US/docs/Web/CSS) for more information. More recent frameworks, such as [Tailwind CSS](https://tailwindcss.com/), are also widely used and may simplify styling. You may additionally use design tools such as [Figma](https://www.figma.com/), which allow you to lay out interfaces visually and generate corresponding HTML and CSS.
+
+In ISD, we do not require sophisticated styling, as long as your website maintains a consistent look across different pages.
 
 [^1] You can use relative paths (paths relative to the location of the HTML file), or absolute paths (root-relative path, e.g., `<img src="/images/sunflower.jfif" />` where `/` means start from the root of the website, not the HTML file location), or full URL (e.g., `<img src="https://example.com/images/sunflower.jfif" />
 ` for broswer to fetch the image from the external server).
