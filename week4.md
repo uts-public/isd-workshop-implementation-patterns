@@ -45,6 +45,13 @@ HTML files are composed of HTML elements, which define the structure and content
 - `<nav>` defines a navigation section with links to other pages of the website.
 - `<img src="..." alt="..." title="..." class="..."/>` inserts an image. `src` specifies the path to the image file,[^1] and when downloading this file the browser uses the `src` filename as the downloaded name. `alt` provides alternative text for screen readers and when the image cannot be displayed. `title` shows a tooltip when the user hovers over the image.
 
+## File Organization & Run Your Frontend
+Put all your HTML files in the `frontend/` folder. In future weeks, we will assume you run the code from the `weekx/` folder. 
+
+We will use `http.server` which is Python's built-in web server to server your files. Run the command `$ python -m http.server 8000 --directory frontend/` to start the server. Here `-m http.server` runs Python's HTTP server as a module. `8000` specifies the port number. `--direcotry frontend/` tells the server to serve files from the `frontend/` folder.
+
+After starting the server, open your browser and enter the url `http://127.0.0.1:8000` to view the website served locally.
+
 ## JavaSctipt for Element Behaviours
 
 JavaScript is used to control the behavior of HTML elements, such as what happens when a button is clicked, when a user enters input into a form, or when a page is dynamically updated. Let’s walk through an example of a form submission.
