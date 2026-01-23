@@ -31,7 +31,7 @@ Below is a code snippet for a very basic `index.html`.
 </html>
 ```
 
-HTML files are composed of HTML elements, which define the structure and content of a web page. HTML elements are created using tags. Below is an explanation of the elements used in this snippet. A complete reference for HTML elements can be found at [HTML Elements Reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements)
+HTML files are composed of HTML elements, which define the structure and content of a web page. HTML elements are created using tags. Below is an explanation of the elements used in this snippet. A complete reference for HTML elements can be found at [HTML Elements Reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements).
 
 - `<!doctype html>` declares the document type and version of HTML. It ensures the browser renders the page in standards mode.
 - `<html>` is the root element of the HTML document. All other elements are nested inside it.
@@ -43,9 +43,9 @@ HTML files are composed of HTML elements, which define the structure and content
 - `<div class="content-container">` is a generic container element used to group and style content. The `class` attribute allows this div to be targeted with a class selector in CSS `.content-container`.
 - `<h1>` is the main heading of the page.
 - `<nav>` defines a navigation section with links to other pages of the website.
-- `<img src="..." alt="..." title="..." class="..."/>` inserts an image. `src` specifies the path to the image file [^1], and when downloading this file the browser uses the `src` filename as the downloaded name. `alt` provides alternative text for screen readers and when the image cannot be displayed. `title` shows a tooltip when the user hovers over the image.
+- `<img src="..." alt="..." title="..." class="..."/>` inserts an image. `src` specifies the path to the image file,[^1] and when downloading this file the browser uses the `src` filename as the downloaded name. `alt` provides alternative text for screen readers and when the image cannot be displayed. `title` shows a tooltip when the user hovers over the image.
 
-## JavaSctipt to control element behaviour
+## JavaSctipt for Element Behaviours
 
 JavaScript is used to control the behavior of HTML elements, such as what happens when a button is clicked, when a user enters input into a form, or when a page is dynamically updated. Let’s walk through an example of a form submission.
 
@@ -184,7 +184,9 @@ Include your CSS style sheet in the `<head>` element on your HTML files as follo
 </head>
 ```
 
-> *Element Selector* styles all elements of a given type. E.g., the following code snippet applies the defined style to all `<h1>` elements. More specifically, `color: #0000FF;` and `font-size: 40px;` sets the color and font size. `text-align: center;` centers the text horizontally within its parent container. `margin-bottom: 20px; ` adds 20 pixels of space below the heading.
+> Element Selector
+
+An *element selector* styles all elements of a given type. E.g., the following code snippet applies the defined style to all `<h1>` elements. More specifically, `color: #0000FF;` and `font-size: 40px;` sets the color and font size. `text-align: center;` centers the text horizontally within its parent container. `margin-bottom: 20px; ` adds 20 pixels of space below the heading.
 
 ```
 h1 {
@@ -205,7 +207,9 @@ nav a {
 }
 ```
 
-> *Class Selector* styles all elements with a specific class. Classes can be reused on the same page (multiple elements can share the same class) and across different pages.
+> Class Selector
+
+A *class selector* styles all elements with a specific class. Classes can be reused on the same page (multiple elements can share the same class) and across different pages.
 
 ```
 .content-container {
@@ -220,7 +224,9 @@ nav a {
 
 In the example above, `.content-container` targets any HTML element with the class `content-container`. `background: white;` sets the background color of the container to white. `padding: 30px 40px;` adds inner space between the content and the container border. `border-radius: 8px;` rounds the corners of the container by 8 pixels. `box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);` creates a shadow effect behind the container.
 
-> *ID Selector* styles one unique element.
+> ID Selector
+
+An *id selector* styles one unique element.
   * IDs should be unique per page.
   * IDs can be reused across different pages.
 
