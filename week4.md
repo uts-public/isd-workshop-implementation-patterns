@@ -84,7 +84,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 ```
-<!-- TODO: add more about callback functions -->
 
 > Dynamic Data Passing via URL
 
@@ -180,8 +179,115 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 ```
 
-## Styling with Plain CSS
+## Managing Asynchronous Operations in JavaScript: Callbacks, Promises, and Async/Await
+JavaScript is single-threaded meaning it can only do one thing at a time. If you try to run long operations (like network requests, file I/O, or timers) synchronously, it will block everything else, including updating the UI or responding to user actions. Using asynchronous callbacks or Promises allows the code to continue running while waiting for long operations.
 
+### Callbacks (Callback Functions)
+In JavaScript, a callback is a function that is passed as an argument to another function and is executed later, usually after some operation completes. Callbacks define what should run after an operation completes. Callbacks themselves are normal (synchronous) functions. Callbacks are very common in async operations like timers, events, and I/O. 
+
+```
+function createAudioFileAsync(audioSettings, callback) {
+  setTimeout(function() {
+    callback(result);
+  }, 1000);
+}
+```
+
+In the example above,
+- `createAudioFileAsync` is function that accepts one argument: `callback`.
+- `callback` is a function, which `createAudioFileAsync` will call later with the `result`.
+- `setTimeout` is a built-in *asynchronous function*; the first argument `function() { ... }` calls the `callback` function (after the specified timeout); the second argument is the delay/timeout in milliseconds.
+
+### Promises
+A Promise is an object representing the eventual completion or failure of an asynchronous operation. Asynchronous functions often return a Promise instead of returning the value directly. 
+
+Instead of passing callbacks into a function, you can attach callbacks to a Promise. The *register callbacks* `.then`, `.catch`, `.finally` are methods used on a Promise object that run when the Promise settles (either *fulfilled (resolved)* or *rejected*)
+- `.then(onFulfilled, onRejected)` registers callbacks for success and failure. 
+```
+promise
+  .then(
+    value => console.log("Success:", value), // onFulfilled
+    error => console.error("Error:", error)  // onRejected
+  );
+```
+- `.catch(onRejected)` registers a callback for rejection only
+```
+promise
+  .catch(error => console.error("Caught error:", error));
+```
+- `.finally(onFinally)` registers a callback that runs regardless of success or failure (doesn't receive the resolved value or the rejection reason)
+
+
+> With callback-style syntax, we define `createAudioFileAsync`, with a `successCallback` and a `failureCallback`
+```
+function successCallback(result) {
+  console.log(`Audio file ready at URL: ${result}`);
+}
+
+function failureCallback(error) {
+  console.error(`Error generating audio file: ${error}`);
+}
+
+createAudioFileAsync(audioSettings, successCallback, failureCallback);
+```
+
+> Using Promises, the above example becomes
+
+```
+createAudioFileAsync(audioSettings).then(successCallback, failureCallback);
+```
+
+### Chaining
+A common need is to execute two or more asynchronous operations back to back, where each subsequent operation starts when the previous operation succeeds, with the result from the previous step. Doing several asynchronous operations in a row in the callback-style syntax would lead to the "classic callback hell":
+
+> Classic callback hell
+
+```
+doSomething(function (result) {
+  doSomethingElse(result, function (newResult) {
+    doThirdThing(newResult, function (finalResult) {
+      console.log(`Got the final result: ${finalResult}`);
+    }, failureCallback);
+  }, failureCallback);
+}, failureCallback);
+```
+
+In the above code,
+- `doSomething` is an asynchronous function, it takes a success callback (`function(result) { ... }`) and a failure callback (`failureCallback`)
+- `function(result)` is an anonymous, normal (synchronous) function; it receives the output `result` of `doSomething` when it executes successfully
+- `doSomethingElse` is a step inside `function(result)`; 
+- `doSomethingElse` is an asynchronous function with a success callback (`function(newResult) { ... }`) and a failure callback
+
+> With Promises, the above code becomes:
+
+```
+doSomething()
+  .then(result => doSomethingElse()) // doSomethingElse is independent from result
+  .then(newResult => doThirdThing(newResult)) // doThirdThing depends on newResult
+  .then(finalResult => console.log(finalResult))
+  .catch(failureCallback);
+```
+
+where,
+- Asynchronous functions `doSomething()`, `doSomethingElse()`, `doThirdThing()` each returns a Promise (object)
+- `.then` waits for the Promise to resolve and passes the resolved value to the next `.then()`
+
+> `async/await` syntax
+`async/await` is built on top of Promises (for clarity). The `async` function declaration creates a binding of a new `async` function to a given name. The `await` keyword is permitted within the function body, enabling asynchronous, promise-based behavior to be written in a cleaner style and avoiding the need to explicitly configure promise chains. The equivalent `async/await` version of the above code is:
+```
+async function runTasks() {
+  try {
+    const result = await doSomething();
+    const newResult = await doSomethingElse(result);
+    const finalResult = await doThirdThing(newResult);
+    console.log(`Got the final result: ${finalResult}`);
+  } catch (err) {
+    failureCallback(err);
+  }
+}
+```
+
+## Styling with Plain CSS
 Include your CSS style sheet in the `<head>` element on your HTML files as follow.
 
 ```
