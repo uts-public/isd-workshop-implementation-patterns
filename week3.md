@@ -9,7 +9,7 @@ Initialize an empty Git repository with `$ git init` inside the project root fol
 - Avoid nested Git folders.
 
 >Configurations
-Add your name and email with the following commands, allowing you to be identified as the author of your commits [^1]:
+Add your name and email with the following commands, allowing you to be identified as the author of your commits [^bignote].
 - `$ git config --global user.name "Your Name Comes Here"`
 - `$ git config --global user.email you@yourdomain.example.com`
 
@@ -127,8 +127,8 @@ If you start your project locally, you can later add a remote with `$ git remote
 - You can also close relevant sub-issues with the keyword `Closes` in a PR's description.
 
 <!-- footnotes -->
-[^1] Include the full official name to clearly identify the author in assignment marking.
+[^bignote]: Include the full official name to clearly identify the author in assignment marking.
 
-[^2] This will be used to understand individual contributions in assignment marking.
+[^2]: This will be used to understand individual contributions in assignment marking.
 
-[^3] markers should be able to just follow the instruction and run your code
+[^3]: markers should be able to just follow the instruction and run your code

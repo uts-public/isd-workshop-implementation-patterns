@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 ```
 
-## Managing Asynchronous Operations in JavaScript: Callbacks, Promises, and Async/Await
+## Managing Asynchronous Operations in JavaScript: Callbacks, Promises, and Async/Await [^2]
 JavaScript is single-threaded meaning it can only do one thing at a time. If you try to run long operations (like network requests, file I/O, or timers) synchronously, it will block everything else, including updating the UI or responding to user actions. Using asynchronous callbacks or Promises allows the code to continue running while waiting for long operations.
 
 ### Callbacks (Callback Functions)
@@ -367,3 +367,4 @@ In ISD, we do not require sophisticated styling, as long as your website maintai
 
 [^1] You can use relative paths (paths relative to the location of the HTML file), or absolute paths (root-relative path, e.g., `<img src="/images/sunflower.jfif" />` where `/` means start from the root of the website, not the HTML file location), or full URL (e.g., `<img src="https://example.com/images/sunflower.jfif" />
 ` for broswer to fetch the image from the external server).
+[^2] https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS
