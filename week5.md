@@ -144,10 +144,24 @@ In ISD, you are required to demonstrate testing in your assignments, but the ext
 
 ## Secure Backend Design
 
-a.	backend-based session storage + server-side rendering is more secure, but we omit it in this class
-b.	prevent unnecessary data from being passed through http requests: set max # of parameters or define the parameters accepted
-c.	https://onewebcare.com/blog/best-practices-for-secure-website-development/
-d.	SSR https://developer.mozilla.org/en-US/docs/Glossary/SSR
-e.	Next.js https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering
+> Server-Side Rendering (SSR)
+
+In Week 4, we used frontend session storage to pass variables between pages. However it is not secure because ... backend-based session storage + server-side rendering ([SSR](https://developer.mozilla.org/en-US/docs/Glossary/SSR)) is more secure, frameworks such as [Next.js](https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering) supports built-in SSR. 
+
+> Common vulnerabilities mitigated in code
+
+There are several additional aspects to consider that can be reflected in the code itself, including common website vulnerabilities and their mitigations:
+- Common website vulnerabilities
+    * Cross-Site Scripting (XSS): Cross-Site Scripting occurs when an application injects untrusted user input into a web page without proper sanitisation or output escaping, allowing attackers to execute malicious JavaScript in a victim’s browser.
+    * SQL Injection: SQL Injection occurs when user input is directly embedded into SQL queries, allowing attackers to manipulate database queries.
+- Common mitigations
+    * Cross-Site Scripting (XSS): XSS is commonly mitigated through input validation and output escaping. This includes validating input formats, limiting accepted parameters, setting maximum numbers of parameters, and rejecting unnecessary data in HTTP requests. Modern browsers also support certain HTML5 input validations by default; however, these can sometimes complicate e2e testing.
+    * SQL Injection: SQL Injection is commonly mitigated by using Object–Relational Mapping (ORM) frameworks, which interact with databases through objects rather than raw SQL, and by using parameterized queries.
+
+> Other vulnerabilities
+
+There are many other vulnerabilities that can occur in the communication channel and hosting environment. For example, a *Man‑in‑the‑Middle (MITM)* attack occurs when an attacker intercepts and potentially alters communication between a client and a server without either party being aware.
+
+In the hosting environment, misconfigurations can also introduce vulnerabilities. For example, exposed database ports or unsecured cloud storage may allow attackers to gain unauthorized access to sensitive data if proper network restrictions and access controls are not enforced.
 
 [^1] Project bidding logic is not fully incorporated in the sample code
