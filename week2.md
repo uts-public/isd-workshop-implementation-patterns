@@ -67,6 +67,7 @@ flowchart LR
 - APIs decouple the frontend from the backend, improving maintainability and scalability.
 
 ## HTTP Requests & Responses
+
 Each HTTP method maps to a specific operation, such as creating, reading, updating, or deleting a resource, and an HTTP method must be included with every request to a REST API.
 
 > Common HTTP methods
