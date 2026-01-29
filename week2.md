@@ -67,6 +67,17 @@ flowchart LR
 - APIs decouple the frontend from the backend, improving maintainability and scalability.
 
 ## HTTP Requests & Responses
+Each HTTP method maps to a specific operation, such as creating, reading, updating, or deleting a resource, and an HTTP method must be included with every request to a REST API.
+
+> Common HTTP methods
+
+HTTP methods are part of the HTTP specification, which defines their intended semantics, but they are not always strictly enforced by servers or clients. Common usage in RESTful APIs are:
+
+- GET for retrieving data on a server.
+- POST for creating new resources.
+- PUT for replacing an existing resource with an updated version.
+- PATCH for updating an existing resource.
+- DELETE for removing data from a database.
 
 > HTTP Headers
 
@@ -106,6 +117,20 @@ Common status codes
 | 404 Not Found | The server cannot find the requested resource (the URL is not recognized). | "No allocation found for 'Community Website Redesign'." |
 
 More details on [MDN HTTP Response Status Code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+
+> Examples
+
+An HTTP request (with curl) may look like 
+```
+curl -X POST http://127.0.0.1:8080/welcome \
+     -H "Content-Type: application/json" \
+     -d '{"name":"TU1"}'
+```
+
+An HTTP response (in a Python tuple) may look like 
+```
+({"status":"success", "message": f'Hello, TU1!'}, 200)
+```
 
 ## Web Servers
 
