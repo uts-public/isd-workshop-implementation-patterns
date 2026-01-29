@@ -104,15 +104,43 @@ Flask simplifies the coding by:
 > Caveat: You normally create a GET endpoint to retrieve data. However, according to the HTTP specification, GET requests should not include a body, and Flask does not reliably process a payload in a GET request. If you need to send a request with a body, the standard approach is to use a POST endpoint instead.
 
 ## Unit Testing
-> Theory
 
-> unittest
+Unit testing is a form of software testing by which isolated source code is tested to validate expected behavior.Unit testing describes tests that are run at the unit-level (e.g., a single function, a single method or a class, a small class or module) to contrast testing at the integration or system level. Unit testing is performed by the developer who writes the code.
 
-a.	A simple algorithm (present a pseudocode) to decide if a student can be assigned to a project
-b.	TestAllocation(unittest.TestCase), setUp(), teardown()
-c.	explain available assertions at least 2 and insert them in code, e.g., self.assertEqual(), self.assertTrue()
+> Project bidding [^1]
 
-`python -m unittest backend.tests.unittest.test_login_db_crud`
+Project bidding is a simple algorithm to decide if a student can be assigned to a project. The full implementation is provided in `week5/backend/project_bidding.py`. The bidding rules are as follow:
+
+- Each student (user) has 10 bids and can nominate themselves to 1 project
+- Students can submit their bids to the three categories: technical, communication, innovation, indicating their ability/confidence in each category
+- A project defines the weights for each category
+- The `weighted_bids` is calculated as the sum of the weighted bids in all categories
+- Each project also defines the maximum number of students, with 6 being the default maximum
+- Students are ranked based on their `weighted_bids` and the the top X students are placed on a project where X is equal to or less than the maximum number of students of a project
+
+> Python's `unittest`
+
+The Python `unittest` module is a built-in testing framework that provides tools for creating and running automated unit tests. Below, we explain some of the key syntax. The full implementation is provided in `week5/backend/project_bidding.py`.
+
+- Create a test class by extending the unittest.TestCase base class, for example, `TestAllocation(unittest.TestCase)`.
+    * Each test case is isolated, starting from a known, clean state, and is independent from other tests.
+    * `unittest` discovers test methods starting with `test_` and executes them one at a time (execution order not guaranteed).
+    * For each test, `unittest` calls `setUp()` -> runs the test method -> calls `tearDown()`
+- `setUp()` runs before each test case
+    * In this example, we create 3 projects and 20 users before each test
+- `teardown()` runs after each test case
+    * In this example, we remove all the students, projects, registrations and allocations created in each test
+- Define test cases, you can name your test cases following the convention `test_<functionality>_<success/failure>`, e.g., `test_registration_success`. The prefix `test_` allows test methods to be discovered by the `unittest` module.
+- To check test results, use the following assertions:
+    * `assertEqual()` to check whether a value is equal to an expected value.
+    * `assertTrue()` to check whether a condition evaluates to `True`.
+    * `assertIn()` to check whether a value exists within a collection.
+
+> Test coverage
+
+In industry, test coverage may vary depending on the risk, business needs, quality and regulatory requirements. In general, unit tests should cover the core business logic, integration (API) tests should cover key workflows focusing on the most-used paths, end-to-end (e2e) tests should cover core flows. 
+
+In ISD, you are required to demonstrate testing in your assignments, but the extent of coverage is not assessed.
 
 ## Secure Backend Design
 
@@ -121,3 +149,5 @@ b.	prevent unnecessary data from being passed through http requests: set max # o
 c.	https://onewebcare.com/blog/best-practices-for-secure-website-development/
 d.	SSR https://developer.mozilla.org/en-US/docs/Glossary/SSR
 e.	Next.js https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering
+
+[^1] Project bidding logic is not fully incorporated in the sample code
