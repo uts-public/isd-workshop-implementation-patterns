@@ -142,26 +142,39 @@ In industry, test coverage may vary depending on the risk, business needs, quali
 
 In ISD, you are required to demonstrate testing in your assignments, but the extent of coverage is not assessed.
 
-## Secure Backend Design
+## Common Vulnerabilities & Mitigations
+Cyber security is a complex topic. In ISD, we provide only a very high-level discussion of common website vulnerabilities and their mitigations. In Week 9, when we connect the frontend and backend, we will also move from frontend session storage to backend session storage using cookies.
 
-> Server-Side Rendering (SSR)
-
-In Week 4, we used frontend session storage to pass variables between pages. However it is not secure because ... backend-based session storage + server-side rendering ([SSR](https://developer.mozilla.org/en-US/docs/Glossary/SSR)) is more secure, frameworks such as [Next.js](https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering) supports built-in SSR. 
-
-> Common vulnerabilities mitigated in code
+> Common vulnerabilities mitigated in code (application-level)
 
 There are several additional aspects to consider that can be reflected in the code itself, including common website vulnerabilities and their mitigations:
 - Common website vulnerabilities
     * Cross-Site Scripting (XSS): Cross-Site Scripting occurs when an application injects untrusted user input into a web page without proper sanitisation or output escaping, allowing attackers to execute malicious JavaScript in a victim’s browser.
     * SQL Injection: SQL Injection occurs when user input is directly embedded into SQL queries, allowing attackers to manipulate database queries.
 - Common mitigations
-    * Cross-Site Scripting (XSS): XSS is commonly mitigated through input validation and output escaping. This includes validating input formats, limiting accepted parameters, setting maximum numbers of parameters, and rejecting unnecessary data in HTTP requests. Modern browsers also support certain HTML5 input validations by default; however, these can sometimes complicate e2e testing.
+    * Cross-Site Scripting (XSS):  XSS is commonly mitigated through input validation and output escaping *on the backend*. This includes validating input formats, limiting accepted parameters, setting maximum numbers of parameters, and rejecting unnecessary data in HTTP requests. Modern browsers also support certain HTML5 input validations by default; however, these can sometimes complicate e2e testing.
     * SQL Injection: SQL Injection is commonly mitigated by using Object–Relational Mapping (ORM) frameworks, which interact with databases through objects rather than raw SQL, and by using parameterized queries.
 
-> Other vulnerabilities
+> Other vulnerabilities (infrastructure, network, etc)
 
 There are many other vulnerabilities that can occur in the communication channel and hosting environment. For example, a *Man‑in‑the‑Middle (MITM)* attack occurs when an attacker intercepts and potentially alters communication between a client and a server without either party being aware.
 
 In the hosting environment, misconfigurations can also introduce vulnerabilities. For example, exposed database ports or unsecured cloud storage may allow attackers to gain unauthorized access to sensitive data if proper network restrictions and access controls are not enforced.
+
+## Request Handling Efficiency
+
+To ensure request handling efficiency, we may consider the following aspects.
+
+> In code
+
+- Efficient algorithms & database queries.
+- Limit individual request cost, e.g., prevent large payloads, apply rate limiting from a user/IP (usually in the backend).
+- Use asynchronous processing (`await/async`).
+- Reuse database or API connections instead of creating new ones per request.
+
+> Infrastructure
+
+- Select production-grade web servers, such as Nginx, Apache.
+- Leverage load-balancers, auto-scaling, firewalls, DDos protection of cloud services.
 
 [^1] Project bidding logic is not fully incorporated in the sample code
