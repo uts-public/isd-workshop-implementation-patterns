@@ -150,10 +150,10 @@ Cyber security is a complex topic. In ISD, we provide only a very high-level dis
 There are several additional aspects to consider that can be reflected in the code itself, including common website vulnerabilities and their mitigations:
 - Common website vulnerabilities
     * Cross-Site Scripting (XSS): Cross-Site Scripting occurs when an application injects untrusted user input into a web page without proper sanitisation or output escaping, allowing attackers to execute malicious JavaScript in a victim’s browser.
-    * SQL Injection: SQL Injection occurs when user input is directly embedded into SQL queries, allowing attackers to manipulate database queries.
+    * SQL Injection: The injection of untrusted input into a SQL query in a way that allows it to be interpreted as executable SQL code rather than data. SQL Injection occurs when user input is directly embedded into SQL queries, allowing attackers to manipulate database queries.
 - Common mitigations
     * Cross-Site Scripting (XSS):  XSS is commonly mitigated through input validation and output escaping *on the backend*. This includes validating input formats, limiting accepted parameters, setting maximum numbers of parameters, and rejecting unnecessary data in HTTP requests. Modern browsers also support certain HTML5 input validations by default; however, these can sometimes complicate e2e testing.
-    * SQL Injection: SQL Injection is commonly mitigated by using Object–Relational Mapping (ORM) frameworks, which interact with databases through objects rather than raw SQL, and by using parameterized queries.
+    * SQL Injection: commonly mitigated by using an Object–Relational Mapping (ORM) framework, such as [SQLAlchemy](https://www.sqlalchemy.org/), which interacts with databases through objects rather than raw SQL, and by using parameterized queries.
 
 > Other vulnerabilities (infrastructure, network, etc)
 
