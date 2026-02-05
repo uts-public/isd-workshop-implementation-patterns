@@ -36,11 +36,11 @@ Note that because we still pass raw SQL queries directly, this manual DAL is not
 
 ## Connecting Backend to the Database
 
-Routes accept HTTP requests and query the database through methods defined in the Model. Each route can have multiple API endpoints, which define the path, HTTP method, and how the request payload is processed in the route function.
+Routes accept HTTP requests and query the database through methods defined in the Model. A route module (i.e., Blueprint) can define multiple API endpoints, each of which specifies the path, HTTP method, request parsing, validation, business logic calls, and response construction.
 
 > Flask Blueprints
 
-Flask Blueprints help organize routes into modular, reusable components. You can develop, test, and maintain different parts of your app separately, and then register them with your main application.
+Flask Blueprints help organize routes into modular, reusable components. A Blueprint represents a group of related routes. You can develop, test, and maintain different parts of your app separately, and then register them with your main application.
 
 In the `/backend/routes/` folder we created two routes modules. 
 - `auth.py` for managing authentication, e.g., login, registration 
@@ -51,17 +51,13 @@ app.register_blueprint(users_bp,url_prefix = "/users")
 app.register_blueprint(auth_bp,url_prefix = "/auth")
 ```
 
-> Example API endpoint: `http://127.0.0.1/auth/login`
+> Endpoint function
 
-- this API endpoing accepts `POST` http requests; 
-- retrieves the email and password fields from the request's payload
-- validates (server-side validation) if the email or password is empty
-- uses `get_user_by_email(email)` to fetch the user record (if found) as a `sqlite3.row` object
-- and checks if the email entered by the user matches with the database record.
-
-In the return value, we unify the return value format as `{"status":"error"/"success", "message":<a meaningful message>}, <status-code>`. 
+An endpoint defines the access point (a URL + an HTTP method); the endpoint function defines the behavior. Let's look at the implementation of API endpoint: `http://127.0.0.1/auth/login` in `auth.py`.
 
 ```
+auth_bp = Blueprint("auth",__name__)
+
 @auth_bp.route('/login',methods=["POST"])
 def login():
     data = request.json
@@ -92,10 +88,40 @@ def login():
     }), 200
 ```
 
+- `auth_bp = Blueprint("auth",__name__)` creates a Blueprint object
+- the `@auth_bp` decorator tells Flask to register this function as a route under the auth Blueprint.
+- the `@auth_bp` decorator is followed by an *endpoint function* `login()`. When a matching request arrives, Flask invokes this function. Each endpoint is mapped to exactly one endpoint function. 
+- this API endpoint accepts `POST` http requests; 
+- it retrieves the email and password fields from the request's payload
+- it validates (server-side validation) if the email or password is empty
+- it uses `get_user_by_email(email)` to fetch the user record (if found) as a `sqlite3.row` object and checks if the password entered matches with the database record.
+- the return values are in a unified format (across all endpoints): `{"status":"error" | "success", "message":<meaningful message>}, <status-code>`. 
+
 > API Key
 
-## Adapting Unit Testing
+All users including students and the admin need to log in through the authentication process. However, user management is primarily relevant to the admin only, and one user should not have access to other users' information.
 
+A common way to restrict access is through an API Key, which is only known to the user who should have access to the particular data. 
+
+We define a `require_api_key` decorator as follow:
+```
+ADMIN_API_KEY = "admin-secret-key"
+
+def require_api_key(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        api_key = request.headers.get("x-api-key")
+        if api_key != ADMIN_API_KEY:
+            return jsonify({"status": "error", "message": "Invalid or missing API key"}), 401
+        return f(*args, **kwargs)
+    return decorated
+```
+
+The line `api_key = request.headers.get("x-api-key")` requires that the request to this API endpoint includes a header `x-api-key`. We then check if it is equal to the `ADMIN_API_KEY`, which is hardcoded in the backend in this case. For real-world security, the API key would typically be generated and managed dynamically. 
+
+To apply a decorator, you place it directly above the endpoint function that you want to restrict access to.
+
+## Adapting Unit Testing
 
 > Unit testing on db crud operations
 
