@@ -121,14 +121,10 @@ The line `api_key = request.headers.get("x-api-key")` requires that the request 
 
 To apply a decorator, you place it directly above the endpoint function that you want to restrict access to.
 
-## Adapting Unit Testing
+## Unit Testing for DAL
 
-> Unit testing on db crud operations
+We create a test class TestDBCRUD in `backend/tests/test_db.py`. In `setUp()` we drop the existing `users` table (this must never be done against a production database) and create a new one to ensure a clean test state, and in `tearDown()` we drop the users table created.
 
-`python -m unittest backend.tests.unittest.test_login_db_crud`
+Note that `conn.commit()` is called in all functions in `db_crud.py`. As a result, when these tests are executed, database state changes are persisted to the database until they are explicitly reset (for example, in `setUp()` or `tearDown()`).
 
-this is not an ORM but 
-- Manual Object Mapping
-- Data Access Layer (DAL)
-- DAO / Repository pattern
-- Lightweight persistence layer
+Run the test with `python -m unittest backend.tests.test_db`.
