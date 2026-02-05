@@ -1,0 +1,108 @@
+# Connecting Backend to the Database
+
+> Model of Model-View-Controller (MVC)
+
+MVC is an architectural pattern commonly used to enable modular designs and enforce separation of concerns. The Model represents application data, enforces business rules, and manages database access.
+
+In ISD, we use a hybrid frontend-backend MVC, with the frontend serving as the View. With a pure server-side rendering (SSR) framework, the entire MVC pattern can be embedded in the backend.
+
+> Data Access layer (DAL)
+Here we introduce a manual DAL as part of the Model of our MVC, implemented in `db_crud.py` in the `/backend/model/` folder. The DAL handles database connections, queries and commands, and maps database records to application data structures. 
+
+The `add_user()` function below defines how to insert a new user record in the database. We use the `get_connection()` function defined in previous weeks. Once we create a `cursor()` instance, we execute the SQL query to insert a user record to the database. 
+
+An `sqlite3.IntegrityError` occurs when a database operation violates a constraint defined in the SQLite table schema. The schema is defined in `db_init.py` which requires the email field to be UNIQUE. Hence if a user tries to register with an already registered email, an error will be raised. 
+
+Sometimes the errors returned directly from the db can be hard to interpret; therefore, it is helpful to return meaningful error messages when defining route functions to improve usability and assit with debugging.
+
+```
+def add_user(name, email, password,gender, favcol):
+    """Insert a new user into the database."""
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("""
+            INSERT INTO users (name, email, password, gender, favcol)
+            VALUES (?, ?, ?, ?, ?)
+        """, (name, email, password, gender, favcol))
+        conn.commit()
+    except sqlite3.IntegrityError as e:
+        raise ValueError(f"Email '{email}' already exists.") from e
+    finally:
+        conn.close()
+```
+
+Note that because we still pass raw SQL queries directly, this manual DAL is not considered an ORM.
+
+## Connecting Backend to the Database
+
+Routes accept HTTP requests and query the database through methods defined in the Model. Each route can have multiple API endpoints, which define the path, HTTP method, and how the request payload is processed in the route function.
+
+> Flask Blueprints
+
+Flask Blueprints help organize routes into modular, reusable components. You can develop, test, and maintain different parts of your app separately, and then register them with your main application.
+
+In the `/backend/routes/` folder we created two routes modules. 
+- `auth.py` for managing authentication, e.g., login, registration 
+- `users.py` for managing users, which is primarily accessed by the system admin to manage user information. In `app.py`, we import the two Blueprints and register them with the application as follows.
+
+```
+app.register_blueprint(users_bp,url_prefix = "/users")
+app.register_blueprint(auth_bp,url_prefix = "/auth")
+```
+
+> Example API endpoint: `http://127.0.0.1/auth/login`
+
+- this API endpoing accepts `POST` http requests; 
+- retrieves the email and password fields from the request's payload
+- validates (server-side validation) if the email or password is empty
+- uses `get_user_by_email(email)` to fetch the user record (if found) as a `sqlite3.row` object
+- and checks if the email entered by the user matches with the database record.
+
+In the return value, we unify the return value format as `{"status":"error"/"success", "message":<a meaningful message>}, <status-code>`. 
+
+```
+@auth_bp.route('/login',methods=["POST"])
+def login():
+    data = request.json
+    email = data.get("email")
+    password = data.get("password")
+
+    # server-side validation
+    if not email or not password:
+        return jsonify({"status":"error", "message":"Email and password required"}), 400
+
+    user_row = get_user_by_email(email) # returns a tuple not an object
+    if user_row is None:
+        return jsonify({"status":"error", "message": "Email doesn't exist. Please register."}), 404
+    
+    if user_row[3] != password:
+        return jsonify({"status":"error", "message": "Incorrect password."}), 401
+    
+    # session["user_email"] = user_row[2]
+    return jsonify({
+        "status": "success",
+        "message": "Login successful",
+        "user": {
+            "name": user_row[1],
+            "email": user_row[2],
+            "gender": user_row[4],
+            "favcol": user_row[5]
+        }
+    }), 200
+```
+
+> API Key
+
+## Adapting Unit Testing
+
+
+> Unit testing on db crud operations
+
+`python -m unittest backend.tests.unittest.test_login_db_crud`
+
+this is not an ORM but 
+- Manual Object Mapping
+- Data Access Layer (DAL)
+- DAO / Repository pattern
+- Lightweight persistence layer
