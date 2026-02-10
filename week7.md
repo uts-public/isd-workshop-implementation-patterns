@@ -2,7 +2,10 @@
 
 > Model of Model-View-Controller (MVC)
 
-MVC is an architectural pattern commonly used to enable modular designs and enforce separation of concerns. The Model represents application data, enforces business rules, and manages database access.
+MVC is an architectural pattern commonly used to enable modular designs and enforce separation of concerns based on the responsibility of each component. 
+- View is the interface that presents information to and accepts it from the user.
+- Model represents application data, enforces business rules, and manages database access.
+- Controller orchestrates requests from the view to the Model by interpreting the requests and invoking appropriate logics on the Model; it also decides how responses from the Model should be rendered on the View.
 
 In ISD, we use a hybrid frontend-backend MVC, with the frontend serving as the View. With a pure server-side rendering (SSR) framework, the entire MVC pattern can be embedded in the backend.
 
