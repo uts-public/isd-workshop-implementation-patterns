@@ -1,9 +1,9 @@
-This repository contains core implementation patterns and practices used in ISD. 
+# About This Repository
 
-## Javascript `fetch` for sending http requests
+This repository contains core implementation patterns and practices used in ISD.
 
-## Flask routes
+It is used as the main workshop material.
 
-## SQLite quries
+Your tutor will go through the materials in the workshop and allow time for you to practise with your group.
 
-## Git & GitHub
+Once the assignment task is released, you may be given time to work on the assignment during workshop sessions.
