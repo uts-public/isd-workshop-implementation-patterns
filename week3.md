@@ -20,6 +20,17 @@ Specifies intentionally untracked files to ignore on `.gitignore`:
 - If a file is already in the repository's index, and later included in `.gitignore`, to completely remove it, run `$ git rm --cached <file-name>`.
 - See [gitignore](https://git-scm.com/docs/gitignore) for patterns.
 
+| Example | Description |
+|-----|--------|
+| `**/old*` | Matches any file or folder starting with old at any depth. |
+| `**/e2e_testrunner/` | Matches all `e2e_testrunner/` folders. |
+| `**/welcome.py` | Matches files named `welcome.py`  at any depth. |
+| `local_stuffs/` | Matches only the `local_stuffs/` folder in the repo root. |
+| `**/venv/` | Ignores virtual environment folders at any depth. Similarly, you should also ignore `**/node_modules/` if you have them. |
+| `.vscode/` | Matches `.vscode/` in the repo root. |
+| `**/__pycache__/`, `.pytest_cache/` | Python cache folders, test caches. |
+| `*.env` | Environment files. |
+
 >`README.md`
 - A README file usually contains essential project information, including the project title, description, installation steps, usage instructions, technologies used, contribution guidelines, and license details.
 - For assignments, include branch information, dependencies, and instructions to run the project. [^3]
