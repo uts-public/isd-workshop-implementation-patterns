@@ -55,7 +55,7 @@ Relating it back to what we briefly covered in Week 2-database query protocols a
 
 When a transaction is started (automatically when the first database-modifying SQL statement is executed), it temporarily holds the intermediate state of the database until it is finalised (or committed, e.g., with `conn.commit()`). If you call `conn.close()` without committing, SQLite will automatically roll back uncommitted changes (stored in memory), and no actual modifications are made on your db. 
 
-> Think: How would you design your tests when testing databases?
+> Think: How would you design your tests when testing databases? Choices to make between temporily or permanently changing the database state. 
 
 ## E2E Testing
 
