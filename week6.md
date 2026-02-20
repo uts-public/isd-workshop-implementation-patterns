@@ -49,7 +49,13 @@ cursor.execute("""
 conn.commit()
 ```
 
-`cursor = conn.cursor()` creates a cursor for this connection session. `conn.commit()` applies all changes made during a transaction (actually modifies the db), with a transaction representing a sequence of one or more database operations (e.g., `INSERT`, `UPDATE`, `DELETE`). If you call `conn.close()` without committing, SQLite will automatically roll back uncommitted changes (stored in memory), and no actual modifications are made on your db. 
+`cursor = conn.cursor()` creates a cursor for this connection session. `conn.commit()` applies all changes made during a transaction (actually modifies the db), with a transaction representing a sequence of one or more database operations (or database-modifying SQL statement, e.g., `INSERT`, `UPDATE`, `DELETE`). 
+
+Relating it back to what we briefly covered in Week 2-database query protocols are stateful. When you connect to a database, the connection maintains the state. This state can include current transaction state (started, uncommitted changes), temporary tables, prepared statements, and cursor position in a query result. 
+
+When a transaction is started (automatically when the first database-modifying SQL statement is executed), it temporarily holds the intermediate state of the database until it is finalised (or committed, e.g., with `conn.commit()`). If you call `conn.close()` without committing, SQLite will automatically roll back uncommitted changes (stored in memory), and no actual modifications are made on your db. 
+
+> Think: How would you design your tests when testing databases?
 
 ## E2E Testing
 
