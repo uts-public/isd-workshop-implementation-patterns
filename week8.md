@@ -17,8 +17,8 @@ We implement server-side validation for email and password format during registr
 
 `sqlite3` query responses are sometimes hard to interpret or may not provide what the user needs. Hence your controller needs to return meaningful messages that can be understood by the developers and users. For example, when querying a user by email with `get_user_by_email`, if the queried user doesn't exist, `fetchone()` will return `None` instead of raising an error. In this case, your controller should interpret this as "Queried user does not exist."
 
-<!-- TODO: add more on testing (multiple files) -->
-The connection between the different components hence become
+### Request Flow
+The request flow between the different (MVC) components hence become
 
 ```mermaid
 flowchart TB
@@ -39,7 +39,19 @@ flowchart TB
     APIEndpoints -- "HTTP response" --> Frontend
 ```
 
-Separating controllers from routes allows controllers to be tested separately without HTTP requests. Refer to `backend/tests/test_controller.py`, which contains one test case using the `unittest` module.
+### Testing
+Separating controllers from routes allows controllers to be tested separately without starting the API server and initiating HTTP requests, which enables developers to perform unit testing efficiently. As an example, in the test case `test_admin_add_and_get_user()`, we add a new user with `add_new_user()` defined in the user controller, and test that the user has been successfully added to database with `view_user()`.
+
+The script `backend/tests/test_auth_api.py` contains tests for API endpoints. For simplicity, we will use the `unittest` module to manage API endpoint tests. *Other alternatives such as Postman and cURL are not required in ISD.* You need to import the `requests` module to enable sending HTTP requests, and use the following syntax to send the request and obtain the response. 
+``` python
+    response = requests.post(f"{BASE_AUTH_URL}/register", json=TEST_USER, headers=HEADERS)
+```
+
+To analyze the response, you can use `response.status_code` to get the status code,  `response.text` to get the response message, and `response.json()` to parse response in the JSN format, following syntax
+``` python
+    data = response.json()
+    print(data["user_id"])
+```
 
 ## Security Enhancement
 
@@ -95,7 +107,6 @@ In the above code,
 > API endpoint testing in Postman/cURL
 
 - Postman organizes tests by collections, each collection contains requests, 
-<!-- TODO: to suggest naming conventions; test runners in Postman. Postman is commonly used.  -->
 - Data should be sent in the body as raw JSON, not as URL parameters.
 - cURL is a command-line tool available on all major operating systems which also supports sending HTTP requests. The setup is much simpler for cURL and it can be used for API endpoint testing alongside development. The example command 
 ``` bash
