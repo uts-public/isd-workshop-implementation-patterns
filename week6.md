@@ -67,11 +67,23 @@ At this stage, our frontend and backend are not yet integrated, but we can begin
 
 ## Python Selenium
 
-Selenium interacts with HTML elements, and one method for selecting elements is to get elements by their ID using `find_element(By.ID, <element-id>)`. We will run through a frontend testing example (full implementation available in `test_register_e2e.py`) to test the behavior of our `register.html`.
+Selenium interacts with HTML elements, and one method for selecting elements is to get elements by their ID using `find_element(By.ID, <element-id>)`. We will run through a frontend testing example (full implementation available in `test_register_e2e.py`) to test the behavior of our `register.html`. You will need to import the following packages.
 
+``` python
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException, NoAlertPresentException
+from selenium.webdriver.chrome.options import Options
+```
+
+Then you can use the following syntax to perform user actions and access HTML elements.
 - `driver = webdriver.Chrome(options=chrome_options)` creates a new Selenium WebDriver instance for the Google Chrome browser. `options=chrome_options` signals the options are set to defaults, meaning that nothing is changed from Chrome's normal behavior.
 - `driver.get("http://localhost:8000/register.html")` instructs the driver to navigate to a specific URL.
 - `self.form = self.driver.find_element(By.ID, "register-form")` locates an HTML element with the id `register-form` on the currently loaded page. 
+
+Run the test script with command `python -m unittest frontend/tests/e2e/test_login_e2e.py`.
 
 ## Managing Tests
 
