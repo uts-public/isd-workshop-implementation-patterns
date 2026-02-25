@@ -15,6 +15,19 @@ Now routes only expose the API endpoints, get the data from the request and form
 The controllers `auth_controller.py` and `user_controller.py` reflect changes on the DAL. The controllers are designed with return values in the same format `{"status": "<success/failure>", "message": “xxx"}, status_code`
 We implement server-side validation for email and password format during registration in `auth_controller.py`. If the email and password meet formatting requirements, the user request is forwarded to the corresponding route.
 
+``` python
+import re
+
+def is_email_valid(email):
+    return bool(re.match(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$', email))
+```
+
+In the code above, `re` is the Python regex module, and here we want to match the email with the format `r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'`. 
+- this regex requires the email to be in the format of `x@y.z` where
+- `x` is a combination of letters (lower case or upper case), digits and some symbols (`._%+-`)
+- `y` is a combination of letters (lower case or upper case), digits and some symbols (`.-`)
+- `z` is a string of 2 or more letters (lower or upper case)
+
 `sqlite3` query responses are sometimes hard to interpret or may not provide what the user needs. Hence your controller needs to return meaningful messages that can be understood by the developers and users. For example, when querying a user by email with `get_user_by_email`, if the queried user doesn't exist, `fetchone()` will return `None` instead of raising an error. In this case, your controller should interpret this as "Queried user does not exist."
 
 ### Request Flow
