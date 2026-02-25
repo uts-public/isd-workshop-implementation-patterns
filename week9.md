@@ -77,6 +77,8 @@ Storing data in the backend session (physically on the server) is more secure th
 	- Flask reads the session ID from the cookie and retrieves the corresponding session data from the server
 	- this allows the server to identify the user and maintain state securely
 
+> Enabling Flask sessions
+
 Add the below settings in `app.py` to enable Flask sessions.
 
 ``` python
@@ -100,37 +102,73 @@ CORS(app,
 	supports_credentials=True)
 ```
 
-<!-- TODO: complete code examples -->
-To retrieve the data stored in `session`, you can use
-Create a `/me` endpoint for the frontend to verify user identity
-Clean the session before storing data into a new session
-Clean the session upon logging out
+> Storing user data after the user has logged in
 
-<!-- Todo: Other notes with “for flask sessions” on the backend code -->
-When not supplying all required fields in the frontend request, I got a CORS error (the error message should be propagated from the backend instead) – related to preflight OPTIONS request -> to check all error propagations
-CORS headers allow a server to tell the browser which origins are allowed to access its resources.
+We add the following to the function `login_user` on `auth_controller.py` to store the user data in the backend `session`.
+
+``` python
+session.clear() # clears the session for the newly logged in user
+session["user_name"] = user.name # stores key-value pair "user_name": user.name in the session object
+session["user_email"] = user.email # stores key-value pair "user_email": user.email in the session object
+```
+
+> Retrieving user identity from the backend `session`
+
+We have created a `/me` endpoint in `auth.py` which allows HTTP GET requests from the frontend to retrieve the user's identity from the backend `session`.
+
+``` python
+@auth_bp.route("/me", methods=["GET"])
+def me():
+    if "user_name" not in session:
+        return jsonify({"status": "error", "message": "Not logged in"}), 401
+    return jsonify({
+        "status": "success",
+        "user": {
+            "name": session["user_name"],
+            "email": session["user_email"],
+        }
+    }), 200
+```
+
+On the frontend welcome page, once a user is logged in and directed to the welcome page, we confirm the user's identity with the following `fetch` script.
+
+``` javascript
+fetch("http://127.0.0.1:8080/auth/me", {
+	method: "GET",
+	credentials: "include", // include cookies in the request
+})
+```
+
+> Clear session storage
+
+We also create an api endpoint `/logout` on `auth.py`, which clears the backend `session`.
+This is called by the frontend when a user clicks the logout button.
+
+``` python
+@auth_bp.route("/logout", methods=["GET"])
+def logout():
+    session.clear()
+    return jsonify({"status": "success", "message": "Logged out successfully"}), 200
+```
 
 ## UML Sequence Diagram
-<!-- TODO: complete -->
-Now let's visualise how the entire system connects
+Now let's visualise how the entire system connects thorugh a sequence diagram. You can refer to the example [Login Sequence Diagram](https://miro.com/app/board/uXjVGCAiuyA=/?share_link_id=10398528666) on Miro.
 
-## End-to-End (E2E) Tests
-<!-- TODO: complete -->
-Selenium is a widely accepted industry standard for E2E testing. 
+A sequence diagram is an interaction diagram that emphasizes the time-ordering of messages. It can be used to illustrate particular senarios involving the user interacting with the system. It should include:
+- External actor 
+- Lifeline of all participants
+- Messages
+- Sequence fragments (also called combined fragments, including loops, branches, alternatives)
 
-We provide examples of end-to-end (E2E) testing for pages `register.html`, `login.html`.
+For more details on notations, refer to the [Visual Paradiagm Guide](https://www.visual-paradigm.com/learning/handbooks/software-design-handbook/sequence-diagram.jsp).
 
-For `register.html` we check for missing fields, invalid email or password, when user registers successfully, duplicated registration
-
-For `login.html` missing fields, invalid email or password, when user logs in successfully, logs in unsuccessfully
-
-## Summary of Scripts Updated/Added
-<!-- TODO: double check -->
+## Summary of Updated/Added Scripts
 - `register.js`, `login.js`, `logout.js`
 	* On login, the password input type was temporarily changed to `text` to demonstrate E2E testing.
 - `logout.html`, `register_successful.html` (for a successful registration)
 - `welcome.html` (for a successful login)
 - `app.py`
+- `test_login_e2e.py`, `test_register_e2e.py`
 
 ## Extensions 
 > Server-Side Rendering (SSR)
