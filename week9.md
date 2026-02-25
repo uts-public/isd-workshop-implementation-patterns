@@ -58,11 +58,6 @@ One common mitigation strategy is to use the pattern *frontend cookie + backend 
 - You can control the cookie-sending behavior by setting the `credentials` option in the `fetch` request. `credentials: "include"` tells the browser to include cookies (and HTTP auth headers) with all requests, including cross-origin requests. This requires server to allow it via CORS (Cross-Origin Resource Sharing).
 - If the cookie is `HttpOnly`, JavaScript cannot read it via `document.cookie` -> inspect with your browser's developer tools (e.g., on Chrome, Inspect -> Application -> Cookies).
 
-> Same-origin (as opposed to cross-origin)
-- Same protocol: `http` or `https`
-- Same domain (host): `localhost`, `127.0.0.1`, etc
-- Same port
-
 > Backend Flask `session`
 
 Storing data in the backend session (physically on the server) is more secure than storing it in the frontend. The steps below explains how Flask backend `session` works with the frontend cookie.
@@ -164,11 +159,10 @@ For more details on notations, refer to the [Visual Paradiagm Guide](https://www
 
 ## Summary of Updated/Added Scripts
 - `register.js`, `login.js`, `logout.js`
-	* On login, the password input type was temporarily changed to `text` to demonstrate E2E testing.
+	* On login, the password input type was temporarily changed to `text` to demonstrate E2E testing (demonstrated in Week 10).
 - `logout.html`, `register_successful.html` (for a successful registration)
 - `welcome.html` (for a successful login)
 - `app.py`
-- `test_login_e2e.py`, `test_register_e2e.py`
 
 ## Extensions 
 > Server-Side Rendering (SSR)
