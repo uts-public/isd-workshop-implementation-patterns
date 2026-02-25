@@ -58,7 +58,7 @@ app.register_blueprint(auth_bp,url_prefix = "/auth")
 
 An endpoint defines the access point (a URL + an HTTP method); the endpoint function defines the behavior. Let's look at the implementation of API endpoint: `http://127.0.0.1/auth/login` in `auth.py`.
 
-```
+``` python
 auth_bp = Blueprint("auth",__name__)
 
 @auth_bp.route('/login',methods=["POST"])
