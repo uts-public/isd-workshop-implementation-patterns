@@ -57,6 +57,19 @@ When a transaction is started (automatically when the first database-modifying S
 
 > Think: How would you design your tests when testing databases? Choices to make between temporily or permanently changing the database state. 
 
+## Database Design
+
+### Entity-Relationship-Diagram (ERD)
+To enable the above, we now need to extend our data model for it to capture project and allocation. You can refer to the [Example ERD](https://studentutsedu-my.sharepoint.com/:f:/g/personal/yining_hu_uts_edu_au/IgASfeLMaVrsRbJqYaubMP1NAe0HFMJDZ-jYJL4U1IPzCTU?e=Ud5XlC).
+
+Note that there's a one-to-many relationship between the project and students, meaning that one project can have multiple students allocated. This complicates the database design as we want to avoid storing multiple values in one cell. Hence we create a new table to store allocations. Allocations, which are uniquely identified pairs combining a student and a project. 
+
+You need to create corresponding tables for the two new entities. For simplicity we are not storing the admin details in the database, but only on the backend hard-coded in `models/admin.py`. 
+
+<!-- TODO: refine -->
+### Data Flow Diagram (DFD)
+[Example DFD](https://miro.com/app/board/uXjVGCAiuyA=/?share_link_id=10398528666)
+
 ## E2E Testing
 
 End-to-end (E2E) testing is performed to verify the overall behavior of a full-stack application. It often focuses on the frontend, simulating user interactions through the browser.
@@ -123,3 +136,5 @@ def test_name_empty(self):
 
 > Caveat: HTML5 form validation is performed by modern browsers and may cause E2E tests to fail in certain cases. For example, our `<input>` field password is of type password. Chrome automatically displays a browser-generated alert when the field is empty, which differs from our custom alert "Please enter your password.". If the test checks the alert text using exact matching, it will fail.
 
+## Extensions
+- [Normal Forms](https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/) in database design.
