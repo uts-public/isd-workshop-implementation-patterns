@@ -66,7 +66,7 @@ You can include the JavaScript file `register.js` and refer to it in `register.h
 - the callback function (unnamed in this case) runs when the DOM content is loaded. Callback functions are an essential concept in JavaScript for handling asynchronous events.
 - `const form = document.getElementById("register-form");` finds the HTML element with id `register-form` and stores it in the form variable. Similarly, `const name = document.getElementById("name").value` gets the value the user typed into the input with id `name`.
 - `form.addEventListener("submit", function (event) { ... });` adds a listener for the `submit` event of the form.
-- `event.preventDefault();` prevents the form from performing its default action, which is to send data to the server and reload the page. This is essential for client-side validation or custom handling.
+- `event.preventDefault();` prevents the form from performing its default action, which is to send data to the server and reload the page.
 
 
 ```
@@ -84,6 +84,8 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 ```
+
+*Client-side validation* is primarily about improving the user experience and reducing unnecessary server load, and is not a security measure. On `register.html`, we add the `required` attribute to the checkbox element `<input type="checkbox" id="tosCheckbox" name="option1" value="yes" required/>`. This allows the browser to check whether the checkbox has been ticked before the user submits the form and provide immediate feedback if it hasn't. Other checks you may perform with client-side validation include type or pattern checks for input fields (example available from Week 9). Security-critical validation should be performed on the server side (example available from Week 7).
 
 > Dynamic Data Passing via URL
 
@@ -286,6 +288,21 @@ async function runTasks() {
   }
 }
 ```
+
+### Avoid Race Conditions
+<!-- TODO: add content -->
+
+A race condition happens when two or more asynchronous operations compete, and the program behavior depends on the order they finish.
+
+> Common Causes in JS
+- Concurrent async calls modifying shared state
+- Event handlers firing in unpredictable order
+- DOM updates depending on async results
+- Timers (setTimeout, setInterval) conflicting with async code
+
+> Strategies to Avoid Race Conditions
+- Use await to sequence async operations
+- Chain Promises instead of firing them blindly
 
 ## Styling with Plain CSS
 Include your CSS style sheet in the `<head>` element on your HTML files as follow.
