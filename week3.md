@@ -118,6 +118,9 @@ If you start your project locally, you can later add a remote with `$ git remote
     * GitHub typically enforces reviews before merging. 
     * If there are conflicts, the PR cannot be merged until the conflicts are resolved and the fixes are pushed to the same remote feature branch, updating the existing PR.
     * After Developer A (`feature/login`) merges a PR into `main` on the remote, Developer B (`feature/register`) should fetch commits from `origin/main` and merge into `feature/register`. 
+- Making changes while a PR is open
+    * A PR tracks the branch as it evolves.
+    * New commits pushed to that branch are automatically included in the PR.
 
 ## GitHub Projects
 *Project management | linking commits to issues for traceability*
