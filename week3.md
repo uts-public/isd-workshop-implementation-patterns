@@ -117,6 +117,7 @@ If you start your project locally, you can later add a remote with `$ git remote
     * Once changes are pushed to the remote feature branch, you can propose a PR to merge the feature branch into the main branch. 
     * GitHub typically enforces reviews before merging. 
     * If there are conflicts, the PR cannot be merged until the conflicts are resolved and the fixes are pushed to the same remote feature branch, updating the existing PR.
+    * After Developer A (`feature/login`) merges a PR into `main` on the remote, Developer B (`feature/register`) should fetch commits from `origin/main` and merge into `feature/register`. 
 
 ## GitHub Projects
 *Project management | linking commits to issues for traceability*
