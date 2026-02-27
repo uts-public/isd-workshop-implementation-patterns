@@ -161,7 +161,7 @@ More details on [MDN HTTP Response Status Code](https://developer.mozilla.org/en
 
 An HTTP request (with cURL) may look like 
 ``` bash
-cURL -X POST http://127.0.0.1:8080/welcome \
+curl -X POST http://127.0.0.1:8080/welcome \
      -H "Content-Type: application/json" \
      -d '{"name":"TU1"}'
 ```

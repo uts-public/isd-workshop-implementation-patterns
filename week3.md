@@ -3,30 +3,32 @@
 ## Git
 *Open-source industry standard version control*
 
->Initialization
+> Initialization
 Initialize an empty Git repository with `$ git init` inside the project root folder. This adds a `.git/` folder to the project root. `.git/` contains all metadata and history Git needs to track and manage the project.
-- Always run Git commands from the project root directory containing the .git/ folder.
+- Always run Git commands from the project root directory containing the `.git/` folder.
 - Avoid nested Git folders.
 
->Configurations
-Add your name and email with the following commands, allowing you to be identified as the author of your commits [^bignote].
-- `$ git config --global user.name "Your Name Comes Here"`
-- `$ git config --global user.email you@yourdomain.example.com`
+> Configurations
+Add your name and email with the following commands, allowing you to be identified as the author of your commits [^1].
+- `$ git config user.name "<your-name>"`
+- `$ git config user.email "<your-email>"`
+- Add `--global` for global config
 
 > `.gitignore`
 Specifies intentionally untracked files to ignore on `.gitignore`:
-- `.gitignore` contains items like local developments, logs, temporary files, virtual environments, and compiled code, os/language specific files, files containing sensitive data, dependencies, etc. 
+- For files you don't intend to share with other developers
+- Contains items like local developments, logs, temporary files, virtual environments, and compiled code, os/language specific files, files containing sensitive data, dependencies, etc. 
 - Create a file `.gitignore` if you don't have one.
 - If a file is already in the repository's index, and later included in `.gitignore`, to completely remove it, run `$ git rm --cached <file-name>`.
 - See [gitignore](https://git-scm.com/docs/gitignore) for patterns.
 
-| Example | Description |
+| Pattern | Description |
 |-----|--------|
-| `**/old*` | Matches any file or folder starting with old at any depth. |
+| `**/old*` | Matches any file or folder starting with "old" at any depth. |
 | `**/e2e_testrunner/` | Matches all `e2e_testrunner/` folders. |
 | `**/welcome.py` | Matches files named `welcome.py`  at any depth. |
 | `local_stuffs/` | Matches only the `local_stuffs/` folder in the repo root. |
-| `**/venv/` | Ignores virtual environment folders at any depth. Similarly, you should also ignore `**/node_modules/` if you have them. |
+| `**/venv/` | Ignores virtual environment folders at any depth. Similarly, you should also ignore `**/node_modules/` once you have them. |
 | `.vscode/` | Matches `.vscode/` in the repo root. |
 | `**/__pycache__/`, `.pytest_cache/` | Python cache folders, test caches. |
 | `*.env` | Environment files. |
@@ -36,7 +38,7 @@ Specifies intentionally untracked files to ignore on `.gitignore`:
 - For assignments, include branch information, dependencies, and instructions to run the project. [^3]
 
 ### Key Concepts
->Branch
+> Branch
 
 Branches exist both local and remote
 - The main/master branch is usually used for stable or default code. 
@@ -45,25 +47,26 @@ Branches exist both local and remote
 - A *tracking branch* is a local branch linked to a remote branch.
 - `$ git cherry-pick` can pick particular commits from other branches.
 
->Commit
+> Commit
 
 Commits are snapshots of your project.
 - Identified by hashes, the first few digits of a hash are usually enough to identify a commit.
 - Add a message directly to the commit with `$ git commit -m "a short description of the commit"`.
 - Add a custom message by using `$ git commit` which opens a `Vim` editor. You can use the `type(scope): description` convention, e.g., "implement(login): add server-side validation for user login".
 - View commit logs with `$ git log`
-- Use `$ git log --oneline --graph --decorate –all` for a graph view.
+- Use `$ git log --oneline --graph --decorate -–all` for a graph view.
 - `$ git show <commit-hash>` shows the commit message, author/date, line-by-line diffs.
 
->Areas
-- Working directory: the files you are currently editing.
+> Areas
+- Working directory: the files you are currently editing. One working tree per repository, based on the `HEAD`.
 - Staging area (index): files added with `$ git add`.
 - Local repository: contains history of all committed snapshots; commit changes from index to local repository with `$ git commit`.
 - Check status with `$ git status`.
 
->HEAD
-- HEAD is a pointer to your current working commit, i.e., the commit your working directory and index are based on. 
-- HEAD is a local reference, meaning it exists only within your individual repository and is not affected by changes on a remote, shared repository until you push or pull changes. 
+>`HEAD`
+- `HEAD` is a pointer to your current working commit, i.e., the commit your working directory and index are based on. 
+- In one Git repository, there is always exactly one `HEAD` at any point in time.
+- `HEAD` is a local reference, meaning it exists only within your individual repository and is not affected by changes on a remote, shared repository until you push or pull changes. 
 
 > Push
 - `$ git push` is used to upload committed changes from your local Git repository to a remote repository.
@@ -79,18 +82,21 @@ Commits are snapshots of your project.
     * If both branches modified the same lines of code, Git pauses the merge and marks the files with conflict markers.
     * You can manually edit the conflicted files by keeping the changes you want (make sure to delete the markers `<<<<<<<`, `=======`, and `>>>>>>>`).
     * Stage the changes with `$ git add`; then complete the merge with `$ git commit`
-<!-- - `$ git rebase` is only used for local changes that are not pushed to remote; it rewrites the history to achieve a linear commit history, making it easy to read; it is unlikely to be needed in ISD -->
+
+> Refer to the [Git Cheat Sheet](https://git-scm.com/cheat-sheet).
 
 ## GitHub
 *Enterprise hosted remote for collaboration*
 
-> Github Authentication
+> Github authentication
 
 Configure GitHub authentication by adding a SSH Key
 1. Generate a key pair with `$ ssh-keygen -t ed25519 -C <label>`, where `ed25519` is a modern secure encryption algorithm.
 2. Copy your public key to your GitHub Account.
+3. Possible error "fatal: Could not read from remote repository." 
+    - Add GitHub to `known_hosts` with `$ ssh-keyscan github.com >> ~/.ssh/known_hosts` (appends GitHub's public SSH key to `known_hosts`).
 
-> Cloning a Repository
+> Cloning a repository
 
 If you want to start based on existing content, you do a `$ git clone <url> <folder-name>` where `<folder-name>` is the local folder name.
 - Clones the entire repository, including all branches and the full commit history.
@@ -98,8 +104,7 @@ If you want to start based on existing content, you do a `$ git clone <url> <fol
 - The other branches exist as remote tracking branches, but not as local branches by default.
 - `$ git checkout feature/login` creates a local branch `feature/login` tracking `origin/feature/login`.
 
-
-> Add a Remote
+> Add a remote
 If you start your project locally, you can later add a remote with `$ git remote add <name> <url>`, where `<name>` is the alias you want to use for the remote, usually `origin`.
 - You don't specify the branch when adding the remote.
 - Specify the branch when pushing to the remote (and set upstream branch) with `$ git push -u <remote> <local-branch>:<remote-branch>`, where `-u` is the shorthand for `--upstream`.
@@ -138,7 +143,7 @@ If you start your project locally, you can later add a remote with `$ git remote
 - You can also close relevant sub-issues with the keyword `Closes` in a PR's description.
 
 <!-- footnotes -->
-[^bignote]: Include the full official name to clearly identify the author in assignment marking.
+[^1]: Include the full official name and UTS email to clearly identify the author in assignment marking.
 
 [^2]: This will be used to understand individual contributions in assignment marking.
 
