@@ -1,6 +1,7 @@
 # Frontend-Backend Integration
 
-## Sending HTTP requests with JavaScript fetch
+## Implementation
+### Sending HTTP requests with JavaScript fetch
 The JavaScript `fetch` allows sending HTTP requests. It is used to enable the frontend to send HTTP requests to backend APIs. 
 
 We will demonstrate the use of JavaScript `fetch` through `login.js`.
@@ -48,7 +49,7 @@ fetch("http://127.0.0.1:8080/auth/login", {
 	.catch((error) => console.error("Error:", error));
 ```
 
-## Frontend Cookie + Backend Session
+### Frontend Cookie + Backend Session
 In Week 4, we used frontend `sessionStorage` to store a user's information after the user has logged in, and pass variables between pages. However, it is not secure because it is fully accessible to JavaScript and offers no built-in access control. Users who control the browser environment can modify `sessionStorage` values using developer tools. Therefore, `sessionStorage` is generally used only for non-sensitive UI data. User details stored in the frontend `sessionStorage` can be stolen upon a successful XSS (cross-site scripting) attack, where the attacker injects JavaScript inside your page that can read from `sessionStorage`.
 
 One common mitigation strategy is to use the pattern *frontend cookie + backend session*. We will walk through how it works using the user login example.
@@ -146,6 +147,18 @@ def logout():
     return jsonify({"status": "success", "message": "Logged out successfully"}), 200
 ```
 
+### DOM Manipulation With JavaScript
+On the welcome page, we display a logout button for logged-in users and a message prompting users to log in if they are not authenticated. This requires different UI for different users. We use JavaScript below to insert the logout button so that it is only rendered for logged-in users.
+- `document.createElement` creates the `button` element
+- `appendChild` appends the logout button to the `mainContainer` element
+
+``` javascript
+const logoutBtn = document.createElement("button");
+logoutBtn.id = "logoutBtn";
+logoutBtn.textContent = "Logout";
+mainContainer.appendChild(logoutBtn);
+```
+
 ## UML Sequence Diagram
 Now let's visualise how the entire system connects thorugh a sequence diagram. You can refer to the example [Login Sequence Diagram](https://miro.com/app/board/uXjVGCAiuyA=/?share_link_id=10398528666) on Miro.
 
@@ -157,11 +170,12 @@ A sequence diagram is an interaction diagram that emphasizes the time-ordering o
 
 For more details on notations, refer to the [Visual Paradiagm Guide](https://www.visual-paradigm.com/learning/handbooks/software-design-handbook/sequence-diagram.jsp).
 
-## Summary of Updated/Added Scripts
-- `register.js`, `login.js`, `logout.js`
-	* On login, the password input type was temporarily changed to `text` to demonstrate E2E testing (demonstrated in Week 10).
-- `logout.html`, `register_successful.html` (for a successful registration)
-- `welcome.html` (for a successful login)
+## Summary of Major Code Changes
+- `logout.html`
+- `register_successful.html`
+	* Confirms registration status after successful student registration
+- `welcome.html`
+	* Student page after successful login.
 - `app.py`
 
 ## Extensions 
