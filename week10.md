@@ -2,7 +2,33 @@
 
 Now let's extend the functionality of the software. We also introduce a new role — the admin, who has different access from a student. We will enable the admin to manage projects and allow students to self-assign to projects.
 
-## Avoid Race Conditions
+## Handling Asynchronous Updates
+
+### Asynchronous Loading
+Creating a new or modifying a project updates the project list. To ensure the frontend shows the user the up-to-date list of projects, we define `loadProjects` as follows. In `project-dashboard.js`, we call `loadProjects` on the initial page load and after a project is removed.
+
+``` javascript
+async function loadProjects() {
+    try {
+        const response = await fetch("http://127.0.0.1:8080/projects/list");
+        const data = await response.json();
+
+        if (data.status !== "success") return;
+
+        allProjects = data.projects;
+        renderProjects(allProjects);
+    } catch (err) {
+        console.error("Error loading projects:", err);
+    }
+}
+```
+
+If you want continuous updates of projects, you can configure `loadProjects` to be called at a specific interval (e.g., every 5000 ms) with
+``` javascript
+setInterval(loadProjects, 5000);
+```
+
+### Avoid Race Conditions
 Asynchronous operations (Promises, `setTimeout`, `fetch`, event listeners) can complete in an unpredictable order, resulting in race conditions. For example, we want to make sure only the admin can create a project (only the admin can access the create-project page). If we check the user's role and render the UI in the following manner, we may have a race condition, as `fetch` is async and the role check is not guaranteed to complete before the UI is rendered.
 
 ``` javascript
@@ -192,33 +218,25 @@ def test_name_empty(self):
 
 > Caveat: HTML5 form validation is performed by modern browsers and may cause E2E tests to fail in certain cases. For example, our `<input>` field password is of type password. Chrome automatically displays a browser-generated alert when the field is empty, which differs from our custom alert "Please enter your password.". If the test checks the alert text using exact matching, it will fail.
 
-<!-- TODO: refine -->
-## Summary of Updated/Added Scripts
-- `register.js`, `login.js`, `logout.js`
-	* On login, the password input type was temporarily changed to `text` to demonstrate E2E testing
+## Summary of Major Code Changes
+- `auth_controller.py`, `auth.py`
+    * Enables backend session storage for a logged-in user's identity
+    * Enables retrival of user's identity from backend session
+    * Clears backend session when a user logs out
+- `login.js`, `login.html`
+	* Change the password input type to `text` to demonstrate E2E testing (bypassing browsers HTML5 validations)
+    * Enables role selection upon logging in
+    * Enables backend session storage for a logged-in user's identity 
+- `logout.js`
+    * Clears backend session storage through JavaScript `fetch`
 - `test_login_e2e.py`, `test_register_e2e.py`
-- `project-form.html`, `project-form.js`
-    * Create, edit should be on a new page with a form
+    * E2E testing scripts with limited test cases.
 - `welcome.html`, `welcome.js`
-    * retrieves the project if found
-    * if no project is found, show a link to project-dashboard
-    * changed the method for “view-project-by-student” to POST to enable payload to be added to the request (instead of using parameters) 
+    * Show a link to the project dashboard if no project is found
+- `project-form.html`, `project-form.js`
+    * Enables admin to create and update a project.
 - `project-dashboard.html`, `project-dashboard.js`
-    * shared by students and admin: student gets only a view button; admin gets view, edit, delete (delete project with all its allocations)
-    * on an individual project page, the admin can assign and remove students
-    * once an admin logs in, they should see all projects
-    * admin can add a new project
-    * Delete prompts with an alert for user to confirm before proceeding
-    * project allocations, project list need to be updated upon CRUD
-    * enable search for projects in the frontend/search users by admin in the frontend
-    * using insertBefore to add new html elements
+    * Shared by students and admin. Students can view (search) all projects; admin can view (search), create, edit, delete.
+    * Delete a project removes all its allocations.
 - `project-status.html`, `project-status.js`: 
-    * student gets a self-assign (double self-assign should get an alert, trying to join a project with > project_obj.max_students students should get an alert), admin gets an assign button
-    * project page shows the current allocation
-    * Using appendChild to add new html elements
-    * Async functions loadAllocations() loadProjects() and use await to call them;
-- `login.html`, `login.js`
-    * add an element role, which is checked upon login
-    * if role == user -> continue with user login
-    * user login should be logged into the db
-    * if role == admin -> go to admin-dashboard
+    * Shared by students and admin. Student can self-assign to one project; admin can assign a student to and remove a student from a project.
