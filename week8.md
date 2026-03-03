@@ -34,7 +34,7 @@ In the code above, `re` is the Python regex module, and here we want to match th
 The request flow between the different (MVC) components hence become
 
 ```mermaid
-flowchart TB
+flowchart BT
     Database["Database"]
     DAL["DAL (Model)"]
     Controller["Controller"]
@@ -43,11 +43,11 @@ flowchart TB
 
     Frontend -- "HTTP request" --> APIEndpoints
     APIEndpoints -- "Route request to controller" --> Controller
-    Controller -- "Invoke business logic & validation" --> DAL
+    Controller -- "Invoke business logic & Send requests to access/modify data" --> DAL
     DAL -- "Execute SQL query" --> Database
 
     Database -- "Return query results" --> DAL
-    DAL -- "Map data to domain objects (through DAOs)" --> Controller
+    DAL -- "Responses (data, status, notifications of changes)" --> Controller
     Controller -- "Prepare API response" --> APIEndpoints
     APIEndpoints -- "HTTP response" --> Frontend
 ```
