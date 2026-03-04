@@ -177,4 +177,4 @@ To ensure request handling efficiency, we may consider the following aspects.
 - Select production-grade web servers, such as Nginx, Apache.
 - Leverage load-balancers, auto-scaling, firewalls, DDos protection of cloud services.
 
-[^1] Project bidding logic is not fully incorporated in the sample code
+[^1]: Project bidding logic is not fully incorporated in the sample code
