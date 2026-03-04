@@ -103,13 +103,7 @@ function App() {
 }
 ```
 
-- Individual component, e.g., `./components/Register`
-    * A component is a reusable piece of UI.
-    * JSX syntax discussed below.
-    * `export default Register` 
-        + `export` allows this module/file to share something with other files.
-        + `default` means this is the primary export of the file.
-        + Now you can use `import Register from './Register.jsx';` to import the `Register` component on `App.jsx`.
+- Individual component, e.g., `./components/Register`, is a reusable piece of UI.
 
 > Run the React frontend from the `week11/` folder
 
@@ -121,12 +115,68 @@ The `npm run dev` command (also called "dev script") starts the project in devel
 
 ## Re-Write the Frontend in React
 
-> JSX - React syntax
+Now we take a closer look `./components/Register.jsx`. 
 
-> Steps to convert Plan JS + HTML Code to JSX
-1. Convert html to jsx (wrapped in a pair of `<>` and `</>` - shorthand for `React.Fragment`) https://transform.tools/html-to-jsx
-    - Remove everything in <head></head>
-2. Add routes import export functions
-3. Use states, use effect for default loading of projects, allocations, navigation, Link
+``` jsx
+function Register() {
+    const [something, setSomething] = React.useState(''); //'' for string default; false for boolean default
+    const navigate = useNavigate();
 
-> Keep things modular
+    const handleRegister = () => {...}
+    const loadSomething = async () => {
+        try {
+            const response = await fetch("URL", {...});
+            const data = await response.json();
+            setSomething(data.something.someattribute);
+        } catch (err) {...}
+    }
+    const handleRegister = async (event) => {
+        event.preventDefault();
+        ...
+    }
+
+    React.useEffect(() => {
+        loadSomething();
+    }, [dependencies])
+
+    return (/*the returned HTML goes here; wrapped in a a single parent element*/);
+};
+export default Register;
+```
+
+- `function Register() {...};` is a "function components" (also called "functional components") 
+    * function components are plain JavaScript functions that accept data as input (called "props") and return React elements that describe what should be rendered.
+- `export default Register` 
+    * `export` allows this module/file to share something with other files.
+    * `default` means this is the primary export of the file.
+    * Now you can use `import Register from './Register.jsx';` to import the `Register` component in `App.jsx`.
+- React `<Link>`
+    * `<Link>` comes from `react-router-dom`.
+    * It allows client-side navigation without reloading the page.
+    * It supports linking to external URLs and to other React routes.
+- React `useEffect`
+    * A built-in React hook
+        * Only call Hooks at the top-level, not inside loops, conditions or nested functions.
+        * Only call Hooks from React function components.
+    * A function that allows you to perform side effects, e.g., data fetching, manually modifying the DOM
+        + A side effect is any operation that interacts with systems beyond the scope of the current component and its rendering process.
+    * Use the `useEffect` Hook when you need to synchronize your component with an external system.
+    * Calling `loadSomething` inside `useEffect` prevents it to be called in every render to avoid infinite loops or triggering duplicated API calls.
+        + `dependencies` tells React to run this effect again when these values change.
+- React `useState`
+    * A built-in React hook
+    * Adds state variables to functional components and provides a function to update them.
+    * Use `useState` when a functional component needs to remember data across re-renders and that data affects the user interface.
+    * Prevents triggering duplicated API calls.
+- Event handlers to manager user interactions
+    * For logic that runs in response to specific user actions, e.g., button click, form input.
+- Returned HTML 
+    * Convert html (from `register.html`) to jsx (wrapped in a pair of `<>` and `</>` - shorthand for `React.Fragment`) https://transform.tools/html-to-jsx
+        + The entire returned JSX in return must be wrapped in a single parent element (commonly a `<div>` or `<>...</>` fragment).
+    * Remove everything in <head></head>
+        * React components only return body content.
+    * React syntax for conditional rendering shorthand `{showLoginLink && <Link to='/Login'>Already have an account? Login here</Link>}`
+        + Uses JavaScript logical AND (`&&`) for conditional rendering.
+        + React evaluates the expression inside `{}`.
+        + If `showLoginLink` is true, the `<Link>` is rendered.
+        + If `showLoginLink` is false, React renders nothing.
