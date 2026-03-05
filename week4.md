@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 ```
 
-To retrive the variables on the welcome page, we can create a `welcome.js`, we can use `URLSearchParams(window.location.search)` as shown below. 
+To retrive the variables on the welcome page, we create a `welcome.js`, and use `URLSearchParams(window.location.search)`: 
 
 ``` js
 document.addEventListener("DOMContentLoaded", function () {
@@ -194,7 +194,9 @@ Is persistent, which means the data remains even if you:
 - Refresh or navigate away from the page
 
 ## Managing Asynchronous Operations in JavaScript: Callbacks, Promises, and Async/Await [^2]
-JavaScript is single-threaded meaning it can only do one thing at a time. If you try to run long operations (like network requests, file I/O, or timers) synchronously, it will block everything else, including updating the UI or responding to user actions. Using asynchronous callbacks or Promises allows the code to continue running while waiting for long operations.
+JavaScript is single-threaded meaning it can only do one thing at a time. If you try to run long operations (like network requests, file I/O, or timers) synchronously, it will block everything else (e.g., UI rendering), including updating the UI or responding to user actions. 
+
+*Asynchronous functions* allow other code to continue executing while a task is waiting, which means the order of completion is not guaranteed (leading to potential *Race Conditions* - see below). Because of this, you often use callbacks (or Promises / async-await) to ensure code runs after the asynchronous task finishes. (See below)
 
 ### Callbacks (Callback Functions)
 In JavaScript, a callback is a function that is passed as an argument to another function and is executed later, usually after some operation completes. Callbacks define what should run after an operation completes. Callbacks themselves are normal (synchronous) functions. Callbacks are very common in async operations like timers, events, and I/O. 
@@ -208,9 +210,9 @@ function createAudioFileAsync(audioSettings, callback) {
 ```
 
 In the example above,
-- `createAudioFileAsync` is function that accepts one argument: `callback`.
 - `callback` is a function, which `createAudioFileAsync` will call later with the `result`.
 - `setTimeout` is a built-in *asynchronous function*; the first argument `function() { ... }` calls the `callback` function (after the specified timeout); the second argument is the delay/timeout in milliseconds.
+  * Suitable for operations such as HTTP reqeuests, accessting a database, getting user input, etc.
 
 ### Promises
 A Promise is an object representing the eventual completion or failure of an asynchronous operation. Asynchronous functions often return a Promise instead of returning the value directly. 
@@ -307,8 +309,6 @@ async function runTasks() {
 ```
 
 ### Avoid Race Conditions
-<!-- TODO: add content -->
-
 A race condition happens when two or more asynchronous operations compete, and the program behavior depends on the order they finish.
 
 > Common Causes in JS
