@@ -6,7 +6,7 @@ In most web servers, if you request a directory path (e.g., `http://localhost:80
 
 Below is a code snippet for a very basic `index.html`.
 
-```
+``` html
 <!doctype html>
 <html>
   <head>
@@ -69,7 +69,7 @@ You can include the JavaScript file `register.js` and refer to it in `register.h
 - `event.preventDefault();` prevents the form from performing its default action, which is to send data to the server and reload the page.
 
 
-```
+``` js
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("register-form");
 
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
 - `window.location.href` changes the current page URL, effectively redirecting the browser to another page.
 - `welcome.html?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}` uses *template literal* to embed variables into strings, `encodeURIComponent(name)` ensures special characters like spaces, &, ? are URL-safe.
 
-```
+``` js
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("register-form");
 
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
 ```
 
 To retrive the variables on the welcome page, we can create a `welcome.js`, we can use `URLSearchParams(window.location.search)` as shown below. 
-```
+``` js
 document.addEventListener("DOMContentLoaded", function () {
   const welcomeMessage = document.getElementById("welcome-message");
   const logoutButton = document.getElementById("logoutBtn");
@@ -143,7 +143,7 @@ Query parameters, however, expose all data in the URL (visible to users and brow
 `sessionStorage` allows you to store data for the current browser session. The data is cleared when the tab or browser is closed. In the code below, `sessionStorage.setItem("user", JSON.stringify(user))` stores the user as a json in the `sessionStorage`, which can be retrieved on `welcome.js` with `const user = JSON.parse(sessionStorage.getItem("user"));`. You should clear the `sessionStorage` with `sessionStorage.clear();` to remove all data stored in the browser session, e.g., when a user logs out. 
 
 Example `register.js`
-```
+``` js
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("register-form");
 
@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
 ```
 
 Example `welcome.js`
-```
+``` js
 document.addEventListener("DOMContentLoaded", function () {
   const welcomeMessage = document.getElementById("welcome-message");
   const logoutButton = document.getElementById("logoutBtn");
@@ -187,7 +187,7 @@ JavaScript is single-threaded meaning it can only do one thing at a time. If you
 ### Callbacks (Callback Functions)
 In JavaScript, a callback is a function that is passed as an argument to another function and is executed later, usually after some operation completes. Callbacks define what should run after an operation completes. Callbacks themselves are normal (synchronous) functions. Callbacks are very common in async operations like timers, events, and I/O. 
 
-```
+``` js
 function createAudioFileAsync(audioSettings, callback) {
   setTimeout(function() {
     callback(result);
@@ -205,7 +205,8 @@ A Promise is an object representing the eventual completion or failure of an asy
 
 Instead of passing callbacks into a function, you can attach callbacks to a Promise. The *register callbacks* `.then`, `.catch`, `.finally` are methods used on a Promise object that run when the Promise settles (either *fulfilled (resolved)* or *rejected*)
 - `.then(onFulfilled, onRejected)` registers callbacks for success and failure. 
-```
+
+``` js
 promise
   .then(
     value => console.log("Success:", value), // onFulfilled
@@ -213,15 +214,18 @@ promise
   );
 ```
 - `.catch(onRejected)` registers a callback for rejection only
-```
+
+``` js
 promise
   .catch(error => console.error("Caught error:", error));
 ```
+
 - `.finally(onFinally)` registers a callback that runs regardless of success or failure (doesn't receive the resolved value or the rejection reason)
 
 
 > With callback-style syntax, we define `createAudioFileAsync`, with a `successCallback` and a `failureCallback`
-```
+
+``` js
 function successCallback(result) {
   console.log(`Audio file ready at URL: ${result}`);
 }
@@ -235,7 +239,7 @@ createAudioFileAsync(audioSettings, successCallback, failureCallback);
 
 > Using Promises, the above example becomes
 
-```
+``` js
 createAudioFileAsync(audioSettings).then(successCallback, failureCallback);
 ```
 
@@ -244,7 +248,7 @@ A common need is to execute two or more asynchronous operations back to back, wh
 
 > Classic callback hell
 
-```
+``` js
 doSomething(function (result) {
   doSomethingElse(result, function (newResult) {
     doThirdThing(newResult, function (finalResult) {
@@ -262,7 +266,7 @@ In the above code,
 
 > With Promises, the above code becomes:
 
-```
+``` js
 doSomething()
   .then(result => doSomethingElse()) // doSomethingElse is independent from result
   .then(newResult => doThirdThing(newResult)) // doThirdThing depends on newResult
@@ -276,7 +280,8 @@ where,
 
 > `async/await` syntax
 `async/await` is built on top of Promises (for clarity). The `async` function declaration creates a binding of a new `async` function to a given name. The `await` keyword is permitted within the function body, enabling asynchronous, promise-based behavior to be written in a cleaner style and avoiding the need to explicitly configure promise chains. The equivalent `async/await` version of the above code is:
-```
+
+``` js
 async function runTasks() {
   try {
     const result = await doSomething();
@@ -307,7 +312,7 @@ A race condition happens when two or more asynchronous operations compete, and t
 ## Styling with Plain CSS
 Include your CSS style sheet in the `<head>` element on your HTML files as follow.
 
-```
+``` html
 <head>
   <title>Account Page</title>
   <link rel="stylesheet" href="style.css" />
@@ -318,7 +323,7 @@ Include your CSS style sheet in the `<head>` element on your HTML files as follo
 
 An *element selector* styles all elements of a given type. E.g., the following code snippet applies the defined style to all `<h1>` elements. More specifically, `color: #0000FF;` and `font-size: 40px;` sets the color and font size. `text-align: center;` centers the text horizontally within its parent container. `margin-bottom: 20px; ` adds 20 pixels of space below the heading.
 
-```
+``` css
 h1 {
   color: #0000FF;
   font-size: 40px;
@@ -328,7 +333,8 @@ h1 {
 ```
 
 The following code snippet uses *descendant styling* to target all `<a>` elements (for links) that are inside a `<nav>` element (a container for navigation links).
-```
+
+``` css
 nav a {
   display: inline-block;
   margin: 0 10px;
@@ -341,7 +347,7 @@ nav a {
 
 A *class selector* styles all elements with a specific class. Classes can be reused on the same page (multiple elements can share the same class) and across different pages.
 
-```
+``` css
 .content-container {
   background: white;
   padding: 30px 40px;
@@ -360,7 +366,7 @@ An *id selector* styles one unique element.
   * IDs should be unique per page.
   * IDs can be reused across different pages.
 
-```
+``` css
 .content-container #project-search {
   margin-bottom: 12px;
   padding: 6px;
