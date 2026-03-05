@@ -62,12 +62,16 @@ We want to create a page for a user to register. The file `register.html` contai
 
 You can include the JavaScript file `register.js` and refer to it in `register.html` with `<script src="register.js"></script>`. Place it at the end of the `<body>` so that the DOM elements are loaded before the script executes. The following code snippet shows a simple `register.js` where
 
-- `document.addEventListener("DOMContentLoaded", function () {});` adds an event listener to the HTML document. The `DOMContentLoaded` event fires when the DOM has been fully loaded and parsed. 
-- the callback function (unnamed in this case) runs when the DOM content is loaded. Callback functions are an essential concept in JavaScript for handling asynchronous events.
+- `document.addEventListener("DOMContentLoaded", function () {});` adds an event listener to the HTML document. The `DOMContentLoaded` event fires when the DOM (Document Object Model) has been fully loaded and parsed. 
+- the callback function `function() {}` (unnamed in this case) runs when the DOM content is loaded. Callback functions are an essential concept in JavaScript for handling asynchronous events.
 - `const form = document.getElementById("register-form");` finds the HTML element with id `register-form` and stores it in the form variable. Similarly, `const name = document.getElementById("name").value` gets the value the user typed into the input with id `name`.
 - `form.addEventListener("submit", function (event) { ... });` adds a listener for the `submit` event of the form.
-- `event.preventDefault();` prevents the form from performing its default action, which is to send data to the server and reload the page.
-
+  * `function(event) {}` is an unnamed callback.
+  * The browser automatically calls your callback when the event happens.
+  * It passes the Event object as the first argument.
+  * Your event parameter receives this object.
+  * Inside the function, you can use event to access all details about the event.
+  * `event.preventDefault();` prevents the form from performing its default action, which is to send data to the server and reload the page.
 
 ``` js
 document.addEventListener("DOMContentLoaded", function () {
@@ -117,6 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
 ```
 
 To retrive the variables on the welcome page, we can create a `welcome.js`, we can use `URLSearchParams(window.location.search)` as shown below. 
+
 ``` js
 document.addEventListener("DOMContentLoaded", function () {
   const welcomeMessage = document.getElementById("welcome-message");
@@ -180,6 +185,13 @@ document.addEventListener("DOMContentLoaded", function () {
   })
 });
 ```
+
+> `localStorage`
+
+Is persistent, which means the data remains even if you:
+- Close the browser
+- Restart the computer
+- Refresh or navigate away from the page
 
 ## Managing Asynchronous Operations in JavaScript: Callbacks, Promises, and Async/Await [^2]
 JavaScript is single-threaded meaning it can only do one thing at a time. If you try to run long operations (like network requests, file I/O, or timers) synchronously, it will block everything else, including updating the UI or responding to user actions. Using asynchronous callbacks or Promises allows the code to continue running while waiting for long operations.
