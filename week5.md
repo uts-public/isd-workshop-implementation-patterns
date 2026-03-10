@@ -11,12 +11,12 @@ The `venv` module is a built-in Python module (v3.3+) for creating isolated Pyth
 - deactivate the venv with `$ decativate`
 - add `**/venv/` to your `.gitignore`
 
-> Runing Python scripts as modules
+> Running Python scripts as modules
 
 In Python, a relative path is resolved relative to the current working directory (CWD), and you are not restricted to running your script from a particular folder. This can lead to issues when importing or accessing files from other Python scripts if the working directory differs from the script’s location. Therefore, we suggest that you run Python Scripts as modules instead. Below are the steps.
 
 - add a `__init__.py` in the root (Python project) folder (in this case, `backend/`) to enable it to run as module; the file can be empty.
-- in the `weekx/` folder, run your script `backend/app.py` as a module with `-m`:`$ python -m backend.app`.
+- in the `weekX/` folder, run your script `backend/app.py` as a module with `-m`:`$ python -m backend.app`.
 
 ## Flask Backend
 > Flask
@@ -31,7 +31,7 @@ Flask supports Python v3.9+. Activate your venv and install Flask into it with `
 
 The code snippet below shows how we create a minimal backend with the `http.server` library only. This enables an API endpoint for a GET request, you need to manually send the response, header
 
-```
+``` python
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 
@@ -72,7 +72,7 @@ where,
 
 With Flask, the above code becomes:
 
-```
+``` python
 from flask import Flask, request
 
 app = Flask(__name__)
