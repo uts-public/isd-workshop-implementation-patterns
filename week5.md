@@ -120,11 +120,12 @@ Project bidding is a simple algorithm to decide if a student can be assigned to 
 
 > Python's `unittest`
 
-The Python `unittest` module is a built-in testing framework that provides tools for creating and running automated unit tests. Below, we explain some of the key syntax. The full implementation is provided in `week5/backend/project_bidding.py`.
+The Python `unittest` module is a built-in testing framework that provides tools for creating and running automated unit tests. Below, we explain some of the key syntax. The full implementation is provided in `week5/backend/test_project_bidding.py`.
 
-- Create a test class by extending the unittest.TestCase base class, for example, `TestAllocation(unittest.TestCase)`.
+- Create a test class by extending the `unittest.TestCase` base class, for example, `TestAllocation(unittest.TestCase)`.
     * Each test case is isolated, starting from a known, clean state, and is independent from other tests.
     * `unittest` discovers test methods starting with `test_` and executes them one at a time (execution order not guaranteed).
+        + Change file pattern with `python -m unittest discover -p "test*.py"`.
     * For each test, `unittest` calls `setUp()` -> runs the test method -> calls `tearDown()`
 - `setUp()` runs before each test case
     * In this example, we create 3 projects and 20 users before each test
@@ -138,21 +139,21 @@ The Python `unittest` module is a built-in testing framework that provides tools
 
 > Test coverage
 
-In industry, test coverage may vary depending on the risk, business needs, quality and regulatory requirements. In general, unit tests should cover the core business logic, integration (API) tests should cover key workflows focusing on the most-used paths, end-to-end (e2e) tests should cover core flows. 
+Test coverage may vary depending on the risk, business needs, quality and regulatory requirements. In general, unit tests should cover the core business logic, integration (API) tests should cover key workflows focusing on the most-used paths, end-to-end (e2e) tests should cover core flows. 
 
-In ISD, you are required to demonstrate testing in your assignments, but the extent of coverage is not assessed.
+In ISD, you are required to demonstrate testing in your project assignment, but the extent of coverage is not assessed.
 
 ## Common Vulnerabilities & Mitigations
-Cyber security is a complex topic. In ISD, we provide only a very high-level discussion of common website vulnerabilities and their mitigations. In Week 9, when we connect the frontend and backend, we will also move from frontend session storage to backend session storage using cookies.
+Cyber security is a complex topic. In ISD, we provide only a very high-level discussion of common website vulnerabilities and their mitigations. In Week 9, when we connect the frontend and backend, we will also move from frontend session storage to backend session storage + frontend cookies.
 
 > Common vulnerabilities mitigated in code (application-level)
 
 There are several additional aspects to consider that can be reflected in the code itself, including common website vulnerabilities and their mitigations:
 - Common website vulnerabilities
-    * Cross-Site Scripting (XSS): Cross-Site Scripting occurs when an application injects untrusted user input into a web page without proper sanitisation or output escaping, allowing attackers to execute malicious JavaScript in a victim’s browser.
+    * Cross-Site Scripting (XSS): Cross-Site Scripting occurs when an application injects untrusted user input into a web page without proper sanitisation or output escaping, allowing attackers to execute malicious JavaScript in a victim's browser.
     * SQL Injection: The injection of untrusted input into a SQL query in a way that allows it to be interpreted as executable SQL code rather than data. SQL Injection occurs when user input is directly embedded into SQL queries, allowing attackers to manipulate database queries.
 - Common mitigations
-    * Cross-Site Scripting (XSS):  XSS is commonly mitigated through input validation and output escaping *on the backend*. This includes validating input formats, limiting accepted parameters, setting maximum numbers of parameters, and rejecting unnecessary data in HTTP requests. Modern browsers also support certain HTML5 input validations by default; however, these can sometimes complicate e2e testing.
+    * Cross-Site Scripting (XSS):  XSS is commonly mitigated through input validation and output escaping *on the backend*. This includes validating input formats, limiting accepted parameters, setting maximum numbers of parameters, and rejecting unnecessary data in HTTP requests. Modern browsers also support certain HTML5 input validations by default; however, these can sometimes complicate E2E testing.
     * SQL Injection: commonly mitigated by using an Object–Relational Mapping (ORM) framework, such as [SQLAlchemy](https://www.sqlalchemy.org/), which interacts with databases through objects rather than raw SQL, and by using parameterized queries.
 
 > Other vulnerabilities (infrastructure, network, etc)
