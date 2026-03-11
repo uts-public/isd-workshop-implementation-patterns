@@ -21,8 +21,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install mkdocs mkdocs-material
-          pip install mermaid2
+          pip install mkdocs mkdocs-material mkdocs-mermaid2-plugin
 
       - name: Build and deploy
         run: mkdocs gh-deploy --force
