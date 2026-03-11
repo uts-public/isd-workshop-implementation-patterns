@@ -136,6 +136,7 @@ The Python `unittest` module is a built-in testing framework that provides tools
     * `assertEqual()` to check whether a value is equal to an expected value.
     * `assertTrue()` to check whether a condition evaluates to `True`.
     * `assertIn()` to check whether a value exists within a collection.
+- Automatically run all test scripts in a folder with `python -m unittest discover -s <folder-name>`
 
 > Test coverage
 
