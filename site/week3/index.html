@@ -1,0 +1,961 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../week2/">
+      
+      
+        <link rel="next" href="../week4/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.5">
+    
+    
+      
+        <title>Week 3 - ISD Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#git-and-github-for-project-management-and-development-traceability" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ISD Book" class="md-header__button md-logo" aria-label="ISD Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ISD Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Week 3
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ISD Book" class="md-nav__button md-logo" aria-label="ISD Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ISD Book
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 3
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Git">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Projects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development-traceablity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Development traceablity
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Git">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Projects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development-traceablity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Development traceablity
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="git-and-github-for-project-management-and-development-traceability">Git and GitHub for Project Management and Development Traceability</h1>
+<h2 id="git">Git</h2>
+<p><em>Open-source industry standard version control</em></p>
+<blockquote>
+<p>Initialization
+Initialize an empty Git repository with <code>$ git init</code> inside the project root folder. This adds a <code>.git/</code> folder to the project root. <code>.git/</code> contains all metadata and history Git needs to track and manage the project.
+- Always run Git commands from the project root directory containing the <code>.git/</code> folder.
+- Avoid nested Git folders.</p>
+<p>Configurations
+Add your name and email with the following commands, allowing you to be identified as the author of your commits [^1].
+- <code>$ git config user.name "&lt;your-name&gt;"</code>
+- <code>$ git config user.email "&lt;your-email&gt;"</code>
+- Add <code>--global</code> for global config</p>
+<p><code>.gitignore</code>
+Specifies intentionally untracked files to ignore on <code>.gitignore</code>:
+- For files you don't intend to share with other developers
+- Contains items like local developments, logs, temporary files, virtual environments, and compiled code, os/language specific files, files containing sensitive data, dependencies, etc. 
+- Create a file <code>.gitignore</code> if you don't have one.
+- If a file is already in the repository's index, and later included in <code>.gitignore</code>, to completely remove it, run <code>$ git rm --cached &lt;file-name&gt;</code>.
+- See <a href="https://git-scm.com/docs/gitignore">gitignore</a> for patterns.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>**/old*</code></td>
+<td>Matches any file or folder starting with "old" at any depth.</td>
+</tr>
+<tr>
+<td><code>**/e2e_testrunner/</code></td>
+<td>Matches all <code>e2e_testrunner/</code> folders.</td>
+</tr>
+<tr>
+<td><code>**/welcome.py</code></td>
+<td>Matches files named <code>welcome.py</code>  at any depth.</td>
+</tr>
+<tr>
+<td><code>local_stuffs/</code></td>
+<td>Matches only the <code>local_stuffs/</code> folder in the repo root.</td>
+</tr>
+<tr>
+<td><code>**/venv/</code></td>
+<td>Ignores virtual environment folders at any depth. Similarly, you should also ignore <code>**/node_modules/</code> once you have them.</td>
+</tr>
+<tr>
+<td><code>.vscode/</code></td>
+<td>Matches <code>.vscode/</code> in the repo root.</td>
+</tr>
+<tr>
+<td><code>**/__pycache__/</code>, <code>.pytest_cache/</code></td>
+<td>Python cache folders, test caches.</td>
+</tr>
+<tr>
+<td><code>*.env</code></td>
+<td>Environment files.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><code>README.md</code>
+- A README file usually contains essential project information, including the project title, description, installation steps, usage instructions, technologies used, contribution guidelines, and license details.
+- For assignments, include branch information, dependencies, and instructions to run the project. [^3]</p>
+</blockquote>
+<h3 id="key-concepts">Key Concepts</h3>
+<blockquote>
+<p>Branch</p>
+</blockquote>
+<p>Branches exist both local and remote
+- The main/master branch is usually used for stable or default code. 
+- Feature branches are used for developing individual features.
+- Switch branches using <code>$ git switch &lt;branch-name&gt;</code> (previously <code>$ git checkout &lt;branch-name&gt;</code>).
+- A <em>tracking branch</em> is a local branch linked to a remote branch.
+- <code>$ git cherry-pick</code> can pick particular commits from other branches.</p>
+<blockquote>
+<p>Commit</p>
+</blockquote>
+<p>Commits are snapshots of your project.
+- Identified by hashes, the first few digits of a hash are usually enough to identify a commit.
+- Add a message directly to the commit with <code>$ git commit -m "a short description of the commit"</code>.
+- Add a custom message by using <code>$ git commit</code> which opens a <code>Vim</code> editor. You can use the <code>type(scope): description</code> convention, e.g., "implement(login): add server-side validation for user login".
+- View commit logs with <code>$ git log</code>
+- Use <code>$ git log --oneline --graph --decorate --all</code> for a graph view.
+- <code>$ git show &lt;commit-hash&gt;</code> shows the commit message, author/date, line-by-line diffs.</p>
+<blockquote>
+<p>Areas
+- Working directory: the files you are currently editing. One working tree per repository, based on the <code>HEAD</code>.
+- Staging area (index): files added with <code>$ git add</code>.
+- Local repository: contains history of all committed snapshots; commit changes from index to local repository with <code>$ git commit</code>.
+- Check status with <code>$ git status</code>.</p>
+<p><code>HEAD</code>
+- <code>HEAD</code> is a pointer to your current working commit, i.e., the commit your working directory and index are based on. 
+- In one Git repository, there is always exactly one <code>HEAD</code> at any point in time.
+- <code>HEAD</code> is a local reference, meaning it exists only within your individual repository and is not affected by changes on a remote, shared repository until you push or pull changes. </p>
+<p>Push
+- <code>$ git push</code> is used to upload committed changes from your local Git repository to a remote repository.
+- The remote is commonly called <code>origin</code>.
+- The remote branch associated with your local branch is called the <em>upstream branch</em> (used by <code>$ git pull</code>, <code>$ git push</code>, <code>$ git status</code>).
+- On the local branch that you want to push and track, you can set the upstream branch for tracking with: <code>$ git push -u origin &lt;branch-name&gt;</code>.</p>
+<p>Diverging Branches
+- Your branch is <em>diverged</em> when your local branch has commits the remote branch does not have, and the remote branch has commits your local branch does not have.
+- Happens when you committed locally while someone else pushed to the same branch in the remote, or when pull requests are merged.
+- Resolve conflicts with <em>merge</em> (preserves history): 
+    * When you run <code>$ git merge &lt;branch-name&gt;</code>, Git attempts to automatically combine changes.
+    * If both branches modified the same lines of code, Git pauses the merge and marks the files with conflict markers.
+    * You can manually edit the conflicted files by keeping the changes you want (make sure to delete the markers <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>).
+    * Stage the changes with <code>$ git add</code>; then complete the merge with <code>$ git commit</code></p>
+<p>Refer to the <a href="https://git-scm.com/cheat-sheet">Git Cheat Sheet</a>.</p>
+</blockquote>
+<h2 id="github">GitHub</h2>
+<p><em>Enterprise hosted remote for collaboration</em></p>
+<blockquote>
+<p>Github authentication</p>
+</blockquote>
+<p>Configure GitHub authentication by adding a SSH Key
+1. Generate a key pair with <code>$ ssh-keygen -t ed25519 -C &lt;label&gt;</code>, where <code>ed25519</code> is a modern secure encryption algorithm.
+2. Copy your public key to your GitHub Account.
+3. Possible error "fatal: Could not read from remote repository." 
+    - Add GitHub to <code>known_hosts</code> with <code>$ ssh-keyscan github.com &gt;&gt; ~/.ssh/known_hosts</code> (appends GitHub's public SSH key to <code>known_hosts</code>).</p>
+<blockquote>
+<p>Cloning a repository</p>
+</blockquote>
+<p>If you want to start based on existing content, you do a <code>$ git clone &lt;url&gt; &lt;folder-name&gt;</code> where <code>&lt;folder-name&gt;</code> is the local folder name.
+- Clones the entire repository, including all branches and the full commit history.
+- Checks out only one branch (<code>main</code> or <code>master</code>).
+- The other branches exist as remote tracking branches, but not as local branches by default.
+- <code>$ git checkout feature/login</code> creates a local branch <code>feature/login</code> tracking <code>origin/feature/login</code>.</p>
+<blockquote>
+<p>Add a remote
+If you start your project locally, you can later add a remote with <code>$ git remote add &lt;name&gt; &lt;url&gt;</code>, where <code>&lt;name&gt;</code> is the alias you want to use for the remote, usually <code>origin</code>.
+- You don't specify the branch when adding the remote.
+- Specify the branch when pushing to the remote (and set upstream branch) with <code>$ git push -u &lt;remote&gt; &lt;local-branch&gt;:&lt;remote-branch&gt;</code>, where <code>-u</code> is the shorthand for <code>--upstream</code>.</p>
+<p>Pull Request (PR)
+- A proposal to merge code changes into a project.
+- A feature of GitHub.
+- The industry standard: 
+    * Work should be done in a separate branch, not directly in <code>main</code> or <code>master</code>. 
+    * Once changes are pushed to the remote feature branch, you can propose a PR to merge the feature branch into the main branch. 
+    * GitHub typically enforces reviews before merging. 
+    * If there are conflicts, the PR cannot be merged until the conflicts are resolved and the fixes are pushed to the same remote feature branch, updating the existing PR.
+    * After Developer A (<code>feature/login</code>) merges a PR into <code>main</code> on the remote, Developer B (<code>feature/register</code>) should fetch commits from <code>origin/main</code> and merge into <code>feature/register</code>. 
+- Making changes while a PR is open
+    * A PR tracks the branch as it evolves.
+    * New commits pushed to that branch are automatically included in the PR.</p>
+</blockquote>
+<h2 id="github-projects">GitHub Projects</h2>
+<p><em>Project management | linking commits to issues for traceability</em></p>
+<blockquote>
+<p>Create a Project
+- Manage the development process.
+- Add issues and assign them to team members
+- View progress in Board (Kanban), Table, and Roadmap (Gantt Chart) views.
+- Get all issues using GitHub REST API and perform custom analysis [^2]</p>
+<p>User Story
+- Represented as issues.
+- Include priority (H, M, L), estimate (Fibonacci), assignee, release (as a milestone), iteration, start/end dates, etc.
+- Add custom labels for iteration, feature, etc.</p>
+<p>Acceptance Cretiria 
+- Represented as sub-issues.
+- Each sub-issue has its own issue number.</p>
+</blockquote>
+<h2 id="development-traceablity">Development traceablity</h2>
+<ul>
+<li>Use keywords <code>close</code>, <code>closes</code>, <code>closed</code>, <code>fix</code>, <code>fixes</code>, <code>fixed</code>, <code>resolve</code>, <code>resolves</code>, <code>resolved</code> plus the issue number, e.g., <code>Closes #40</code> in a commit message to close the issue automatically.</li>
+<li>A PR should ideally contain one complete user story, including implementation and testing.</li>
+<li>Reference issues/sub-issues in test commits to link tests to user stories.</li>
+<li>Use the keyword <code>Closes #40</code> in the PR description to automatically close <code>Issue #40</code> when the PR is merged, other recognized keywords are <code>Fixes</code> and <code>Resolves</code>.</li>
+<li>You can also close relevant sub-issues with the keyword <code>Closes</code> in a PR's description.</li>
+</ul>
+<!-- footnotes -->
+<p>[^1]: Include the full official name and UTS email to clearly identify the author in assignment marking.</p>
+<p>[^2]: This will be used to understand individual contributions in assignment marking.</p>
+<p>[^3]: markers should be able to just follow the instruction and run your code</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

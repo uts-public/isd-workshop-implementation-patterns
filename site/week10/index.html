@@ -1,0 +1,1054 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../week9/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.5">
+    
+    
+      
+        <title>Week 10 - ISD Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#extending-software-features" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ISD Book" class="md-header__button md-logo" aria-label="ISD Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ISD Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Week 10
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ISD Book" class="md-nav__button md-logo" aria-label="ISD Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ISD Book
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 10
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#handling-asynchronous-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handling Asynchronous Updates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Handling Asynchronous Updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#asynchronous-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asynchronous Loading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avoid-race-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avoid Race Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e2e-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E2E Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-selenium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python Selenium
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managing-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-major-code-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary of Major Code Changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#handling-asynchronous-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handling Asynchronous Updates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Handling Asynchronous Updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#asynchronous-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asynchronous Loading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avoid-race-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avoid Race Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e2e-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E2E Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-selenium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python Selenium
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managing-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-major-code-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary of Major Code Changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="extending-software-features">Extending Software Features</h1>
+<p>Now let's extend the functionality of the software. We also introduce a new role — the admin, who has different access from a student. We will enable the admin to manage projects and allow students to self-assign to projects.</p>
+<h2 id="handling-asynchronous-updates">Handling Asynchronous Updates</h2>
+<h3 id="asynchronous-loading">Asynchronous Loading</h3>
+<p>Creating a new or modifying a project updates the project list. To ensure the frontend shows the user the up-to-date list of projects, we define <code>loadProjects</code> as follows. In <code>project-dashboard.js</code>, we call <code>loadProjects</code> on the initial page load and after a project is removed.</p>
+<pre><code class="language-javascript">async function loadProjects() {
+    try {
+        const response = await fetch(&quot;http://127.0.0.1:8080/projects/list&quot;);
+        const data = await response.json();
+
+        if (data.status !== &quot;success&quot;) return;
+
+        allProjects = data.projects;
+        renderProjects(allProjects);
+    } catch (err) {
+        console.error(&quot;Error loading projects:&quot;, err);
+    }
+}
+</code></pre>
+<p>If you want continuous updates of projects, you can configure <code>loadProjects</code> to be called at a specific interval (e.g., every 5000 ms) with</p>
+<pre><code class="language-javascript">setInterval(loadProjects, 5000);
+</code></pre>
+<h3 id="avoid-race-conditions">Avoid Race Conditions</h3>
+<p>Asynchronous operations (Promises, <code>setTimeout</code>, <code>fetch</code>, event listeners) can complete in an unpredictable order, resulting in race conditions. For example, we want to make sure only the admin can create a project (only the admin can access the create-project page). If we check the user's role and render the UI in the following manner, we may have a race condition, as <code>fetch</code> is async and the role check is not guaranteed to complete before the UI is rendered.</p>
+<pre><code class="language-javascript">let role = null;
+
+fetch(&quot;http://127.0.0.1:8080/auth/me&quot;, {
+    credentials: &quot;include&quot;
+})
+.then(response =&gt; response.json())
+.then(data =&gt; {
+    if (data.status === &quot;success&quot;) {
+        role = data.user.name;
+    } else {
+        console.error(&quot;Failed to fetch role:&quot;, data.message);
+    }
+})
+
+if (role === &quot;admin&quot;) {...}
+</code></pre>
+<p>Therefore we should wait for the role check to complete before rendering the UI:</p>
+<pre><code class="language-javascript">let role = null;
+
+fetch(&quot;http://127.0.0.1:8080/auth/me&quot;, {
+    credentials: &quot;include&quot;
+})
+.then(response =&gt; response.json())
+.then(data =&gt; {
+    if (data.status === &quot;success&quot;) {
+        role = data.user.name;
+        if (role === &quot;admin&quot;) {...}
+    } else {
+        console.error(&quot;Failed to fetch role:&quot;, data.message);
+    }
+})
+</code></pre>
+<p>As our codebase becomes more complex, we refactor the frontend into a more modular design by defining handler functions. <code>fetchUserRole</code> is an async function to get the user's role. <code>handleCreateProject</code> handles project creation when the create button is clicked.</p>
+<pre><code class="language-javascript">let role = null; 
+
+async function fetchUserRole() {
+    try {
+        const response = await fetch(&quot;http://127.0.0.1:8080/auth/me&quot;, {
+            credentials: &quot;include&quot;
+        });
+        const data = await response.json();
+        role = data.user.name;
+    } catch (err) {
+        console.error(&quot;Failed to fetch role:&quot;, err);
+    }
+}
+
+async function handleCreateProject() {
+    formError.textContent = &quot;&quot;;
+
+    const projectName = projectNameInput.value.trim();
+    const clientName = clientNameInput.value.trim();
+
+    try {
+        fetch(&quot;http://127.0.0.1:8080/projects/create&quot;, {
+            method: &quot;POST&quot;,
+            headers: {
+                &quot;Content-Type&quot;: &quot;application/json&quot;,
+                &quot;Authorization&quot;: &quot;admin-secret-key&quot;
+            },
+            body: JSON.stringify({
+                name: projectName,
+                client: clientName,
+            }),
+        })
+            .then((response) =&gt; response.json())
+            .then((data) =&gt; {
+                if (data.status !== &quot;success&quot;) {
+                    alert(&quot;Error creating project: &quot; + data.message);
+                    return;
+                }
+            });
+
+        alert(&quot;Project created successfully!&quot;);
+        projectNameInput.value = &quot;&quot;;
+        clientNameInput.value = &quot;&quot;;
+        projectNewNameInput.value = &quot;&quot;;
+        clientNewNameInput.value = &quot;&quot;;
+
+    } catch (err) {
+        console.error(&quot;Error creating project:&quot;, err);
+    }
+}
+
+function renderCreateMode() {
+    projectNameInput.style.display = &quot;block&quot;;
+    projectNameTr.style.display = &quot;table-row&quot;;
+    clientNameInput.style.display = &quot;block&quot;;
+    clientNameTr.style.display = &quot;table-row&quot;;
+
+    projectNewNameInput.style.display = &quot;none&quot;;
+    projectNewNameTr.style.display = &quot;none&quot;;
+    clientNewNameInput.style.display = &quot;none&quot;;
+    clientNewNameTr.style.display = &quot;none&quot;;
+
+    createBtn.style.display = &quot;inline-block&quot;;
+    updateBtn.style.display = &quot;none&quot;;
+
+    createBtn.addEventListener(&quot;click&quot;, handleCreateProject);
+}
+</code></pre>
+<p>Then we use a selection statement to render UI depending on the user's role.</p>
+<pre><code class="language-javascript">await fetchUserRole();
+
+if (role === &quot;admin&quot;) {
+    renderCreateMode();
+} else {
+    renderSomethingElse();
+}
+</code></pre>
+<h2 id="e2e-testing">E2E Testing</h2>
+<p>End-to-end (E2E) testing is performed to verify the overall behavior of a full-stack application. It often focuses on the frontend, simulating user interactions through the browser.</p>
+<p><em>Selenium</em> is a widely used framework for E2E testing and is considered an industry standard. It uses drivers to open browsers and perform actions such as entering inputs, clicking buttons, and navigating pages, etc, effectively simulating real user behavior. Selenium tests require the specified browser to be installed; and the frontend server to be running.</p>
+<p>At this stage, our frontend and backend are not yet integrated, but we can begin implementing frontend E2E tests to validate its behavior independently. Selenium available in Python, JavaScript, etc. In ISD, we only study the Python version of Selenium. </p>
+<h2 id="python-selenium">Python Selenium</h2>
+<p>Selenium interacts with HTML elements, and one method for selecting elements is to get elements by their ID using <code>find_element(By.ID, &lt;element-id&gt;)</code>. We will run through a frontend testing example (full implementation available in <code>test_register_e2e.py</code>) to test the behavior of our <code>register.html</code>. You will need to import the following packages.</p>
+<pre><code class="language-python">from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException, NoAlertPresentException
+from selenium.webdriver.chrome.options import Options
+</code></pre>
+<p>Then you can use the following syntax to perform user actions and access HTML elements.
+- <code>driver = webdriver.Chrome(options=chrome_options)</code> creates a new Selenium WebDriver instance for the Google Chrome browser. <code>options=chrome_options</code> signals the options are set to defaults, meaning that nothing is changed from Chrome's normal behavior.
+- <code>driver.get("http://localhost:8000/register.html")</code> instructs the driver to navigate to a specific URL.
+- <code>self.form = self.driver.find_element(By.ID, "register-form")</code> locates an HTML element with the id <code>register-form</code> on the currently loaded page. </p>
+<p>Run the test script with command <code>python -m unittest frontend/tests/e2e/test_login_e2e.py</code>.</p>
+<h2 id="managing-tests">Managing Tests</h2>
+<p>We use Python's <code>unittest</code> module to organize and run E2E tests similar to what we did for unit tests. While more specialised testing frameworks exist, <code>unittest</code> is sufficient functionality our purpose.
+We use one test class for each HTML page. 
+First we create a test class <code>TestRegister</code>. In <code>setUp()</code> we load the <code>register.html</code> page and locate the registration form. In <code>tearDown()</code>, we quit the driver instance and call <code>super.tearDown()</code> to cleanup. </p>
+<p>Given a test case <code>test_name_empty</code>,</p>
+<pre><code>def test_name_empty(self):
+    # check the tos box if not already checked
+    tos_checkbox = self.form.find_element(By.ID, &quot;tos-checkbox&quot;)
+    if not tos_checkbox.is_selected():
+        tos_checkbox.click()
+
+    # no fields are filled, submit the form
+    self.form.submit()
+
+    try:
+        WebDriverWait(self.driver, 10).until(EC.alert_is_present())
+        alert = self.driver.switch_to.alert
+        alert_text = alert.text
+
+        if alert_text != &quot;Please enter your name.&quot;:
+            raise Exception(f'Expected &quot;Please enter your name.&quot;, but got &quot;{alert_text}&quot;')
+
+        alert.dismiss()
+        print(&quot;Passed: shows alert if name is empty&quot;)
+    except (TimeoutException, NoAlertPresentException):
+        raise Exception(&quot;Expected alert did not appear&quot;)
+</code></pre>
+<ul>
+<li><code>tos_checkbox.click()</code> simulates a mouse click on the <code>tos-checkbox</code> element.</li>
+<li><code>self.form.submit()</code> submits the form.</li>
+<li><code>WebDriverWait(self.driver, 10).until(EC.alert_is_present())</code> pauses the test execution for up to 10s, until an alert dialog appears.  </li>
+<li><code>alert = self.driver.switch_to.alert</code> switch the driver's focus from the main page to the alert dialog, and returns an <code>Alert</code> object, allowing Selenium to read the alert text and accept or dismiss that alert.</li>
+</ul>
+<blockquote>
+<p>Caveat: HTML5 form validation is performed by modern browsers and may cause E2E tests to fail in certain cases. For example, our <code>&lt;input&gt;</code> field password is of type password. Chrome automatically displays a browser-generated alert when the field is empty, which differs from our custom alert "Please enter your password.". If the test checks the alert text using exact matching, it will fail.</p>
+</blockquote>
+<h2 id="summary-of-major-code-changes">Summary of Major Code Changes</h2>
+<ul>
+<li><code>auth_controller.py</code>, <code>auth.py</code><ul>
+<li>Enables backend session storage for a logged-in user's identity</li>
+<li>Enables retrival of user's identity from backend session</li>
+<li>Clears backend session when a user logs out</li>
+</ul>
+</li>
+<li><code>login.js</code>, <code>login.html</code><ul>
+<li>Change the password input type to <code>text</code> to demonstrate E2E testing (bypassing browsers HTML5 validations)</li>
+<li>Enables role selection upon logging in</li>
+<li>Enables backend session storage for a logged-in user's identity </li>
+</ul>
+</li>
+<li><code>logout.js</code><ul>
+<li>Clears backend session storage through JavaScript <code>fetch</code></li>
+</ul>
+</li>
+<li><code>test_login_e2e.py</code>, <code>test_register_e2e.py</code><ul>
+<li>E2E testing scripts with limited test cases.</li>
+</ul>
+</li>
+<li><code>welcome.html</code>, <code>welcome.js</code><ul>
+<li>Show a link to the project dashboard if no project is found</li>
+</ul>
+</li>
+<li><code>project-form.html</code>, <code>project-form.js</code><ul>
+<li>Enables admin to create and update a project.</li>
+</ul>
+</li>
+<li><code>project-dashboard.html</code>, <code>project-dashboard.js</code><ul>
+<li>Shared by students and admin. Students can view (search) all projects; admin can view (search), create, edit, delete.</li>
+<li>Delete a project removes all its allocations.</li>
+</ul>
+</li>
+<li><code>project-status.html</code>, <code>project-status.js</code>: <ul>
+<li>Shared by students and admin. Student can self-assign to one project; admin can assign a student to and remove a student from a project.</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1220 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../week3/">
+      
+      
+        <link rel="next" href="../week5/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.5">
+    
+    
+      
+        <title>Week 4 - ISD Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#frontend-basics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ISD Book" class="md-header__button md-logo" aria-label="ISD Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ISD Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Week 4
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ISD Book" class="md-nav__button md-logo" aria-label="ISD Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ISD Book
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 4
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#static-webpages-with-html" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static Webpages with HTML
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-organization-run-your-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Organization &amp; Run Your Frontend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#javasctipt-for-element-behaviours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JavaSctipt for Element Behaviours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managing-asynchronous-operations-in-javascript-callbacks-promises-and-asyncawait-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing Asynchronous Operations in JavaScript: Callbacks, Promises, and Async/Await [^2]
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Managing Asynchronous Operations in JavaScript: Callbacks, Promises, and Async/Await [^2]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#callbacks-callback-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks (Callback Functions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#promises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Promises
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chaining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaining
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avoid-race-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avoid Race Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#styling-with-plain-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Styling with Plain CSS
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#static-webpages-with-html" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static Webpages with HTML
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-organization-run-your-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Organization &amp; Run Your Frontend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#javasctipt-for-element-behaviours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JavaSctipt for Element Behaviours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managing-asynchronous-operations-in-javascript-callbacks-promises-and-asyncawait-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing Asynchronous Operations in JavaScript: Callbacks, Promises, and Async/Await [^2]
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Managing Asynchronous Operations in JavaScript: Callbacks, Promises, and Async/Await [^2]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#callbacks-callback-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks (Callback Functions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#promises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Promises
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chaining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaining
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avoid-race-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avoid Race Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#styling-with-plain-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Styling with Plain CSS
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="frontend-basics">Frontend Basics</h1>
+<h2 id="static-webpages-with-html">Static Webpages with HTML</h2>
+<p>In most web servers, if you request a directory path (e.g., <code>http://localhost:8080/</code>) rather than a specific file, the server will automatically look for a default file, usually <code>index.html</code>.</p>
+<p>Below is a code snippet for a very basic <code>index.html</code>.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Home&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot; /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class=&quot;content-container&quot;&gt;
+      &lt;h1&gt;Project Management System&lt;/h1&gt;
+      &lt;nav&gt;
+        &lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;
+        &lt;a href=&quot;register.html&quot;&gt;Register&lt;/a&gt;
+      &lt;/nav&gt;
+      &lt;img
+        src=&quot;sunflower.jfif&quot;
+        alt=&quot;A beautiful sunflower&quot;
+        title=&quot;Click to download this sunflower&quot;
+        class=&quot;main-item&quot;
+      /&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>HTML files are composed of HTML elements, which define the structure and content of a web page. HTML elements are created using tags. Below is an explanation of the elements used in this snippet. A complete reference for HTML elements can be found at <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements">HTML Elements Reference</a>.</p>
+<ul>
+<li><code>&lt;!doctype html&gt;</code> declares the document type and version of HTML. It ensures the browser renders the page in standards mode.</li>
+<li><code>&lt;html&gt;</code> is the root element of the HTML document. All other elements are nested inside it.</li>
+<li><code>&lt;head&gt;</code> and <code>&lt;body&gt;</code><ul>
+<li><code>&lt;head&gt;</code> contains metadata about the document, such as the page title, character encoding, linked stylesheets, and scripts.</li>
+<li><code>&lt;body&gt;</code> contains all the content that is displayed to the user, including text, images, links, and other HTML elements.</li>
+</ul>
+</li>
+<li><code>&lt;title&gt;</code> specifies the title of the document, which appears in the browser tab or window title bar.</li>
+<li><code>&lt;link rel="stylesheet" href="style.css" /&gt;</code> links an external CSS file to style the HTML page. The <code>rel="stylesheet"</code> attribute specifies the relationship, and <code>href="style.css"</code> points to the CSS file.</li>
+<li><code>&lt;div class="content-container"&gt;</code> is a generic container element used to group and style content. The <code>class</code> attribute allows this div to be targeted with a class selector in CSS <code>.content-container</code>.</li>
+<li><code>&lt;h1&gt;</code> is the main heading of the page.</li>
+<li><code>&lt;nav&gt;</code> defines a navigation section with links to other pages of the website.</li>
+<li><code>&lt;img src="..." alt="..." title="..." class="..."/&gt;</code> inserts an image. <code>src</code> specifies the path to the image file,[^1] and when downloading this file the browser uses the <code>src</code> filename as the downloaded name. <code>alt</code> provides alternative text for screen readers and when the image cannot be displayed. <code>title</code> shows a tooltip when the user hovers over the image.</li>
+</ul>
+<h2 id="file-organization-run-your-frontend">File Organization &amp; Run Your Frontend</h2>
+<p>Put all your HTML files in the <code>frontend/</code> folder. In future weeks, we will assume you run the code from the <code>weekx/</code> folder. </p>
+<p>We will use <code>http.server</code> which is Python's built-in web server to server your files. Run the command <code>$ python -m http.server 8000 --directory frontend/</code> to start the server. Here <code>-m http.server</code> runs Python's HTTP server as a module. <code>8000</code> specifies the port number. <code>--direcotry frontend/</code> tells the server to serve files from the <code>frontend/</code> folder.</p>
+<p>After starting the server, open your browser and enter the url <code>http://127.0.0.1:8000</code> to view the website served locally.</p>
+<h2 id="javasctipt-for-element-behaviours">JavaSctipt for Element Behaviours</h2>
+<p>JavaScript is used to control the behavior of HTML elements, such as what happens when a button is clicked, when a user enters input into a form, or when a page is dynamically updated. Let’s walk through an example of a form submission.</p>
+<blockquote>
+<p>User Registration Example</p>
+</blockquote>
+<p>We want to create a page for a user to register. The file <code>register.html</code> contains a registration form (of type <code>&lt;form&gt;</code>) with several <code>&lt;input&gt;</code> fields that are monitored. When the form is submitted (i.e., the <code>Register &lt;button&gt;</code> is clicked), the user is taken to a <code>welcome.html</code> page. The values of the input fields, such as <code>name</code> and <code>email</code>, can either be passed through the URL or stored in <code>sessionStorage</code>.</p>
+<p>You can include the JavaScript file <code>register.js</code> and refer to it in <code>register.html</code> with <code>&lt;script src="register.js"&gt;&lt;/script&gt;</code>. Place it at the end of the <code>&lt;body&gt;</code> so that the DOM elements are loaded before the script executes. The following code snippet shows a simple <code>register.js</code> where</p>
+<ul>
+<li><code>document.addEventListener("DOMContentLoaded", function () {});</code> adds an event listener to the HTML document. The <code>DOMContentLoaded</code> event fires when the DOM (Document Object Model) has been fully loaded and parsed. </li>
+<li>the callback function <code>function() {}</code> (unnamed in this case) runs when the DOM content is loaded. Callback functions are an essential concept in JavaScript for handling asynchronous events.</li>
+<li><code>const form = document.getElementById("register-form");</code> finds the HTML element with id <code>register-form</code> and stores it in the form variable. Similarly, <code>const name = document.getElementById("name").value</code> gets the value the user typed into the input with id <code>name</code>.</li>
+<li><code>form.addEventListener("submit", function (event) { ... });</code> adds a listener for the <code>submit</code> event of the form.</li>
+<li><code>function(event) {}</code> is an unnamed callback.</li>
+<li>The browser automatically calls your callback when the event happens.</li>
+<li>It passes the Event object as the first argument.</li>
+<li>Your event parameter receives this object.</li>
+<li>Inside the function, you can use event to access all details about the event.</li>
+<li><code>event.preventDefault();</code> prevents the form from performing its default action, which is to send data to the server and reload the page.</li>
+</ul>
+<pre><code class="language-js">document.addEventListener(&quot;DOMContentLoaded&quot;, function () {
+  const form = document.getElementById(&quot;register-form&quot;);
+
+  form.addEventListener(&quot;submit&quot;, function (event) {
+    event.preventDefault(); // stop form from automatically submitting, required
+
+    const name = document.getElementById(&quot;name&quot;).value;
+    const email = document.getElementById(&quot;email&quot;).value;
+
+    // do something
+
+  });
+});
+</code></pre>
+<p><em>Client-side validation</em> is primarily about improving the user experience and reducing unnecessary server load, and is not a security measure. On <code>register.html</code>, we add the <code>required</code> attribute to the checkbox element <code>&lt;input type="checkbox" id="tosCheckbox" name="option1" value="yes" required/&gt;</code>. This allows the browser to check whether the checkbox has been ticked before the user submits the form and provide immediate feedback if it hasn't. Other checks you may perform with client-side validation include type or pattern checks for input fields (example available from Week 9). Security-critical validation should be performed on the server side (example available from Week 7).</p>
+<blockquote>
+<p>Dynamic Data Passing via URL</p>
+</blockquote>
+<p><em>query parameters</em> are a common method to pass dynamic data from the client (browser) to the server via the URL. You can construct a URL like <code>http://example.com/page?name=Jane&amp;age=55</code> to send "Jane" as the name and 55 as the age. All query parameters are sent as strings in the URL, so their types need to be handled by the server. Continue with <code>register.js</code>, we've added the logic to redirect user to the welcome page with the user name shown in the URL, where</p>
+<ul>
+<li><code>if (name.trim() === "" || email.trim() === "")</code> checks if either the name or email field is empty. <code>name.trim</code> removes leading and trailing spaces from the input.</li>
+<li><code>alert("Please enter your name and email.");</code> shows a popup message prompting the user to fill in the fields on the browser.</li>
+<li><code>window.location.href</code> changes the current page URL, effectively redirecting the browser to another page.</li>
+<li><code>welcome.html?name=${encodeURIComponent(name)}&amp;email=${encodeURIComponent(email)}</code> uses <em>template literal</em> to embed variables into strings, <code>encodeURIComponent(name)</code> ensures special characters like spaces, &amp;, ? are URL-safe.</li>
+</ul>
+<pre><code class="language-js">document.addEventListener(&quot;DOMContentLoaded&quot;, function () {
+  const form = document.getElementById(&quot;register-form&quot;);
+
+  form.addEventListener(&quot;submit&quot;, function (event) {
+    event.preventDefault(); // stop form from automatically submitting, required
+
+    const name = document.getElementById(&quot;name&quot;).value;
+    const email = document.getElementById(&quot;email&quot;).value;
+
+    if (name.trim() === &quot;&quot; || email.trim() === &quot;&quot;) {
+      alert(&quot;Please enter your name and email.&quot;);
+    } else {
+      // Redirect to welcome page with name in URL
+      window.location.href = `welcome.html?name=${encodeURIComponent(name)}&amp;email=${encodeURIComponent(email)}`;
+    }
+  });
+});
+</code></pre>
+<p>To retrive the variables on the welcome page, we create a <code>welcome.js</code>, and use <code>URLSearchParams(window.location.search)</code>: </p>
+<pre><code class="language-js">document.addEventListener(&quot;DOMContentLoaded&quot;, function () {
+  const welcomeMessage = document.getElementById(&quot;welcome-message&quot;);
+  const logoutButton = document.getElementById(&quot;logoutBtn&quot;);
+
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get(&quot;name&quot;);
+  const email = params.get(&quot;email&quot;);
+
+  if (welcomeMessage) {
+    if (name) {
+      welcomeMessage.textContent = `Welcome, ${name}! \n Your email address is ${email}.`;
+    } else {
+      welcomeMessage.textContent = &quot;Please register!&quot;;
+    }
+  }
+});
+</code></pre>
+<p>Query parameters, however, expose all data in the URL (visible to users and browser history) and are unsuitable for sensitive or complex data.</p>
+<blockquote>
+<p>Using <code>sessionStorage</code> </p>
+</blockquote>
+<p><code>sessionStorage</code> allows you to store data for the current browser session. The data is cleared when the tab or browser is closed. In the code below, <code>sessionStorage.setItem("user", JSON.stringify(user))</code> stores the user as a json in the <code>sessionStorage</code>, which can be retrieved on <code>welcome.js</code> with <code>const user = JSON.parse(sessionStorage.getItem("user"));</code>. You should clear the <code>sessionStorage</code> with <code>sessionStorage.clear();</code> to remove all data stored in the browser session, e.g., when a user logs out. </p>
+<p>Example <code>register.js</code></p>
+<pre><code class="language-js">document.addEventListener(&quot;DOMContentLoaded&quot;, function () {
+  const form = document.getElementById(&quot;register-form&quot;);
+
+  form.addEventListener(&quot;submit&quot;, function (event) {
+    event.preventDefault(); // stop form from automatically submitting, required
+
+    const name = document.getElementById(&quot;name&quot;).value;
+    const email = document.getElementById(&quot;email&quot;).value;
+
+    const user = {&quot;name&quot;:name, &quot;email&quot;:email}
+    sessionStorage.setItem(&quot;user&quot;, JSON.stringify(user))
+    window.location.href = &quot;welcome.html&quot;
+  });
+});
+</code></pre>
+<p>Example <code>welcome.js</code></p>
+<pre><code class="language-js">document.addEventListener(&quot;DOMContentLoaded&quot;, function () {
+  const welcomeMessage = document.getElementById(&quot;welcome-message&quot;);
+  const logoutButton = document.getElementById(&quot;logoutBtn&quot;);
+
+  const user = JSON.parse(sessionStorage.getItem(&quot;user&quot;));
+
+  if (user) {
+    welcomeMessage.textContent = `Welcome, ${user.name}! \n Your email address is ${user.email}.`;
+  } else {
+    welcomeMessage.textContent = &quot;Please register!&quot;;
+  }
+
+  logoutButton.addEventListener(&quot;click&quot;, function () {
+    sessionStorage.clear();
+    window.location.href = &quot;logout.html&quot;
+  })
+});
+</code></pre>
+<blockquote>
+<p><code>localStorage</code></p>
+</blockquote>
+<p>Is persistent, which means the data remains even if you:
+- Close the browser
+- Restart the computer
+- Refresh or navigate away from the page</p>
+<h2 id="managing-asynchronous-operations-in-javascript-callbacks-promises-and-asyncawait-2">Managing Asynchronous Operations in JavaScript: Callbacks, Promises, and Async/Await [^2]</h2>
+<p>JavaScript is single-threaded meaning it can only do one thing at a time. If you try to run long operations (like network requests, file I/O, or timers) synchronously, it will block everything else (e.g., UI rendering), including updating the UI or responding to user actions. </p>
+<p><em>Asynchronous functions</em> allow other code to continue executing while a task is waiting, which means the order of completion is not guaranteed (leading to potential <em>Race Conditions</em> - see below). Because of this, you often use callbacks (or Promises / async-await) to ensure code runs after the asynchronous task finishes. (See below)</p>
+<h3 id="callbacks-callback-functions">Callbacks (Callback Functions)</h3>
+<p>In JavaScript, a callback is a function that is passed as an argument to another function and is executed later, usually after some operation completes. Callbacks define what should run after an operation completes. Callbacks themselves are normal (synchronous) functions. Callbacks are very common in async operations like timers, events, and I/O. </p>
+<pre><code class="language-js">function createAudioFileAsync(audioSettings, callback) {
+  setTimeout(function() {
+    callback(result);
+  }, 1000);
+}
+</code></pre>
+<p>In the example above,
+- <code>callback</code> is a function, which <code>createAudioFileAsync</code> will call later with the <code>result</code>.
+- <code>setTimeout</code> is a built-in <em>asynchronous function</em>; the first argument <code>function() { ... }</code> calls the <code>callback</code> function (after the specified timeout); the second argument is the delay/timeout in milliseconds.
+  * Suitable for operations such as HTTP reqeuests, accessting a database, getting user input, etc.</p>
+<h3 id="promises">Promises</h3>
+<p>A Promise is an object representing the eventual completion or failure of an asynchronous operation. Asynchronous functions often return a Promise instead of returning the value directly. </p>
+<p>Instead of passing callbacks into a function, you can attach callbacks to a Promise. The <em>register callbacks</em> <code>.then</code>, <code>.catch</code>, <code>.finally</code> are methods used on a Promise object that run when the Promise settles (either <em>fulfilled (resolved)</em> or <em>rejected</em>)
+- <code>.then(onFulfilled, onRejected)</code> registers callbacks for success and failure. </p>
+<pre><code class="language-js">promise
+  .then(
+    value =&gt; console.log(&quot;Success:&quot;, value), // onFulfilled
+    error =&gt; console.error(&quot;Error:&quot;, error)  // onRejected
+  );
+</code></pre>
+<ul>
+<li><code>.catch(onRejected)</code> registers a callback for rejection only</li>
+</ul>
+<pre><code class="language-js">promise
+  .catch(error =&gt; console.error(&quot;Caught error:&quot;, error));
+</code></pre>
+<ul>
+<li><code>.finally(onFinally)</code> registers a callback that runs regardless of success or failure (doesn't receive the resolved value or the rejection reason)</li>
+</ul>
+<blockquote>
+<p>With callback-style syntax, we define <code>createAudioFileAsync</code>, with a <code>successCallback</code> and a <code>failureCallback</code></p>
+</blockquote>
+<pre><code class="language-js">function successCallback(result) {
+  console.log(`Audio file ready at URL: ${result}`);
+}
+
+function failureCallback(error) {
+  console.error(`Error generating audio file: ${error}`);
+}
+
+createAudioFileAsync(audioSettings, successCallback, failureCallback);
+</code></pre>
+<blockquote>
+<p>Using Promises, the above example becomes</p>
+</blockquote>
+<pre><code class="language-js">createAudioFileAsync(audioSettings).then(successCallback, failureCallback);
+</code></pre>
+<h3 id="chaining">Chaining</h3>
+<p>A common need is to execute two or more asynchronous operations back to back, where each subsequent operation starts when the previous operation succeeds, with the result from the previous step. Doing several asynchronous operations in a row in the callback-style syntax would lead to the "classic callback hell":</p>
+<blockquote>
+<p>Classic callback hell</p>
+</blockquote>
+<pre><code class="language-js">doSomething(function (result) {
+  doSomethingElse(result, function (newResult) {
+    doThirdThing(newResult, function (finalResult) {
+      console.log(`Got the final result: ${finalResult}`);
+    }, failureCallback);
+  }, failureCallback);
+}, failureCallback);
+</code></pre>
+<p>In the above code,
+- <code>doSomething</code> is an asynchronous function, it takes a success callback (<code>function(result) { ... }</code>) and a failure callback (<code>failureCallback</code>)
+- <code>function(result)</code> is an anonymous, normal (synchronous) function; it receives the output <code>result</code> of <code>doSomething</code> when it executes successfully
+- <code>doSomethingElse</code> is a step inside <code>function(result)</code>; 
+- <code>doSomethingElse</code> is an asynchronous function with a success callback (<code>function(newResult) { ... }</code>) and a failure callback</p>
+<blockquote>
+<p>With Promises, the above code becomes:</p>
+</blockquote>
+<pre><code class="language-js">doSomething()
+  .then(result =&gt; doSomethingElse()) // doSomethingElse is independent from result
+  .then(newResult =&gt; doThirdThing(newResult)) // doThirdThing depends on newResult
+  .then(finalResult =&gt; console.log(finalResult))
+  .catch(failureCallback);
+</code></pre>
+<p>where,
+- Asynchronous functions <code>doSomething()</code>, <code>doSomethingElse()</code>, <code>doThirdThing()</code> each returns a Promise (object)
+- <code>.then</code> waits for the Promise to resolve and passes the resolved value to the next <code>.then()</code></p>
+<blockquote>
+<p><code>async/await</code> syntax
+<code>async/await</code> is built on top of Promises (for clarity). The <code>async</code> function declaration creates a binding of a new <code>async</code> function to a given name. The <code>await</code> keyword is permitted within the function body, enabling asynchronous, promise-based behavior to be written in a cleaner style and avoiding the need to explicitly configure promise chains. The equivalent <code>async/await</code> version of the above code is:</p>
+</blockquote>
+<pre><code class="language-js">async function runTasks() {
+  try {
+    const result = await doSomething();
+    const newResult = await doSomethingElse(result);
+    const finalResult = await doThirdThing(newResult);
+    console.log(`Got the final result: ${finalResult}`);
+  } catch (err) {
+    failureCallback(err);
+  }
+}
+</code></pre>
+<h3 id="avoid-race-conditions">Avoid Race Conditions</h3>
+<p>A race condition happens when two or more asynchronous operations compete, and the program behavior depends on the order they finish.</p>
+<blockquote>
+<p>Common Causes in JS
+- Concurrent async calls modifying shared state
+- Event handlers firing in unpredictable order
+- DOM updates depending on async results
+- Timers (setTimeout, setInterval) conflicting with async code</p>
+<p>Strategies to Avoid Race Conditions
+- Use await to sequence async operations
+- Chain Promises instead of firing them blindly</p>
+</blockquote>
+<h2 id="styling-with-plain-css">Styling with Plain CSS</h2>
+<p>Include your CSS style sheet in the <code>&lt;head&gt;</code> element on your HTML files as follow.</p>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;title&gt;Account Page&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot; /&gt;
+&lt;/head&gt;
+</code></pre>
+<blockquote>
+<p>Element Selector</p>
+</blockquote>
+<p>An <em>element selector</em> styles all elements of a given type. E.g., the following code snippet applies the defined style to all <code>&lt;h1&gt;</code> elements. More specifically, <code>color: #0000FF;</code> and <code>font-size: 40px;</code> sets the color and font size. <code>text-align: center;</code> centers the text horizontally within its parent container. <code>margin-bottom: 20px;</code> adds 20 pixels of space below the heading.</p>
+<pre><code class="language-css">h1 {
+  color: #0000FF;
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+</code></pre>
+<p>The following code snippet uses <em>descendant styling</em> to target all <code>&lt;a&gt;</code> elements (for links) that are inside a <code>&lt;nav&gt;</code> element (a container for navigation links).</p>
+<pre><code class="language-css">nav a {
+  display: inline-block;
+  margin: 0 10px;
+  text-decoration: none;
+  color: #007bff;
+}
+</code></pre>
+<blockquote>
+<p>Class Selector</p>
+</blockquote>
+<p>A <em>class selector</em> styles all elements with a specific class. Classes can be reused on the same page (multiple elements can share the same class) and across different pages.</p>
+<pre><code class="language-css">.content-container {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 600px;
+  text-align: center;
+}
+</code></pre>
+<p>In the example above, <code>.content-container</code> targets any HTML element with the class <code>content-container</code>. <code>background: white;</code> sets the background color of the container to white. <code>padding: 30px 40px;</code> adds inner space between the content and the container border. <code>border-radius: 8px;</code> rounds the corners of the container by 8 pixels. <code>box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);</code> creates a shadow effect behind the container.</p>
+<blockquote>
+<p>ID Selector</p>
+</blockquote>
+<p>An <em>id selector</em> styles one unique element.
+  * IDs should be unique per page.
+  * IDs can be reused across different pages.</p>
+<pre><code class="language-css">.content-container #project-search {
+  margin-bottom: 12px;
+  padding: 6px;
+  width: 100%;
+}
+</code></pre>
+<p>The code snippet above shows how we style an element with the id <code>project-search</code> inside any element with the class <code>content-container</code>. <code>margin-bottom: 12px;</code> adds 12 pixels of space below the element, separating it from whatever comes next. <code>padding: 6px;</code> adds 6 pixels of space inside the element, between its content (e.g., text) and its border. <code>width: 100%;</code> makes the element take up the full width of its parent container (in this case, the <code>content-container</code>).</p>
+<blockquote>
+<p>Remarks</p>
+</blockquote>
+<p>Styling can be complex and tricky as CSS styles can "override" each other because of specificity, source order, and importance. In general,
+- More specific selectors win over less specific ones.
+- When two rules have the same specificity, the last one in the CSS wins.
+- A rule with <code>!important</code> will override almost everything else, unless another rule with higher specificity also has !important. e.g., <code>color: blue !important;</code>.
+- Some properties come from parent elements (inheritance) unless explicitly overridden</p>
+<p>Please refer to the <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS: Cascading Style Sheets</a> for more information. More recent frameworks, such as <a href="https://tailwindcss.com/">Tailwind CSS</a>, are also widely used and may simplify styling. You may additionally use design tools such as <a href="https://www.figma.com/">Figma</a>, which allow you to lay out interfaces visually and generate corresponding HTML and CSS.</p>
+<p>In ISD, we do not require sophisticated styling, as long as your website maintains a consistent look across different pages.</p>
+<p>[^1] You can use relative paths (paths relative to the location of the HTML file), or absolute paths (root-relative path, e.g., <code>&lt;img src="/images/sunflower.jfif" /&gt;</code> where <code>/</code> means start from the root of the website, not the HTML file location), or full URL (e.g., <code>&lt;img src="https://example.com/images/sunflower.jfif" /&gt;</code> for broswer to fetch the image from the external server).
+[^2] https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

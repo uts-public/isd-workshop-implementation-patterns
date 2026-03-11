@@ -1,0 +1,846 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.5">
+    
+    
+      
+        <title>The React Way - ISD Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-react-way" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ISD Book" class="md-header__button md-logo" aria-label="ISD Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ISD Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The React Way
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ISD Book" class="md-nav__button md-logo" aria-label="ISD Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ISD Book
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#react-for-dynamic-project-allocation-list-update-upon-crud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        React for dynamic project, allocation list update upon CRUD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation &amp; Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#re-write-the-frontend-in-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Re-Write the Frontend in React
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="the-react-way">The React Way</h1>
+<h2 id="react-for-dynamic-project-allocation-list-update-upon-crud">React for dynamic project, allocation list update upon CRUD</h2>
+<p>React is a modern JavaScript library for building user interfaces designed to improve rendering performance. 
+React allows us to create reusable UI components, making code more modular and maintanable. React attaches its own "virtual DOM" to manage rendering and enable components to be imported and composed.
+React is a library, not a full framework, meaning that we can integrate it gradually into existing projects without having to refactor everything.</p>
+<blockquote>
+<p>React may not be the optimal choice for simple static websites and does not support SSR.</p>
+</blockquote>
+<h2 id="installation-setup">Installation &amp; Setup</h2>
+<blockquote>
+<p>Install <a href="https://nodejs.org/en/download">Node.js</a></p>
+</blockquote>
+<p>This also installs the Node Package Manager <code>npm</code> by default.</p>
+<blockquote>
+<p>Create a <code>vite+react</code> project</p>
+</blockquote>
+<pre><code class="language-bash">npm create vite@latest &lt;project-name&gt; --template react
+</code></pre>
+<p>Vite is the development environment and build orchestrator for React applications. It provides a fast development server and optimizes the build process and output structure.
+Vite doesn't affect the way your write the core React code.
+The above code tells Vite to initialize a React project using its default React template.
+The default React template now includes ESLint (for code quality check) as part of its setup (hence you may notice a few additional items in the folder).</p>
+<blockquote>
+<p>Install necessary packages</p>
+</blockquote>
+<p>The <code>package.json</code> file specifies the dependencies and build configurations of the project. This should be included in the root folder of your React project. 
+The <code>"scripts":{...}</code> section defines commands for building and running the project. For example, <code>"dev":"vite"</code> means that running the development script will start the Vite development server. </p>
+<p>Running</p>
+<pre><code class="language-bash">--prefix ./frontend-react
+</code></pre>
+<p>will install all packages listed in <code>dependencies</code> and <code>devDependencies</code> (packages needed during the development, testing, and building phases) and add them to the <code>node_modules/</code> folder. 
+When working on a React project with other developers, you share <code>package.json</code> (and <code>package-lock.json</code>) but not <code>node_modules/</code>. 
+The <code>package-lock.json</code> ensures that everyone installs the exact same package versions, providing consistency across different development environments.</p>
+<blockquote>
+<p>New frontend folder structure</p>
+</blockquote>
+<pre><code>week11/
+├── frontend/
+│   ├── src/                  # The source folder that contains most of the source code.
+|   │   ├── main.jsx          # More details provided below.
+│   │   ├── App.jsx           # More details provided below.
+│   │   ├── assets/           # Static resources used by the app.
+|   |   |   └── style.css     # Style sheet
+│   │   └── components/       # More details provided below. 
+|   ├── node_modules/         # Auto-generated folder when installing packages with npm.
+|   ├── index.html            # More details provided below.
+|   ├── package-lock.json     # Ensures consistency across different development environments
+│   └── package.json          # Project configuration and dependency list.
+└── backend/                  # Same backend as before.
+</code></pre>
+<ul>
+<li><code>index.html</code><ul>
+<li>The browser’s entry point; static HTML; the browser loads <code>index.html</code> before it runs the React code.</li>
+<li>The Vite development server looks for it in the root folder.</li>
+<li>Provides the <code>&lt;div id="root"&gt;&lt;/div&gt;</code> where React will render.</li>
+<li>Points to the React app's entry point <code>main.jsx</code> with <code>&lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;</code>.</li>
+</ul>
+</li>
+<li><code>main.jsx</code><ul>
+<li>The runtime entry point; bootstraps React.</li>
+<li>As the browser doesn't understand React JSX or ES module import by itself, you can't directly reference a component file like <code>&lt;App /&gt;</code> in HTML; after creating a React root on <code>main.jsx</code>, you can.</li>
+<li><code>document.getElementById('root')</code> gets the DOM container from <code>index.html</code> and tells React where to render the app.</li>
+<li><code>createRoot(...)</code> creates a React root.</li>
+<li><code>&lt;App /&gt;</code> renders the top-level component.</li>
+<li><code>StrictMode</code> wraps the app for development checks (detects unsafe lifecycles, deprecated APIs, etc.).</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-jsx">createRoot(document.getElementById('root')).render(
+    &lt;StrictMode&gt;
+        &lt;App /&gt;
+    &lt;/StrictMode&gt;,
+)
+</code></pre>
+<ul>
+<li><code>App.jsx</code><ul>
+<li><code>function App(){...}</code> defines a React functional component</li>
+<li><code>return (...)</code> specifies what JSX is rendered</li>
+<li><code>Router</code> wraps your app to enable client-side routing</li>
+<li><code>Routes</code> is the container for all route definitions</li>
+<li><code>&lt;Route path="..." element={&lt;Component /&gt;} /&gt;</code> maps a URL path to a child React component</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-jsx">function App() {
+    return (
+        &lt;Router&gt;
+            &lt;Routes&gt;
+            &lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;
+            &lt;Route path=&quot;/login&quot; element={&lt;Login /&gt;} /&gt;
+            &lt;Route path=&quot;/register&quot; element={&lt;Register /&gt;} /&gt;
+            &lt;Route path=&quot;/welcome&quot; element={&lt;Welcome /&gt;} /&gt;
+            &lt;Route path=&quot;/register-successful&quot; element={&lt;RegisterSuccessful /&gt;} /&gt;
+            &lt;Route path=&quot;/project-status&quot; element={&lt;ProjectStatus /&gt;} /&gt;
+            &lt;Route path=&quot;/project-dashboard&quot; element={&lt;ProjectDashboard /&gt;} /&gt;
+            &lt;Route path=&quot;/project-form&quot; element={&lt;ProjectForm /&gt;} /&gt;
+            &lt;Route path=&quot;/logout&quot; element={&lt;Logout /&gt;} /&gt;
+            &lt;/Routes&gt;
+        &lt;/Router&gt;
+    );
+}
+</code></pre>
+<ul>
+<li>Individual component, e.g., <code>./components/Register</code>, is a reusable piece of UI.</li>
+</ul>
+<blockquote>
+<p>Run the React frontend from the <code>week11/</code> folder</p>
+</blockquote>
+<pre><code class="language-bash">npm --prefix ./frontend-react run dev
+</code></pre>
+<p>The <code>npm run dev</code> command (also called "dev script") starts the project in development mode.</p>
+<h2 id="re-write-the-frontend-in-react">Re-Write the Frontend in React</h2>
+<p>Now we take a closer look <code>./components/Register.jsx</code>. </p>
+<pre><code class="language-jsx">function Register() {
+    const [something, setSomething] = React.useState(''); //'' for string default; false for boolean default
+    const navigate = useNavigate();
+
+    const handleRegister = () =&gt; {...}
+    const loadSomething = async () =&gt; {
+        try {
+            const response = await fetch(&quot;URL&quot;, {...});
+            const data = await response.json();
+            setSomething(data.something.someattribute);
+        } catch (err) {...}
+    }
+    const handleRegister = async (event) =&gt; {
+        event.preventDefault();
+        ...
+    }
+
+    React.useEffect(() =&gt; {
+        loadSomething();
+    }, [dependencies])
+
+    return (/*the returned HTML goes here; wrapped in a a single parent element*/);
+};
+export default Register;
+</code></pre>
+<ul>
+<li><code>function Register() {...};</code> is a "function components" (also called "functional components") <ul>
+<li>function components are plain JavaScript functions that accept data as input (called "props") and return React elements that describe what should be rendered.</li>
+</ul>
+</li>
+<li><code>export default Register</code> <ul>
+<li><code>export</code> allows this module/file to share something with other files.</li>
+<li><code>default</code> means this is the primary export of the file.</li>
+<li>Now you can use <code>import Register from './Register.jsx';</code> to import the <code>Register</code> component in <code>App.jsx</code>.</li>
+</ul>
+</li>
+<li>React <code>&lt;Link&gt;</code><ul>
+<li><code>&lt;Link&gt;</code> comes from <code>react-router-dom</code>.</li>
+<li>It allows client-side navigation without reloading the page.</li>
+<li>It supports linking to external URLs and to other React routes.</li>
+</ul>
+</li>
+<li>React <code>useEffect</code><ul>
+<li>A built-in React hook<ul>
+<li>Only call Hooks at the top-level, not inside loops, conditions or nested functions.</li>
+<li>Only call Hooks from React function components.</li>
+</ul>
+</li>
+<li>A function that allows you to perform side effects, e.g., data fetching, manually modifying the DOM<ul>
+<li>A side effect is any operation that interacts with systems beyond the scope of the current component and its rendering process.</li>
+</ul>
+</li>
+<li>Use the <code>useEffect</code> Hook when you need to synchronize your component with an external system.</li>
+<li>Calling <code>loadSomething</code> inside <code>useEffect</code> prevents it to be called in every render to avoid infinite loops or triggering duplicated API calls.<ul>
+<li><code>dependencies</code> tells React to run this effect again when these values change.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>React <code>useState</code><ul>
+<li>A built-in React hook</li>
+<li>Adds state variables to functional components and provides a function to update them.</li>
+<li>Use <code>useState</code> when a functional component needs to remember data across re-renders and that data affects the user interface.</li>
+<li>Prevents triggering duplicated API calls.</li>
+</ul>
+</li>
+<li>Event handlers to manager user interactions<ul>
+<li>For logic that runs in response to specific user actions, e.g., button click, form input.</li>
+</ul>
+</li>
+<li>Returned HTML <ul>
+<li>Convert html (from <code>register.html</code>) to jsx (wrapped in a pair of <code>&lt;&gt;</code> and <code>&lt;/&gt;</code> - shorthand for <code>React.Fragment</code>) https://transform.tools/html-to-jsx<ul>
+<li>The entire returned JSX in return must be wrapped in a single parent element (commonly a <code>&lt;div&gt;</code> or <code>&lt;&gt;...&lt;/&gt;</code> fragment).</li>
+</ul>
+</li>
+<li>Remove everything in <head></head><ul>
+<li>React components only return body content.</li>
+</ul>
+</li>
+<li>React syntax for conditional rendering shorthand <code>{showLoginLink &amp;&amp; &lt;Link to='/Login'&gt;Already have an account? Login here&lt;/Link&gt;}</code><ul>
+<li>Uses JavaScript logical AND (<code>&amp;&amp;</code>) for conditional rendering.</li>
+<li>React evaluates the expression inside <code>{}</code>.</li>
+<li>If <code>showLoginLink</code> is true, the <code>&lt;Link&gt;</code> is rendered.</li>
+<li>If <code>showLoginLink</code> is false, React renders nothing.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

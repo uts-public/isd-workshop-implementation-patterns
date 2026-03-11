@@ -1,0 +1,818 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../week6/">
+      
+      
+        <link rel="next" href="../week8/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.5">
+    
+    
+      
+        <title>Week 7 - ISD Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#connecting-backend-to-the-database" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ISD Book" class="md-header__button md-logo" aria-label="ISD Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ISD Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Week 7
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ISD Book" class="md-nav__button md-logo" aria-label="ISD Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ISD Book
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 7
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#connecting-backend-to-the-database_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connecting Backend to the Database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unit-testing-for-dal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit Testing for DAL
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#connecting-backend-to-the-database_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connecting Backend to the Database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unit-testing-for-dal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit Testing for DAL
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="connecting-backend-to-the-database">Connecting Backend to the Database</h1>
+<blockquote>
+<p>Model of Model-View-Controller (MVC)</p>
+</blockquote>
+<p>MVC is an architectural pattern commonly used to enable modular designs and enforce separation of concerns based on the responsibility of each component. 
+- View is the interface that presents information to and accepts it from the user.
+- Model represents application data, enforces business rules, and manages database access.
+- Controller orchestrates requests from the view to the Model by interpreting the requests and invoking appropriate logics on the Model; it also decides how responses from the Model should be rendered on the View.</p>
+<p>In ISD, we use a hybrid frontend-backend MVC, with the frontend serving as the View. With a pure server-side rendering (SSR) framework, the entire MVC pattern can be embedded in the backend.</p>
+<blockquote>
+<p>Data Access layer (DAL)
+Here we introduce a manual DAL as part of the Model of our MVC, implemented in <code>db_crud.py</code> in the <code>/backend/model/</code> folder. The DAL handles database connections, queries and commands, and maps database records to application data structures. </p>
+</blockquote>
+<p>The <code>add_user()</code> function below defines how to insert a new user record in the database. We use the <code>get_connection()</code> function defined in previous weeks. Once we create a <code>cursor()</code> instance, we execute the SQL query to insert a user record to the database. </p>
+<p>An <code>sqlite3.IntegrityError</code> occurs when a database operation violates a constraint defined in the SQLite table schema. The schema is defined in <code>db_init.py</code> which requires the email field to be UNIQUE. Hence if a user tries to register with an already registered email, an error will be raised. </p>
+<p>Sometimes the errors returned directly from the db can be hard to interpret; therefore, it is helpful to return meaningful error messages when defining route functions to improve usability and assit with debugging.</p>
+<pre><code>def add_user(name, email, password,gender, favcol):
+    &quot;&quot;&quot;Insert a new user into the database.&quot;&quot;&quot;
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(&quot;&quot;&quot;
+            INSERT INTO users (name, email, password, gender, favcol)
+            VALUES (?, ?, ?, ?, ?)
+        &quot;&quot;&quot;, (name, email, password, gender, favcol))
+        conn.commit()
+    except sqlite3.IntegrityError as e:
+        raise ValueError(f&quot;Email '{email}' already exists.&quot;) from e
+    finally:
+        conn.close()
+</code></pre>
+<p>Note that because we still pass raw SQL queries directly, this manual DAL is not considered an ORM.</p>
+<h2 id="connecting-backend-to-the-database_1">Connecting Backend to the Database</h2>
+<p>Routes accept HTTP requests and query the database through methods defined in the Model. A route module (i.e., Blueprint) can define multiple API endpoints, each of which specifies the path, HTTP method, request parsing, validation, business logic calls, and response construction.</p>
+<blockquote>
+<p>Flask Blueprints</p>
+</blockquote>
+<p>Flask Blueprints help organize routes into modular, reusable components. A Blueprint represents a group of related routes. You can develop, test, and maintain different parts of your app separately, and then register them with your main application.</p>
+<p>In the <code>/backend/routes/</code> folder we created two routes modules. 
+- <code>auth.py</code> for managing authentication, e.g., login, registration 
+- <code>users.py</code> for managing users, which is primarily accessed by the system admin to manage user information. In <code>app.py</code>, we import the two Blueprints and register them with the application as follows.</p>
+<pre><code>app.register_blueprint(users_bp,url_prefix = &quot;/users&quot;)
+app.register_blueprint(auth_bp,url_prefix = &quot;/auth&quot;)
+</code></pre>
+<blockquote>
+<p>Endpoint function</p>
+</blockquote>
+<p>An endpoint defines the access point (a URL + an HTTP method); the endpoint function defines the behavior. Let's look at the implementation of API endpoint: <code>http://127.0.0.1/auth/login</code> in <code>auth.py</code>.</p>
+<pre><code class="language-python">auth_bp = Blueprint(&quot;auth&quot;,__name__)
+
+@auth_bp.route('/login',methods=[&quot;POST&quot;])
+def login():
+    data = request.json
+    email = data.get(&quot;email&quot;)
+    password = data.get(&quot;password&quot;)
+
+    # server-side validation
+    if not email or not password:
+        return jsonify({&quot;status&quot;:&quot;error&quot;, &quot;message&quot;:&quot;Email and password required&quot;}), 400
+
+    user_row = get_user_by_email(email) # returns a tuple not an object
+    if user_row is None:
+        return jsonify({&quot;status&quot;:&quot;error&quot;, &quot;message&quot;: &quot;Email doesn't exist. Please register.&quot;}), 404
+
+    if user_row[3] != password:
+        return jsonify({&quot;status&quot;:&quot;error&quot;, &quot;message&quot;: &quot;Incorrect password.&quot;}), 401
+
+    # session[&quot;user_email&quot;] = user_row[2]
+    return jsonify({
+        &quot;status&quot;: &quot;success&quot;,
+        &quot;message&quot;: &quot;Login successful&quot;,
+        &quot;user&quot;: {
+            &quot;name&quot;: user_row[1],
+            &quot;email&quot;: user_row[2],
+            &quot;gender&quot;: user_row[4],
+            &quot;favcol&quot;: user_row[5]
+        }
+    }), 200
+</code></pre>
+<ul>
+<li><code>auth_bp = Blueprint("auth",__name__)</code> creates a Blueprint object</li>
+<li>the <code>@auth_bp</code> decorator tells Flask to register this function as a route under the auth Blueprint.</li>
+<li>the <code>@auth_bp</code> decorator is followed by an <em>endpoint function</em> <code>login()</code>. When a matching request arrives, Flask invokes this function. Each endpoint is mapped to exactly one endpoint function. </li>
+<li>this API endpoint accepts <code>POST</code> http requests; </li>
+<li>it retrieves the email and password fields from the request's payload</li>
+<li>it validates (server-side validation) if the email or password is empty</li>
+<li>it uses <code>get_user_by_email(email)</code> to fetch the user record (if found) as a <code>sqlite3.row</code> object and checks if the password entered matches with the database record.</li>
+<li>the return values are in a unified format (across all endpoints): <code>{"status":"error" | "success", "message":&lt;meaningful message&gt;}, &lt;status-code&gt;</code>. </li>
+</ul>
+<blockquote>
+<p>API Key</p>
+</blockquote>
+<p>All users including students and the admin need to log in through the authentication process. However, user management is primarily relevant to the admin only, and one user should not have access to other users' information.</p>
+<p>A common way to restrict access is through an API Key, which is only known to the user who should have access to the particular data. </p>
+<p>We define a <code>require_api_key</code> decorator as follow:</p>
+<pre><code>ADMIN_API_KEY = &quot;admin-secret-key&quot;
+
+def require_api_key(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        api_key = request.headers.get(&quot;x-api-key&quot;)
+        if api_key != ADMIN_API_KEY:
+            return jsonify({&quot;status&quot;: &quot;error&quot;, &quot;message&quot;: &quot;Invalid or missing API key&quot;}), 401
+        return f(*args, **kwargs)
+    return decorated
+</code></pre>
+<p>The line <code>api_key = request.headers.get("x-api-key")</code> requires that the request to this API endpoint includes a header <code>x-api-key</code>. We then check if it is equal to the <code>ADMIN_API_KEY</code>, which is hardcoded in the backend in this case. For real-world security, the API key would typically be generated and managed dynamically. </p>
+<p>To apply a decorator, you place it directly above the endpoint function that you want to restrict access to.</p>
+<h2 id="unit-testing-for-dal">Unit Testing for DAL</h2>
+<p>We create a test class TestDBCRUD in <code>backend/tests/test_db.py</code>. In <code>setUp()</code> we drop the existing <code>users</code> table (this must never be done against a production database) and create a new one to ensure a clean test state, and in <code>tearDown()</code> we drop the users table created.</p>
+<p>Note that <code>conn.commit()</code> is called in all functions in <code>db_crud.py</code>. As a result, when these tests are executed, database state changes are persisted to the database until they are explicitly reset (for example, in <code>setUp()</code> or <code>tearDown()</code>).</p>
+<p>Run the test with <code>python -m unittest backend.tests.test_db</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
