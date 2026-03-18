@@ -1,4 +1,4 @@
-# Database & E2E Testing
+# Database Design & Implementation
 
 ## Database
 
