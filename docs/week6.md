@@ -91,7 +91,7 @@ Referred to as *First Normal Form (1NF)* in database design theory. Simplified i
 | Student | Subjects |
 |---|---------|
 | Alice | Math, Science |
-| Alice | English |
+| Bob | English |
 
 > Bad : repeating column names
 
@@ -114,9 +114,11 @@ To enable the above, we now need to extend our data model for it to capture proj
 More diagramming rules can be found [here](https://www.visual-paradigm.com/tutorials/how-to-model-relational-database-with-erd.jsp).
 
 > Many-to-many relationships
+
 For subject enrolment, one student can enrol in multiple subjects, and one subject can have multiple students enrolled at a time. There is a many-to-many relationship between student and subject. However, a many-to-many relationship cannot be directly stored in relational tables. Therefore, we introduce a junction table, "Enrolment", to store the mappings between student and subject, which has a compound key that contains the primary keys of both the student and subject tables.
 
 > Workshop case study
+
 Note that there is a one-to-many relationship between projects and students, meaning that one project can have multiple students allocated. Since each student is uniquely assigned to a project, you can add a column in the student table that refers to the project table using a foreign key.
 
 In the sample source code, we have created a new table "Allocations". Allocations are uniquely identified pairs combining a student and a project, and can include additional columns, such as a role column to indicate the role of a student on a project.
