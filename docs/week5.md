@@ -57,7 +57,11 @@ if __name__ == "__main__":
 ```
 
 where,
-- you subclass `BaseHTTPRequestHandler` and define methods like `do_GET`, `do_POST` 
+- you subclass `BaseHTTPRequestHandler` and define methods like `do_GET`, `do_POST`
+    * the built-in dispatch mechanism maps HTTP method to reserved method names
+        + GET  → do_GET()
+        + POST → do_POST()
+        + PUT  → do_PUT()
 - you handle the request with 
     * `self.path` - the API endpoint
     * `self.headers` - the HTTP headers sent by the client
@@ -89,16 +93,20 @@ if __name__ == "__main__":
 
 Flask simplifies the coding by:
 - Creating a Flask application instance `app = Flask(__name__)`
-- Using the decorator `@app.route` to map a URL endpoint (`/welcome`) to a Python function (`welcome`). `methods=["POST"]` specifies which HTTP methods this endpoint accepts. It is equivalent to `app.route("/welcome", methods=["POST"])(welcome)`. Note that in Python, a decorator only applies to the function (or class) immediately below it.
+- Using the decorator `@app.route` to map a URL endpoint (`/welcome`) to a Python function (`welcome`). 
+- `welcome` is the *view function* - function that handles a request for a specific route (URL)
+- `methods=["POST"]` specifies which HTTP methods this endpoint accepts. It is equivalent to `app.route("/welcome", methods=["POST"])(welcome)`. 
+- A Python decorator only applies to the function (or class) immediately below it. So `@app.route` is applied to the function that immediately follows it.
 - The `request` object, which gives access to the incoming HTTP request data (headers, body, form, JSON); as the request's `Content-Type` is `application/json`, you can use `request.json` to access the payload (body) of the request; eliminating handling of raw bytes or manual json parsing.
 
 > Running the app
 
 - `app.run(debug=True, host="127.0.0.1", port=8080)` 
     * `app.run` starts Flask's built-in development server (usually not used in production)
-    * `debug=True` switches on the debug mode which support automatic reloading (on saved changes)
-    * the debug mode enables Flask to print detailed information about requests and a detailed traceback in the browser when an error occurs
-    * specifies the network interface (`127.0.0.1` or localhost) and port (8080) the server listens on; the full ip address of the server is `http://127.0.0.1:8080/`
+    * `debug=True` switches on the debug mode that
+        + supports automatic reloading (on saved changes)
+        + enables Flask to print detailed information about requests and a detailed traceback in the browser when an error occurs
+    * specifies the network interface (`127.0.0.1` or `localhost`) and port (8080) the server listens on; the full ip address of the server is `http://127.0.0.1:8080/`
 - start the server by running `$ python -m backend.app`
 
 > Caveat: You normally create a GET endpoint to retrieve data. However, according to the HTTP specification, GET requests should not include a body, and Flask does not reliably process a payload in a GET request. If you need to send a request with a body, the standard approach is to use a POST endpoint instead.
@@ -136,7 +144,9 @@ The Python `unittest` module is a built-in testing framework that provides tools
     * `assertEqual()` to check whether a value is equal to an expected value.
     * `assertTrue()` to check whether a condition evaluates to `True`.
     * `assertIn()` to check whether a value exists within a collection.
-- Automatically run all test scripts in a folder with `python -m unittest discover -s <folder-name>`
+- To run the test
+    * Option 1: Automatically run all test scripts in a folder with `python -m unittest discover -s <folder-name>`
+    * Option 2: Call `unittest.main()` in the test script, whihc is the test runner of `unittest`
 
 > Test coverage
 
