@@ -37,6 +37,10 @@ def add_user(name, email, password,gender, favcol):
 
 Note that because we still pass raw SQL queries directly, this manual DAL is not considered an ORM.
 
+> Data Access Object (DAO)
+
+Our DAL is written in plain functions. It is optional to wrap the functions into DAO classes (common in enterprise applications). For ISD projects, a function-based DAL is sufficient and keeps the design simple.
+
 ## Connecting Backend to the Database
 
 Routes accept HTTP requests and query the database through methods defined in the Model. A route module (i.e., Blueprint) can define multiple API endpoints, each of which specifies the path, HTTP method, request parsing, validation, business logic calls, and response construction.

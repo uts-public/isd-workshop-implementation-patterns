@@ -2,9 +2,13 @@
 
 We continue to work on the backend to improve modularity and testability of different components.
 
-## Using a Data Access Object (DAO)
+## Modelling Entities & Attributes – Model (of MVC) Refactoring
 
-We create an DAO - the `User` class to be used in the DAL `db_crud.py`. This ensures consistent formatting across return values. More specifically, this changes the return values from the `sqlite3.Row` object with user data to a `User` object for read operations, e.g., in `get_user_by_email`, `get_user_by_id`, `get_all_users`. We haven't incorporated it in other operations yet as it's uncessary for now.
+We create a `User` class to be used in the DAL `db_crud.py`. This ensures consistent formatting across return values. More specifically, this changes the return values from the `sqlite3.Row` object with user data to a `User` object for read operations, e.g., in `get_user_by_email`, `get_user_by_id`, `get_all_users`. 
+
+Modelling entities helps ensure data integrity and validation, and promotes a consistent data structure. Modelled entities can be mapped to database tables with aligned fields and constraints. This improves collaboration with other developers and supports maintainability as the project evolves. 
+
+> Caveat: In the sample code, we haven't incorporated the `User` class in other operations yet as it's uncessary for now.
 
 ## Separating Controllers From Routes
 
