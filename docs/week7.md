@@ -18,7 +18,7 @@ An `sqlite3.IntegrityError` occurs when a database operation violates a constrai
 
 Sometimes the errors returned directly from the db can be hard to interpret; therefore, it is helpful to return meaningful error messages when defining route functions to improve usability and assit with debugging.
 
-```
+``` python
 def add_user(name, email, password,gender, favcol):
     """Insert a new user into the database."""
     conn = get_connection()
@@ -111,7 +111,7 @@ All users including students and the admin need to log in through the authentica
 A common way to restrict access is through an API Key, which is only known to the user who should have access to the particular data. 
 
 We define a `require_api_key` decorator as follow:
-```
+``` python
 ADMIN_API_KEY = "admin-secret-key"
 
 def require_api_key(f):
