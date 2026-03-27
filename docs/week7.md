@@ -14,9 +14,7 @@ Here we introduce a manual DAL as part of the Model of our MVC, implemented in `
 
 The `add_user()` function below defines how to insert a new user record in the database. We use the `get_connection()` function defined in previous weeks. Once we create a `cursor()` instance, we execute the SQL query to insert a user record to the database. 
 
-An `sqlite3.IntegrityError` occurs when a database operation violates a constraint defined in the SQLite table schema. The schema is defined in `db_init.py` which requires the email field to be UNIQUE. Hence if a user tries to register with an already registered email, an error will be raised. 
-
-Sometimes the errors returned directly from the db can be hard to interpret; therefore, it is helpful to return meaningful error messages when defining route functions to improve usability and assit with debugging.
+An `sqlite3.IntegrityError` occurs when a database operation violates a constraint defined in the SQLite table schema. The schema is defined in `db_init.py` which requires the email field to be `UNIQUE`. Hence if a user tries to register with an already registered email, an error will be raised. 
 
 ``` python
 def add_user(name, email, password,gender, favcol):
@@ -35,15 +33,24 @@ def add_user(name, email, password,gender, favcol):
         conn.close()
 ```
 
+In the code snippet below, if the queries user doesn't exist, `fetchone()` will return `None` and `fetchall()` will return an empty list. 
+``` python
+    cursor.execute("SELECT * FROM users WHERE email = ?", ("nonexistent@example.com",))
+    user = cursor.fetchone()
+    users = cursor.fetchall()
+```
+
+Sometimes the errors returned directly from the db can be hard to interpret; therefore, it is helpful to return meaningful error messages when defining route functions to improve usability and assit with debugging.
+
 Note that because we still pass raw SQL queries directly, this manual DAL is not considered an ORM.
 
 > Data Access Object (DAO)
 
 Our DAL is written in plain functions. It is optional to wrap the functions into DAO classes (common in enterprise applications). For ISD projects, a function-based DAL is sufficient and keeps the design simple.
 
-## Connecting Backend to the Database
+## Flask Routes & Blueprints
 
-Routes accept HTTP requests and query the database through methods defined in the Model. A route module (i.e., Blueprint) can define multiple API endpoints, each of which specifies the path, HTTP method, request parsing, validation, business logic calls, and response construction.
+Routes accept HTTP requests and query the database through methods defined in the Model (mapping of URL -> function). A route module (i.e., Blueprint) can define multiple API endpoints, each of which specifies the path, HTTP method, request parsing, validation, business logic calls, and response construction.
 
 > Flask Blueprints
 
@@ -53,7 +60,7 @@ In the `/backend/routes/` folder we created two routes modules.
 - `auth.py` for managing authentication, e.g., login, registration 
 - `users.py` for managing users, which is primarily accessed by the system admin to manage user information. In `app.py`, we import the two Blueprints and register them with the application as follows.
 
-```
+``` python
 app.register_blueprint(users_bp,url_prefix = "/users")
 app.register_blueprint(auth_bp,url_prefix = "/auth")
 ```
@@ -82,7 +89,6 @@ def login():
     if user_row[3] != password:
         return jsonify({"status":"error", "message": "Incorrect password."}), 401
     
-    # session["user_email"] = user_row[2]
     return jsonify({
         "status": "success",
         "message": "Login successful",
@@ -117,16 +123,20 @@ ADMIN_API_KEY = "admin-secret-key"
 def require_api_key(f):
     @wraps(f)
     def decorated(*args, **kwargs):
+
+        # the actual decorator logic
         api_key = request.headers.get("x-api-key")
         if api_key != ADMIN_API_KEY:
             return jsonify({"status": "error", "message": "Invalid or missing API key"}), 401
+
         return f(*args, **kwargs)
     return decorated
 ```
 
 The line `api_key = request.headers.get("x-api-key")` requires that the request to this API endpoint includes a header `x-api-key`. We then check if it is equal to the `ADMIN_API_KEY`, which is hardcoded in the backend in this case. For real-world security, the API key would typically be generated and managed dynamically. 
 
-To apply a decorator, you place it directly above the endpoint function that you want to restrict access to.
+`@wraps(f)` wraps the `decorated` function; `return wrapper` then turns `require_api_key` into a decorator; `f` refers to the function that will later be decorated.
+To apply the decorator, you place it directly above the endpoint function that you want to restrict access to with `@require_api_key`.
 
 ## Unit Testing for DAL
 
