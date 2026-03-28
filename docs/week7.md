@@ -1,6 +1,6 @@
 # Connecting Backend to the Database
 
-> Model of Model-View-Controller (MVC)
+> Model-View-Controller (MVC)
 
 MVC is an architectural pattern commonly used to enable modular designs and enforce separation of concerns based on the responsibility of each component. 
 - View is the interface that presents information to and accepts it from the user.
