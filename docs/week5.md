@@ -139,6 +139,7 @@ The Python `unittest` module is a built-in testing framework that provides tools
     * In this example, we create 3 projects and 20 users before each test
 - `teardown()` runs after each test case
     * In this example, we remove all the students, projects, registrations and allocations created in each test
+- To create test users for all test cases (create test users once before running any tests), use `setUpClass(cls)` with the decorator `@classmethod`; and then remove all test users after running all test cases with `tearDownClass(cls)`.
 - Define test cases, you can name your test cases following the convention `test_<functionality>_<success/failure>`, e.g., `test_registration_success`. The prefix `test_` allows test methods to be discovered by the `unittest` module.
 - To check test results, use the following assertions:
     * `assertEqual()` to check whether a value is equal to an expected value.
