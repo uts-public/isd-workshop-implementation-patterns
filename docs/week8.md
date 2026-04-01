@@ -4,9 +4,9 @@ We continue to work on the backend to improve modularity and testability of diff
 
 ## Modelling Entities & Attributes – Model (of MVC) Refactoring
 
-We create a `User` class to be used in the DAL `db_crud.py`. This ensures consistent formatting across return values. More specifically, this changes the return values from the `sqlite3.Row` object with user data to a `User` object for read operations, e.g., in `get_user_by_email`, `get_user_by_id`, `get_all_users`. 
+We create a `User` class to be used in the DAL `db_crud.py`. More specifically, this changes the return values from the `sqlite3.Row` object with user data to a `User` object for read operations, e.g., in `get_user_by_email`, `get_user_by_id`, `get_all_users`. 
 
-Modelling entities helps ensure data integrity and validation, and promotes a consistent data structure. Modelled entities can be mapped to database tables with aligned fields and constraints. This improves collaboration with other developers and supports maintainability as the project evolves. 
+Modelling entities helps ensure consistent formatting across return values. Modelled entities can be mapped to database tables with aligned fields and constraints. This improves collaboration with other developers and supports maintainability as the project evolves. 
 
 > Caveat: In the sample code, we haven't incorporated the `User` class in other operations yet as it's uncessary for now.
 
@@ -56,7 +56,7 @@ flowchart BT
     APIEndpoints -- "HTTP response" --> Frontend
 ```
 
-### Testing
+### Testing (of Controller)
 Separating controllers from routes allows controllers to be tested separately without starting the API server and initiating HTTP requests, which enables developers to perform unit testing efficiently. As an example, in the test case `test_admin_add_and_get_user()`, we add a new user with `add_new_user()` defined in the user controller, and test that the user has been successfully added to database with `view_user()`.
 
 The script `backend/tests/test_auth_api.py` contains tests for API endpoints. For simplicity, we will use the `unittest` module to manage API endpoint tests. *Other alternatives such as Postman and cURL are not required in ISD.* You need to import the `requests` module to enable sending HTTP requests, and use the following syntax to send the request and obtain the response. 
@@ -89,7 +89,6 @@ def limit_request_fields():
 ## API Testing (Managed with `unittest`)
 
 API testing using modules `unittest` and `requests` for HTTP requests in `test_auth_api.py`.
-<!-- considering using a custom script with unittest to document all tests and link to user stories (document_tests) -->
 
 ``` python
 import unittest
@@ -129,4 +128,4 @@ In the above code,
 ``` bash
 curl -X POST http://127.0.0.1:8080/welcome -H "Content-Type: application/json" -d '{"name":"alice"}'
 ``` 
-sends the payload `{"name":"alice"}` to the API endpoint `http://127.0.0.1:8080/welcome` using an HTTP POST method.
+sends the payload `{"name":"alice"}` to the API endpoint `http://127.0.0.1:8080/welcome` using an HTTP POST method with the header specified.
