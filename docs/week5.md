@@ -133,7 +133,7 @@ The Python `unittest` module is a built-in testing framework that provides tools
 - Create a test class by extending the `unittest.TestCase` base class, for example, `TestAllocation(unittest.TestCase)`.
     * Each test case is isolated, starting from a known, clean state, and is independent from other tests.
     * `unittest` discovers test methods starting with `test_` and executes them one at a time (execution order not guaranteed).
-        + Change file pattern with `python -m unittest discover -p "test*.py"`.
+        + Enable `unittest` to automatically discover all tests scripts with `python -m unittest discover -s <start-discovery-from> -p <pattern-to-match>`; where `-s` specifies the folder where the discovery starts, and `-p` specifies the filename pattern to match
     * For each test, `unittest` calls `setUp()` -> runs the test method -> calls `tearDown()`
 - `setUp()` runs before each test case
     * In this example, we create 3 projects and 20 users before each test
