@@ -86,6 +86,18 @@ To analyze the response, you can use `response.status_code` to get the status co
     print(data["user_id"])
 ```
 
+> What to check in the tests
+
+- Exact value: verify returned data matches expected values
+    * E.g., after creating a user, querying should return correct user info (email, name, etc.)
+    * Also good for status/type fileds
+- None-existing item: ensure proper handling of missing data
+    * E.g., with `assertIsNone()`
+- Status code: verify HTTP status codes
+- Response structure: check JSON fields exist and have correct types
+    * Consider using partial match with `assertIn()`, e.g., `self.assertIn("not found", data["message"].lower())`
+- Edge cases/invalid input: missing fields, invalid email, weak password, etc
+
 ## Security Enhancement
 
 We add the following to the `create_app()` function in `app.py` to limit the maximum number of fields in POST requests to `MAX_FIELDS` to prevent abuse/denial-of-service (DOS) attacks
