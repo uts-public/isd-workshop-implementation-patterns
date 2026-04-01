@@ -34,6 +34,22 @@ In the code above, `re` is the Python regex module, and here we want to match th
 
 `sqlite3` query responses are sometimes hard to interpret or may not provide what the user needs. Hence your controller needs to return meaningful messages that can be understood by the developers and users. For example, when querying a user by email with `get_user_by_email`, if the queried user doesn't exist, `fetchone()` will return `None` instead of raising an error. In this case, your controller should interpret this as "Queried user does not exist."
 
+> Dynamic route
+
+Flask allows defining routes with variables, or dynamic routes (as opposed to static routs with fixed paths). The code snippet below provides an example (depite not integrated in the sample workshop code).
+
+
+``` python
+@app.route('/user/<username>/project/<int:project_id>')
+def show_project(username, project_id):
+    return f'{username} is allocated to project {project_id}'
+```
+
+Here,
+- `<username>` is a URL parameter placeholder; Flask automatically captures its value from the incoming request and passes it as an argument to the view function `show_project`.
+- the URL parameter names must match the view function's parameter names.
+- `<int:post_id>` is a type converter, it automatically converts the URL segment to an integer.
+
 ### Request Flow
 The request flow between the different (MVC) components hence become
 
