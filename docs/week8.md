@@ -26,11 +26,18 @@ def is_email_valid(email):
     return bool(re.match(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$', email))
 ```
 
-In the code above, `re` is the Python regex module, and here we want to match the email with the format `r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'`. 
-- this regex requires the email to be in the format of `x@y.z` where
+In the code above, `re` is the Python regex module, and here we want to match the email with the pattern `r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'`. This regex requires the email to be a string in the format of `x@y.z` where
+
+- `r''` is used for creating raw (unformatted) strings
+- `^` is the start of the string
+- `[...]` is a character class meaning matching any one character from this set
+- `+` at least one (of the characters) in the previous `[...]`
 - `x` is a combination of letters (lower case or upper case), digits and some symbols (`._%+-`)
 - `y` is a combination of letters (lower case or upper case), digits and some symbols (`.-`)
 - `z` is a string of 2 or more letters (lower or upper case)
+- inside of `[...]`, `+` is just a literal plus sign
+- `re.match(<pattern>,<string>)` returns a match object if it matches at the beginning, otherwise `None`
+- then use `bool()` to convert it to `True` or `False`
 
 `sqlite3` query responses are sometimes hard to interpret or may not provide what the user needs. Hence your controller needs to return meaningful messages that can be understood by the developers and users. For example, when querying a user by email with `get_user_by_email`, if the queried user doesn't exist, `fetchone()` will return `None` instead of raising an error. In this case, your controller should interpret this as "Queried user does not exist."
 
