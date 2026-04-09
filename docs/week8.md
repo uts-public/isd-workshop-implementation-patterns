@@ -14,9 +14,59 @@ Modelling entities helps ensure consistent formatting across return values. Mode
 
 We refactor `auth.py` and `users.py` to separate `auth.py` into `auth_controller.py` + `auth.py`; and separate `users.py` into `user_controller.py` + `users.py`. 
 
-Now routes only expose the API endpoints, get the data from the request and format responses as `jsonify(response), status` to ensure consistency. Our backend hence returns JSON and the status code, which can be directly handled by the JavaScript frontend via `fetch()` (more in Week 9).
+> Routes
 
-The controllers `auth_controller.py` and `user_controller.py` reflect changes on the DAL. The controllers are designed with return values in the same format `{"status": "<success/failure>", "message": “xxx"}, status_code`
+Now routes only expose the API endpoints, get the data from the request and format responses as `jsonify(response), status` to ensure consistency. The first returned value of a Flask route is always the response body, while the second value is interpreted as the status code if it's an int. We also move the definition of `login_user` to the User Controller. 
+
+``` python
+from backend.controllers.auth_controller import login_user
+
+auth_bp = Blueprint("auth", __name__)
+
+@auth_bp.route("/login", methods=["POST"])
+def login():
+    data = request.json
+    response, status = login_user(data)
+    return jsonify(response), status
+```
+
+The response will later be handled by the frontend via JavaScript `fetch()` (more in Week 9).
+
+> Controllers
+
+The controllers `auth_controller.py` and `user_controller.py` use the `CRUD` functions defined on the DAL. 
+The input parameter `data` to the `login_user` function below is the payload of the HTTP request.
+The controllers are designed with return values in the same format `{"status": "<success/failure>", "message": "xxx"}, status_code`
+
+``` python
+def login_user(data):
+    email = data.get("email")
+    password = data.get("password")
+
+    if not email or not password:
+        return {"status": "error", "message": "Email and password required"}, 400
+
+    user = get_user_by_email(email)
+    if user is None:
+        return {"status": "error", "message": "Email doesn't exist. Please register."}, 404
+
+    if user.password != password:
+        return {"status": "error", "message": "Incorrect password."}, 401
+
+    return {
+        "status": "success",
+        "message": "Login successful",
+        "user": {
+            "name": user.name,
+            "email": user.email,
+            "gender": user.gender,
+            "favcol": user.favcol
+        }
+    }, 200
+```
+
+> Format Validation
+
 We implement server-side validation for email and password format during registration in `auth_controller.py`. If the email and password meet formatting requirements, the user request is forwarded to the corresponding route.
 
 ``` python
