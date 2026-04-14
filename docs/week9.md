@@ -52,43 +52,46 @@ fetch("http://127.0.0.1:8080/auth/login", {
 ### Frontend Cookie + Backend Session
 In Week 4, we used frontend `sessionStorage` to store a user's information after the user has logged in, and pass variables between pages. However, it is not secure because it is fully accessible to JavaScript and offers no built-in access control. Users who control the browser environment can modify `sessionStorage` values using developer tools. Therefore, `sessionStorage` is generally used only for non-sensitive UI data. User details stored in the frontend `sessionStorage` can be stolen upon a successful XSS (cross-site scripting) attack, where the attacker injects JavaScript inside your page that can read from `sessionStorage`.
 
-One common mitigation strategy is to use the pattern *frontend cookie + backend session*. We will walk through how it works using the user login example.
+One common mitigation strategy is to use the pattern *frontend cookie + backend session*. 
+We will walk through how it works using the user login example.
 
 > Frontend Cookie
-- A frontend cookie is a small key-value data stored in the user's browser. It is automatically sent to the server with each request.
-- You can control the cookie-sending behavior by setting the `credentials` option in the `fetch` request. `credentials: "include"` tells the browser to include cookies (and HTTP auth headers) with all requests, including cross-origin requests. This requires server to allow it via CORS (Cross-Origin Resource Sharing).
-- If the cookie is `HttpOnly`, JavaScript cannot read it via `document.cookie` -> inspect with your browser's developer tools (e.g., on Chrome, Inspect -> Application -> Cookies).
+
+- A frontend cookie is a small key-value pair stored in the user's browser. It is automatically sent to the server with each request.
+- You can control the cookie-sending behavior by setting the `credentials` option in the `fetch` request. When a user logs in from the frontend, the frontend may send a `fetch` request with `credentials: "include"` which tells the browser to include cookies (and HTTP auth headers) with all requests, including cross-origin requests. 
+	* This requires server to explicitly allow credentials via CORS (Cross-Origin Resource Sharing, with implementation below)
+- If the cookie is marked `HttpOnly` by Flask (with implementation below), JavaScript cannot read it via `document.cookie`
+	* Inspect with your browser's developer tools, e.g., on Chrome, Inspect -> Application -> Cookies.
+	* This helps mitigate cookie theft via XSS by preventing JavaScript access, but it does not fully prevent XSS attacks, as attackers may still perform actions as the user using the authenticated session.
 
 > Backend Flask `session`
 
-Storing data in the backend session (physically on the server) is more secure than storing it in the frontend. The steps below explains how Flask backend `session` works with the frontend cookie.
+The steps below explains how Flask backend `session` works (default behaviour) with the frontend cookie.
+
 1. Flask session creation
-	- when a user logs in, Flask generates a session ID and stores the user info
-	- the session data is not sent to the client - only the session ID is
-2. Session cookie
-	- Flask sends a session cookie to the browser, containing only the session ID
-	- the cookie can be configured with flags like `HttpOnly`, `SameSite`, etc
-3. Request identification
-	- on subsequent request, the browser automatically sends the session cookie
-	- Flask reads the session ID from the cookie and retrieves the corresponding session data from the server
-	- this allows the server to identify the user and maintain state securely
+	- When a user logs in, Flask stores session data (e.g. `user_name`) in the `session` object
+	- The session data is signed with `SECRET_KEY` (set with `app.secret_key` with implementation below)
+	- The entire session data is stored in a client-side cookie (not a session ID)
+	- The cookie can be configured with flags like `HttpOnly`, `SameSite`, etc
+	- No session data is stored server-side by default
+2. Request identification
+	- On subsequent requests, the browser automatically sends the session cookie
+	- Flask verifies the cookie signature using the `SECRET_KEY`. 
+	- If valid, Flask decodes the session data from the cookie and restores the `session` object.
+	- This allows the server to identify the user and maintain state without a server-side session store.
 
-> Enabling Flask sessions
+> Enabling Flask sessions (Implementation)
 
-Add the below settings in `app.py` to enable Flask sessions.
+Add the below settings in `app.py`.
 
 ``` python
 app.secret_key = "session-secret-key" # required; Flask uses `secret_key` to sign session cookies
 
 app.config.update( 
-	SESSION_COOKIE_HTTPONLY=True, # JS cannot read 
+	SESSION_COOKIE_HTTPONLY=True, # mark the cookie HttpOnly; JS cannot read 
 	SESSION_COOKIE_SECURE=False, # allow HTTP for local testing 
 )
-```
 
-The configuration below specifies the frontend origin allowed for HTTP requests. Now you need to access your frontend through the URL "http://127.0.0.1:8000", note that Flask (and the browser's same-origin policy) considers `localhost` and `127.0.0.1` as different origins, and hence if you use the URL "http://localhost:8000" the HTTP request will fail the CORS check. 
-
-``` python
 # http://127.0.0.1:8000 is the frontend origin allowed
 # r"/*" matches all backend api endpoints
 # supports_credentials=True tells Flask to send the proper CORS headers so that browsers will include and accept cookies for cross-origin requests
@@ -96,7 +99,12 @@ The configuration below specifies the frontend origin allowed for HTTP requests.
 CORS(app,
 	resources={r"/*": {"origins": "http://127.0.0.1:8000"}},
 	supports_credentials=True)
+
+app.register_blueprint(users_bp,url_prefix = "/users")
+app.register_blueprint(auth_bp,url_prefix = "/auth")
 ```
+
+The `CORS` configuration specifies the frontend origin allowed for HTTP requests. Now you need to access your frontend through the URL "http://127.0.0.1:8000", note that Flask (and the browser's same-origin policy) considers `localhost` and `127.0.0.1` as different origins, and hence if you use the URL "http://localhost:8000" the HTTP request will fail the CORS check. 
 
 > Storing user data after the user has logged in
 
@@ -127,6 +135,7 @@ def me():
 ```
 
 On the frontend welcome page, once a user is logged in and directed to the welcome page, we confirm the user's identity with the following `fetch` script.
+This will be used to control access based on user role and identity in future weeks. 
 
 ``` javascript
 fetch("http://127.0.0.1:8080/auth/me", {
@@ -138,7 +147,7 @@ fetch("http://127.0.0.1:8080/auth/me", {
 > Clear session storage
 
 We also create an api endpoint `/logout` on `auth.py`, which clears the backend `session`.
-This is called by the frontend when a user clicks the logout button.
+This is called by the frontend when a user clicks the logout button from a page.
 
 ``` python
 @auth_bp.route("/logout", methods=["GET"])
@@ -146,6 +155,16 @@ def logout():
     session.clear()
     return jsonify({"status": "success", "message": "Logged out successfully"}), 200
 ```
+
+> Caveat
+
+- If `app.secret_key` is changed during an active session, existing session cookies will become invalid because Flask signs session data using this key.
+	* Production-grade systems may support key rotation by maintaining multiple valid signing keys simultaneously.
+- Storing session data on the backend (*server-side session storage*) is generally more secure than storing session data entirely in the client-side cookie.
+	* Out of scope for ISD (introductory-level, prototype software, minimal framework)
+	* To enable server-side sessions in Flask, additional components are required, e.g., Flask-Session with a backend store such as Redis or a database to persist session data outside the client cookie.
+	* In production systems, server-side session management is commonly used to improve security and control
+		+ Explore modern frameworks such as `Django` or `Next.js` which have more integrated authentication/session handling options.
 
 ### DOM Manipulation With JavaScript
 On the welcome page, we display a logout button for logged-in users and a message prompting users to log in if they are not authenticated. This requires different UI for different users. We use JavaScript below to insert the logout button so that it is only rendered for logged-in users.
@@ -168,7 +187,7 @@ A sequence diagram is an interaction diagram that emphasizes the time-ordering o
 - Messages
 - Sequence fragments (also called combined fragments, including loops, branches, alternatives)
 
-For more details on notations, refer to the [Visual Paradiagm Guide](https://www.visual-paradigm.com/learning/handbooks/software-design-handbook/sequence-diagram.jsp).
+For more details on notations, refer to the [Visual Paradiagm Guide 1](https://www.visual-paradigm.com/learning/handbooks/software-design-handbook/sequence-diagram.jsp), and [Visual Paradiagm Guide 2](https://online.visual-paradigm.com/diagrams/tutorials/sequence-diagram-tutorial/).
 
 ## Summary of Major Code Changes
 - `logout.html`
@@ -180,10 +199,13 @@ For more details on notations, refer to the [Visual Paradiagm Guide](https://www
 
 ## Extensions 
 > Server-Side Rendering (SSR)
+
 Server-side rendering ([SSR](https://developer.mozilla.org/en-US/docs/Glossary/SSR)) is the process of generating the HTML of a web page on the server instead of in the browser. 
 The fully rendered page is then sent to the client, which reduces the amount of client-side JavaScript execution. 
 Frameworks such as [Next.js](https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering) supports built-in SSR. SEO and performance are also improved because crawlers receive fully rendered HTML.
+
 > Secure webside design considerations
+
 - HTTPS
 - Input validation & output Encoding
 - Secure cookies
