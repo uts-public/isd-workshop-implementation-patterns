@@ -80,6 +80,8 @@ The steps below explains how Flask backend `session` works (default behaviour) w
 	- If valid, Flask decodes the session data from the cookie and restores the `session` object.
 	- This allows the server to identify the user and maintain state without a server-side session store.
 
+Even though the data is stord in the frontend cookie, the Flask `session` object provides the simple dictionary interface to encode/decode cookies and sign data, and automatically verifies it on every request.
+
 > Enabling Flask sessions (Implementation)
 
 Add the below settings in `app.py`.
@@ -161,10 +163,10 @@ def logout():
 - If `app.secret_key` is changed during an active session, existing session cookies will become invalid because Flask signs session data using this key.
 	* Production-grade systems may support key rotation by maintaining multiple valid signing keys simultaneously.
 - Storing session data on the backend (*server-side session storage*) is generally more secure than storing session data entirely in the client-side cookie.
-	* Out of scope for ISD (introductory-level, prototype software, minimal framework)
+	* Out of scope for ISD (introductory-level, prototype software, minimal framework).
 	* To enable server-side sessions in Flask, additional components are required, e.g., Flask-Session with a backend store such as Redis or a database to persist session data outside the client cookie.
-	* In production systems, server-side session management is commonly used to improve security and control
-		+ Explore modern frameworks such as `Django` or `Next.js` which have more integrated authentication/session handling options.
+	* In production systems, server-side session management is commonly used to improve security and control.
+		+ Explore modern frameworks such as `Django` which have more integrated authentication/session handling options.
 
 ### DOM Manipulation With JavaScript
 On the welcome page, we display a logout button for logged-in users and a message prompting users to log in if they are not authenticated. This requires different UI for different users. We use JavaScript below to insert the logout button so that it is only rendered for logged-in users.
