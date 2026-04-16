@@ -157,7 +157,8 @@ To analyze the response, you can use `response.status_code` to get the status co
 
 ## Security Enhancement
 
-We add the following to the `create_app()` function in `app.py` to limit the maximum number of fields in POST requests to `MAX_FIELDS` to prevent abuse/denial-of-service (DOS) attacks
+We add the following to the `create_app()` function in `app.py` to limit the maximum number of fields in POST requests to `MAX_FIELDS` to prevent abuse/denial-of-service (DOS) attacks. Function `limit_request_fields` is executed automatically on every incoming request.
+
 ```python
 MAX_FIELDS = 5
 @app.before_request
