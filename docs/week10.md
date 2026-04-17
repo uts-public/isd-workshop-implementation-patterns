@@ -169,12 +169,12 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException, NoAlertPresentException
 from selenium.webdriver.chrome.options import Options
 ```
 
 Then you can use the following syntax to perform user actions and access HTML elements.
-- `driver = webdriver.Chrome(options=chrome_options)` creates a new Selenium WebDriver instance for the Google Chrome browser. `options=chrome_options` signals the options are set to defaults, meaning that nothing is changed from Chrome's normal behavior.
+
+- `driver = webdriver.Chrome()` creates a new Selenium WebDriver instance for the Google Chrome browser with default options (nothing is changed from Chrome's normal behavior).
 - `driver.get("http://localhost:8000/register.html")` instructs the driver to navigate to a specific URL.
 - `self.form = self.driver.find_element(By.ID, "register-form")` locates an HTML element with the id `register-form` on the currently loaded page. 
 
@@ -187,7 +187,7 @@ We use one test class for each HTML page.
 First we create a test class `TestRegister`. In `setUp()` we load the `register.html` page and locate the registration form. In `tearDown()`, we quit the driver instance and call `super.tearDown()` to cleanup. 
 
 Given a test case `test_name_empty`,
-```
+``` python
 def test_name_empty(self):
     # check the tos box if not already checked
     tos_checkbox = self.form.find_element(By.ID, "tos-checkbox")
@@ -197,24 +197,25 @@ def test_name_empty(self):
     # no fields are filled, submit the form
     self.form.submit()
 
-    try:
-        WebDriverWait(self.driver, 10).until(EC.alert_is_present())
-        alert = self.driver.switch_to.alert
-        alert_text = alert.text
+    form_error = WebDriverWait(self.driver, 5).until(
+        EC.visibility_of_element_located((By.ID, "form-error"))
+    )
 
-        if alert_text != "Please enter your name.":
-            raise Exception(f'Expected "Please enter your name.", but got "{alert_text}"')
-
-        alert.dismiss()
-        print("Passed: shows alert if name is empty")
-    except (TimeoutException, NoAlertPresentException):
-        raise Exception("Expected alert did not appear")
+    self.assertEqual(
+        form_error.text,
+        "Please enter all required fields."
+    )
 ```
 
 - `tos_checkbox.click()` simulates a mouse click on the `tos-checkbox` element.
 - `self.form.submit()` submits the form.
-- `WebDriverWait(self.driver, 10).until(EC.alert_is_present())` pauses the test execution for up to 10s, until an alert dialog appears.  
-- `alert = self.driver.switch_to.alert` switch the driver's focus from the main page to the alert dialog, and returns an `Alert` object, allowing Selenium to read the alert text and accept or dismiss that alert.
+- `WebDriverWait(self.driver, 5).until(EC.visibility_of_element_located((By.ID, "form-error")))` pauses the test execution for up to 5s, until an alert dialog appears.
+- `WebDriverWait(...).until(...)` repeatedly passes the WebDriver into the condition function (i.e., the function defined in `until(...)`); you can define a lambda function if available functions are not sufficient; e.g.,
+    * `WebDriverWait(self.driver, 5).until(lambda d: d.find_element(By.ID, "welcome-message").text != "")`, where
+        + `d` refers to the WebDriver `self.driver`
+    * this stops until the `lambda` function returns `True`
+    * this guarantees that the element `self.driver.find_element(By.ID, "welcome-message")` will have non-empty text field
+<!-- - `alert = self.driver.switch_to.alert` switch the driver's focus from the main page to the alert dialog, and returns an `Alert` object, allowing Selenium to read the alert text and accept or dismiss that alert. -->
 
 > Caveat: HTML5 form validation is performed by modern browsers and may cause E2E tests to fail in certain cases. For example, our `<input>` field password is of type password. Chrome automatically displays a browser-generated alert when the field is empty, which differs from our custom alert "Please enter your password.". If the test checks the alert text using exact matching, it will fail.
 
