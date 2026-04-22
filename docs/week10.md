@@ -1,74 +1,48 @@
 # Extending Software Features
 
-Now let's extend the functionality of the software. We also introduce a new role — the admin, who has different access from a student. We will enable the admin to manage projects and allow students to self-assign to projects.
+Now let's extend the functionality of the software (with a focus on the frontend). We also introduce a new role — the admin, who has different access from a student. We will enable the admin to manage projects and allow students to self-assign to projects.
 
-## Handling Asynchronous Updates
+## Modular Function-Based Code Structure (Recommended for Readability)
 
-### Asynchronous Loading
-Creating a new or modifying a project updates the project list. To ensure the frontend shows the user the up-to-date list of projects, we define `loadProjects` as follows. In `project-dashboard.js`, we call `loadProjects` on the initial page load and after a project is removed.
+We are now adding a project dashboard with new files `project-dashboard.html` and `project-dashboard.js`.
+As our codebase becomes more complex, we refactor the frontend into a more modular design by defining handler functions.
 
-``` javascript
-async function loadProjects() {
-    try {
-        const response = await fetch("http://127.0.0.1:8080/projects/list");
-        const data = await response.json();
-
-        if (data.status !== "success") return;
-
-        allProjects = data.projects;
-        renderProjects(allProjects);
-    } catch (err) {
-        console.error("Error loading projects:", err);
-    }
-}
-```
-
-If you want continuous updates of projects, you can configure `loadProjects` to be called at a specific interval (e.g., every 5000 ms) with
-``` javascript
-setInterval(loadProjects, 5000);
-```
-
-### Avoid Race Conditions
-Asynchronous operations (Promises, `setTimeout`, `fetch`, event listeners) can complete in an unpredictable order, resulting in race conditions. For example, we want to make sure only the admin can create a project (only the admin can access the create-project page). If we check the user's role and render the UI in the following manner, we may have a race condition, as `fetch` is async and the role check is not guaranteed to complete before the UI is rendered.
+<!-- TODO: explain these are the handlers and then how they are used from a structure level -->
 
 ``` javascript
-let role = null;
+document.addEventListener("DOMContentLoaded", async () => {
+  const dashboard = document.getElementById("project-dashboard");
+  const tableBody = document.getElementById("project-table-body");
+  const searchInput = document.getElementById("project-search");
+  const logoutBtn = document.getElementById("logoutBtn");
 
-fetch("http://127.0.0.1:8080/auth/me", {
-    credentials: "include"
-})
-.then(response => response.json())
-.then(data => {
-    if (data.status === "success") {
-        role = data.user.name;
-    } else {
-        console.error("Failed to fetch role:", data.message);
-    }
-})
+  let allProjects = [];
+  let role = null;
 
-if (role === "admin") {...}
+  /* =========================
+   THE FUNCTIONS
+   ========================= */
+  async function fetchUserRole() {...}
+  async function loadProjects() {...}
+  function handleCreateProject() {...}
+  async function handleLogout() {...}
+  function handleSearchInput(event) {...}
+  async function handleViewProject(projectName) {...}
+  function handleEditProject(projectName) {...}
+  async function handleRemoveProject(projectName) {...}
+  function renderProjects(projects) {...}
+  function setupAdminUI() {...}      
+
+  logoutBtn.addEventListener("click", handleLogout);
+  searchInput.addEventListener("input", handleSearchInput);
+
+  await fetchUserRole();
+  setupAdminUI();
+  await loadProjects();
+});
 ```
 
-Therefore we should wait for the role check to complete before rendering the UI:
-
-``` javascript
-let role = null;
-
-fetch("http://127.0.0.1:8080/auth/me", {
-    credentials: "include"
-})
-.then(response => response.json())
-.then(data => {
-    if (data.status === "success") {
-        role = data.user.name;
-        if (role === "admin") {...}
-    } else {
-        console.error("Failed to fetch role:", data.message);
-    }
-})
-```
-
-As our codebase becomes more complex, we refactor the frontend into a more modular design by defining handler functions. `fetchUserRole` is an async function to get the user's role. `handleCreateProject` handles project creation when the create button is clicked.
+In the code snippet below, `fetchUserRole` is an async function to get the user's role. `handleCreateProject` handles project creation when the create button is clicked.
 
 ``` javascript
 let role = null; 
@@ -140,7 +114,10 @@ function renderCreateMode() {
 }
 ```
 
-Then we use a selection statement to render UI depending on the user's role.
+## Conditional Rendering
+
+Different users sometimes need to access different UI components on the same page. 
+We can use a selection statement to render UI depending on the user's role.
 
 ``` javascript
 await fetchUserRole();
@@ -152,6 +129,72 @@ if (role === "admin") {
 }
 ```
 
+## Handling Asynchronous Updates
+
+### Asynchronous Loading
+Creating a new or modifying a project updates the project list. To ensure the frontend shows the user the up-to-date list of projects, we define `loadProjects` as follows. In `project-dashboard.js`, we call `loadProjects` on the initial page load and after a project is removed.
+
+``` javascript
+async function loadProjects() {
+    try {
+        const response = await fetch("http://127.0.0.1:8080/projects/list");
+        const data = await response.json();
+
+        if (data.status !== "success") return;
+
+        allProjects = data.projects;
+        renderProjects(allProjects);
+    } catch (err) {
+        console.error("Error loading projects:", err);
+    }
+}
+```
+
+If you want continuous updates of projects, you can configure `loadProjects` to be called at a specific interval (e.g., every 5000 ms) with
+``` javascript
+setInterval(loadProjects, 5000);
+```
+
+### Avoid Race Conditions
+Asynchronous operations (Promises, `setTimeout`, `fetch`, event listeners) can complete in an unpredictable order, resulting in race conditions. For example, we want to make sure only the admin can create a project (only the admin can access the create-project page). If we check the user's role and render the UI in the following manner, we may have a race condition, as `fetch` is async and the role check is not guaranteed to complete before the UI is rendered.
+
+``` javascript
+let role = null;
+
+fetch("http://127.0.0.1:8080/auth/me", {
+    credentials: "include"
+})
+.then(response => response.json())
+.then(data => {
+    if (data.status === "success") {
+        role = data.user.name;
+    } else {
+        console.error("Failed to fetch role:", data.message);
+    }
+})
+
+if (role === "admin") {...}
+```
+
+Therefore we should wait for the role check to complete before rendering the UI:
+
+``` javascript
+let role = null;
+
+fetch("http://127.0.0.1:8080/auth/me", {
+    credentials: "include"
+})
+.then(response => response.json())
+.then(data => {
+    if (data.status === "success") {
+        role = data.user.name;
+        if (role === "admin") {...}
+    } else {
+        console.error("Failed to fetch role:", data.message);
+    }
+})
+```
+
 ## E2E Testing
 
 End-to-end (E2E) testing is performed to verify the overall behavior of a full-stack application. It often focuses on the frontend, simulating user interactions through the browser.
@@ -160,7 +203,7 @@ End-to-end (E2E) testing is performed to verify the overall behavior of a full-s
 
 At this stage, our frontend and backend are not yet integrated, but we can begin implementing frontend E2E tests to validate its behavior independently. Selenium available in Python, JavaScript, etc. In ISD, we only study the Python version of Selenium. 
 
-## Python Selenium
+### Python Selenium
 
 Selenium interacts with HTML elements, and one method for selecting elements is to get elements by their ID using `find_element(By.ID, <element-id>)`. We will run through a frontend testing example (full implementation available in `test_register_e2e.py`) to test the behavior of our `register.html`. You will need to import the following packages.
 
@@ -180,7 +223,7 @@ Then you can use the following syntax to perform user actions and access HTML el
 
 Run the test script with command `python -m unittest frontend/tests/e2e/test_login_e2e.py`.
 
-## Managing Tests
+### Managing Tests
 
 We use Python's `unittest` module to organize and run E2E tests similar to what we did for unit tests. While more specialised testing frameworks exist, `unittest` is sufficient functionality our purpose.
 We use one test class for each HTML page. 
