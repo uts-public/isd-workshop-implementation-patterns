@@ -189,7 +189,8 @@ A sequence diagram is an interaction diagram that emphasizes the time-ordering o
 - Messages
 - Sequence fragments (also called combined fragments, including loops, branches, alternatives)
 
-For more details on notations, refer to the guides below 
+For more details on notations, refer to the guides below:
+ 
 - [Sequence Diagram](https://www.visual-paradigm.com/learning/handbooks/software-design-handbook/sequence-diagram.jsp) 
 - [Sequence Diagram Tutorial](https://online.visual-paradigm.com/diagrams/tutorials/sequence-diagram-tutorial/)
 - [Alternative Combined Fragments](https://knowhow.visual-paradigm.com/uml/seq-diagram-combined-fragment/)
