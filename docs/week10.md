@@ -1,13 +1,17 @@
 # Extending Software Features
 
-Now let's extend the functionality of the software (with a focus on the frontend). We also introduce a new role — the admin, who has different access from a student. We will enable the admin to manage projects and allow students to self-assign to projects.
+Now let's extend the functionality of the software (with a focus on the frontend). We also introduce a new role — the admin, who has different access from a student. We will enable the admin to manage projects (CRUD) and allow students to self-assign to projects.
 
 ## Modular Function-Based Code Structure (Recommended for Readability)
 
-We are now adding a project dashboard with new files `project-dashboard.html` and `project-dashboard.js`.
-As our codebase becomes more complex, we refactor the frontend into a more modular design by defining handler functions.
+We add a project dashboard with new files `project-dashboard.html` and `project-dashboard.js`.
+As our codebase becomes more complex, we refactor the frontend into a more modular design by defining multiple functions. These functions can be:
 
-<!-- TODO: explain these are the handlers and then how they are used from a structure level -->
+- Handlers: functions that respond to events, e.g., user actions or system events
+- Data-fetching: functions that retrieve data from external sources, APIs or backend services, often using `fetch`
+- Rendering: functions that create or modify DOM elements, often using `document.createElement("<element-name>")`
+
+> Caveat: You can define the functions outside of `document.addEventListener("DOMContentLoaded", async () => {...})`, but you need to make sure they are used at the proper time, e.g., after the DOM content/specific HTML elements are loaded. 
 
 ``` javascript
 document.addEventListener("DOMContentLoaded", async () => {
@@ -20,24 +24,40 @@ document.addEventListener("DOMContentLoaded", async () => {
   let role = null;
 
   /* =========================
-   THE FUNCTIONS
+   FUNCTIONS
    ========================= */
+
+  // Data-fetching   
   async function fetchUserRole() {...}
   async function loadProjects() {...}
+
+  // Handlers
   function handleCreateProject() {...}
   async function handleLogout() {...}
   function handleSearchInput(event) {...}
   async function handleViewProject(projectName) {...}
   function handleEditProject(projectName) {...}
   async function handleRemoveProject(projectName) {...}
+
+  // Rendering
   function renderProjects(projects) {...}
   function setupAdminUI() {...}      
 
+  /* =========================
+   SHARED HTML ELEMENTS
+   ========================= */
   logoutBtn.addEventListener("click", handleLogout);
   searchInput.addEventListener("input", handleSearchInput);
 
+  /* =========================
+   CONDITIONAL RENDERING
+   ========================= */
   await fetchUserRole();
   setupAdminUI();
+
+  /* =========================
+   LISTING ALL PROJECTS - SHARED
+   ========================= */
   await loadProjects();
 });
 ```
