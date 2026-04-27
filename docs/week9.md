@@ -158,6 +158,19 @@ def logout():
     return jsonify({"status": "success", "message": "Logged out successfully"}), 200
 ```
 
+> Digging deeper
+
+Now with the below mock API test case, if we login via the API endpoint `f"{BASE_AUTH_URL}/welcome"` and try to retrieve the logged-in user's identity via the API endpoint `(f"{BASE_AUTH_URL}/me"`, we will receive a `401` error as the Flask `session` cannot be accessed without the frontend cookie. 
+
+Also note that `requests` is a synchronous HTTP client, meaning that `requests.post(...)` sends the request and waits until it gets a response before moving to the next line.
+
+``` python
+def test_get_session_failure(self):
+	requests.post(f"{BASE_AUTH_URL}/welcome", json=TEST_USER, headers=HEADERS)
+	response = requests.get(f"{BASE_AUTH_URL}/me", json=TEST_USER, headers=HEADERS)
+	self.assertEqual(response.status_code,401)
+```
+
 > Caveat
 
 - If `app.secret_key` is changed during an active session, existing session cookies will become invalid because Flask signs session data using this key.
