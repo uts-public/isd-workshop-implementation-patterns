@@ -162,6 +162,10 @@ def logout():
 
 Now with the below mock API test case, if we login via the API endpoint `f"{BASE_AUTH_URL}/welcome"` and try to retrieve the logged-in user's identity via the API endpoint `(f"{BASE_AUTH_URL}/me"`, we will receive a `401` error as the Flask `session` cannot be accessed without the frontend cookie. 
 
+The login step was successful, but the session cookie is not preserved and sent back in the second step, and hence the second request will not retrieve the prviously logged-in user.
+
+If you log in from the frontend and then try to retrieve the logged-in user from the backend with `curl -X GET http://127.0.0.1:8080/auth/me`, you will not find the logged-in user. However, if instead you enter the URL `http://127.0.0.1:8080/auth/me` in the same browser (assuming the same session), the browser will display the logged-in user as the session cookie is sent together with the request. 
+
 Also note that `requests` is a synchronous HTTP client, meaning that `requests.post(...)` sends the request and waits until it gets a response before moving to the next line.
 
 ``` python
