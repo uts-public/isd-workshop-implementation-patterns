@@ -62,7 +62,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 ```
 
-In the code snippet below, `fetchUserRole` is an async function to get the user's role. `handleCreateProject` handles project creation when the create button is clicked.
+The following code snippet shows the implementation of some of the functions above.
+
+- `fetchUserRole` is an asynchronous function that retrieves user information from the backend API. 
+    * `async` as it contains a `fetch` call to the backend API, which waits for the server response.
+    * When calling an asynchronous function, you can use `await` to pause execution until the function resolves, e.g., `await fetchUserRole();`.
+- `loadProjects` handles project loading and initial display.
+    * It fetches project data from the backend API.
+    * Internally calls `renderProjects` to display all projects on the UI.
+- `handleSearchInput` filters projects based on user input.
+    * It checks whether the entered text exists as a substring in either the project name or client name.
+    * The event `input` in `searchInput.addEventListener("input", handleSearchInput);` enables the string match to update dynamically as user types.
+    * It calls `renderProjects` to display the filtered projects.
 
 ``` javascript
 let role = null; 
@@ -79,58 +90,30 @@ async function fetchUserRole() {
     }
 }
 
-async function handleCreateProject() {
-    formError.textContent = "";
-
-    const projectName = projectNameInput.value.trim();
-    const clientName = clientNameInput.value.trim();
-
+async function loadProjects() {
     try {
-        fetch("http://127.0.0.1:8080/projects/create", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": "admin-secret-key"
-            },
-            body: JSON.stringify({
-                name: projectName,
-                client: clientName,
-            }),
-        })
-            .then((response) => response.json())
-            .then((data) => {
-                if (data.status !== "success") {
-                    alert("Error creating project: " + data.message);
-                    return;
-                }
-            });
+        const response = await fetch("http://127.0.0.1:8080/projects/list");
+        const data = await response.json();
 
-        alert("Project created successfully!");
-        projectNameInput.value = "";
-        clientNameInput.value = "";
-        projectNewNameInput.value = "";
-        clientNewNameInput.value = "";
+        if (data.status !== "success") return;
 
+        allProjects = data.projects;
+        renderProjects(allProjects);
     } catch (err) {
-        console.error("Error creating project:", err);
+        console.error("Error loading projects:", err);
     }
 }
 
-function renderCreateMode() {
-    projectNameInput.style.display = "block";
-    projectNameTr.style.display = "table-row";
-    clientNameInput.style.display = "block";
-    clientNameTr.style.display = "table-row";
+function handleSearchInput(event) {
+    const query = event.target.value.toLowerCase();
 
-    projectNewNameInput.style.display = "none";
-    projectNewNameTr.style.display = "none";
-    clientNewNameInput.style.display = "none";
-    clientNewNameTr.style.display = "none";
+    const filtered = allProjects.filter(
+        project =>
+        project.name.toLowerCase().includes(query) ||
+        project.client.toLowerCase().includes(query)
+    );
 
-    createBtn.style.display = "inline-block";
-    updateBtn.style.display = "none";
-
-    createBtn.addEventListener("click", handleCreateProject);
+    renderProjects(filtered);
 }
 ```
 
@@ -152,25 +135,8 @@ if (role === "admin") {
 ## Handling Asynchronous Updates
 
 ### Asynchronous Loading
-Creating a new or modifying a project updates the project list. To ensure the frontend shows the user the up-to-date list of projects, we define `loadProjects` as follows. In `project-dashboard.js`, we call `loadProjects` on the initial page load and after a project is removed.
+Creating a new or modifying an existing project updates the project list, if you want continuous updates of projects, you can configure `loadProjects` to be called at a specific interval (e.g., every 5000 ms) with
 
-``` javascript
-async function loadProjects() {
-    try {
-        const response = await fetch("http://127.0.0.1:8080/projects/list");
-        const data = await response.json();
-
-        if (data.status !== "success") return;
-
-        allProjects = data.projects;
-        renderProjects(allProjects);
-    } catch (err) {
-        console.error("Error loading projects:", err);
-    }
-}
-```
-
-If you want continuous updates of projects, you can configure `loadProjects` to be called at a specific interval (e.g., every 5000 ms) with
 ``` javascript
 setInterval(loadProjects, 5000);
 ```
