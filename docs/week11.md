@@ -9,11 +9,12 @@ React is a library, not a full framework, meaning that we can integrate it gradu
 > React may not be the optimal choice for simple static websites and does not support SSR.
 
 ## Installation & Setup
-> Install [Node.js](https://nodejs.org/en/download)
 
-This also installs the Node Package Manager `npm` by default.
+### Install [Node.js](https://nodejs.org/en/download)
 
-> Create a `vite+react` project
+> This also installs the Node Package Manager `npm` by default.
+
+### Create a `vite+react` project
 
 ``` bash
 npm create vite@latest <project-name> --template react
@@ -24,7 +25,7 @@ Vite doesn't affect the way your write the core React code.
 The above code tells Vite to initialize a React project using its default React template.
 The default React template now includes ESLint (for code quality check) as part of its setup (hence you may notice a few additional items in the folder).
 
-> Install necessary packages
+### Install necessary packages
 
 The `package.json` file specifies the dependencies and build configurations of the project. This should be included in the root folder of your React project. 
 The `"scripts":{...}` section defines commands for building and running the project. For example, `"dev":"vite"` means that running the development script will start the Vite development server. 
@@ -37,7 +38,7 @@ will install all packages listed in `dependencies` and `devDependencies` (packag
 When working on a React project with other developers, you share `package.json` (and `package-lock.json`) but not `node_modules/`. 
 The `package-lock.json` ensures that everyone installs the exact same package versions, providing consistency across different development environments.
 
-> New frontend folder structure
+### New frontend folder structure
 
 ```
 week11/
@@ -105,7 +106,7 @@ function App() {
 
 - Individual component, e.g., `./components/Register`, is a reusable piece of UI.
 
-> Run the React frontend from the `week11/` folder
+### Run the React frontend from the `week11/` folder
 
 ``` bash
 npm --prefix ./frontend-react run dev
@@ -115,10 +116,17 @@ The `npm run dev` command (also called "dev script") starts the project in devel
 
 ## Re-Write the Frontend in React
 
-Now we take a closer look `./components/Register.jsx`. 
+We use `./components/Register.jsx` as an example to show how we re-write a plain JavaScript frontend module as a React component. 
 
 ``` jsx
 function Register() {
+    /* Component Logic:
+     * state declarations, e.g., useState
+     * hook calls, e.g., useEffect, useNavigate
+     * helper / event handler functions
+     * data-fetching logic
+     * side-effect setup
+     */
     const [something, setSomething] = React.useState(''); //'' for string default; false for boolean default
     const navigate = useNavigate();
 
@@ -139,13 +147,14 @@ function Register() {
         loadSomething();
     }, [dependencies])
 
+    /* Rendered JSX */
     return (/*the returned HTML goes here; wrapped in a a single parent element*/);
 };
 export default Register;
 ```
 
 - `function Register() {...};` is a "function components" (also called "functional components") 
-    * function components are plain JavaScript functions that accept data as input (called "props") and return React elements that describe what should be rendered.
+    * function components are plain JavaScript functions that accept data as input (called *props*) and return React elements that describe what should be rendered.
 - `export default Register` 
     * `export` allows this module/file to share something with other files.
     * `default` means this is the primary export of the file.
@@ -172,7 +181,8 @@ export default Register;
     * For logic that runs in response to specific user actions, e.g., button click, form input.
 - Returned HTML 
     * Convert html (from `register.html`) to jsx (wrapped in a pair of `<>` and `</>` - shorthand for `React.Fragment`) https://transform.tools/html-to-jsx
-        + The entire returned JSX in return must be wrapped in a single parent element (commonly a `<div>` or `<>...</>` fragment).
+        + The entire returned JSX must be wrapped in a single parent element (commonly a `<div>` or `<>...</>` fragment).
+        + The returned element look like HTML (DOM element), but it is actually React elements. `return <h1>Hello</h1>;` is transformed by the build tool Vite into something like `return React.createElement("h1", null, "Hello");`
     * Remove everything in <head></head>
         * React components only return body content.
     * React syntax for conditional rendering shorthand `{showLoginLink && <Link to='/Login'>Already have an account? Login here</Link>}`
