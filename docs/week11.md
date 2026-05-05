@@ -190,6 +190,30 @@ export default ProjectDashboard;
         + `loadProjects` once on component mount inside `React.useEffect(() => {...},[])` 
         + The UI is then rendered declaratively in JSX by mapping over projects to display them in a table.
 
+> Arrow Functions
+
+Arrow functions are common in React. 
+You may re-write the event handlers and API functions with the arrow function syntax illustrated below.
+
+``` jsx
+const fetchUserRole = async() => {
+    try {
+        const response = await fetch("http://127.0.0.1:8080/auth/me", {
+            credentials: "include"
+        });
+        const data = await response.json();
+        role = data.user.name;
+    } catch (err) {
+        console.error("Failed to fetch role:", err);
+    }
+}
+```
+
+> Event Handling and Parameter Passing in React
+
+- React only passes events (automatically) in direct handler assignment `onClick={handleViewProject}`
+- If you need both event + data, you must explicitly pass the event: `onClick={(e) => handleViewProject(project, e)}`
+
 > Returned React Fragment
 
 - Convert html (from `register.html`) to jsx (wrapped in a pair of `<>` and `</>` - shorthand for `React.Fragment`) https://transform.tools/html-to-jsx
