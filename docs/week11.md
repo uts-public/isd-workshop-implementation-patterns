@@ -104,7 +104,7 @@ function App() {
 }
 ```
 
-- Individual component, e.g., `./components/Register`, is a reusable piece of UI.
+- Individual component, e.g., `./components/ProjectDashboard`, is a reusable piece of UI.
 
 ### Run the React frontend from the `week11/` folder
 
@@ -115,54 +115,61 @@ npm --prefix ./frontend-react run dev
 The `npm run dev` command (also called "dev script") starts the project in development mode.
 
 ## Re-Write the Frontend in React
-
-We use `./components/Register.jsx` as an example to show how we re-write a plain JavaScript frontend module as a React component. 
+Let's revisit the project dashboard, this time with `./components/ProjectDashboard.jsx` to replace `project-dashboard.html` and `project-dashboard.js` in `week10`.
+The high-level structure of this component is as follow. 
 
 ``` jsx
-function Register() {
-    /* Component Logic:
-     * state declarations, e.g., useState
-     * hook calls, e.g., useEffect, useNavigate
-     * helper / event handler functions
-     * data-fetching logic
-     * side-effect setup
-     */
-    const [something, setSomething] = React.useState(''); //'' for string default; false for boolean default
+import React from "react";
+import { useNavigate } from "react-router-dom"; //
+import { handleLogout } from "../utils/api";
+
+function ProjectDashboard() {
+    /* =========================
+    State variables (React useState hooks)
+    ========================= */
+    const [role, setRole] = React.useState('');
+    const [projects, setProjects] = React.useState([]);
+    const [searchTerm, setSearchTerm] = React.useState("");
     const navigate = useNavigate();
 
-    const handleRegister = () => {...}
-    const loadSomething = async () => {
-        try {
-            const response = await fetch("URL", {...});
-            const data = await response.json();
-            setSomething(data.something.someattribute);
-        } catch (err) {...}
-    }
-    const handleRegister = async (event) => {
-        event.preventDefault();
-        ...
-    }
-
+    /* =========================
+    useEffect: runs once on mount to fetch initial data
+    ========================= */
     React.useEffect(() => {
-        loadSomething();
-    }, [dependencies])
+        fetchUserRole();
+        loadProjects();
+    }, []);
 
-    /* Rendered JSX */
-    return (/*the returned HTML goes here; wrapped in a a single parent element*/);
-};
-export default Register;
+    /* =========================
+    Event handlers and API Functions (same as in week10)
+    ========================= */
+    async function fetchUserRole(){...}
+    async function loadProjects(){...}
+    function handleViewProject(project){...}
+    function handleEditProject(){...}
+    async function handleRemoveProject(project){...}
+    function handleCreateProject(){...}
+
+    /* =========================
+    JSX UI rendered by the component
+    ========================= */
+    return (<>...</>)
+}
+
+export default ProjectDashboard;
 ```
 
-- `function Register() {...};` is a "function components" (also called "functional components") 
-    * function components are plain JavaScript functions that accept data as input (called *props*) and return React elements that describe what should be rendered.
-- `export default Register` 
+> Function Components and Module Export in React
+
+- `function ProjectDashboard() {...};` is a *function component* (or *functional component*) 
+    * Function components are plain JavaScript functions that accept data as input (called *props*) and return React elements that describe what should be rendered.
+- `export default ProjectDashboard` 
     * `export` allows this module/file to share something with other files.
     * `default` means this is the primary export of the file.
-    * Now you can use `import Register from './Register.jsx';` to import the `Register` component in `App.jsx`.
-- React `<Link>`
-    * `<Link>` comes from `react-router-dom`.
-    * It allows client-side navigation without reloading the page.
-    * It supports linking to external URLs and to other React routes.
+    * Now you can use `import ProjectDashboard from './ProjectDashboard.jsx';` to import the `ProjectDashboard` component in `App.jsx`.
+
+> React Hooks: `useState` and `useEffect` for State and Side Effects
+
 - React `useEffect`
     * A built-in React hook
         * Only call Hooks at the top-level, not inside loops, conditions or nested functions.
@@ -177,16 +184,29 @@ export default Register;
     * Adds state variables to functional components and provides a function to update them.
     * Use `useState` when a functional component needs to remember data across re-renders and that data affects the user interface.
     * Prevents triggering duplicated API calls.
-- Event handlers to manager user interactions
-    * For logic that runs in response to specific user actions, e.g., button click, form input.
-- Returned HTML 
-    * Convert html (from `register.html`) to jsx (wrapped in a pair of `<>` and `</>` - shorthand for `React.Fragment`) https://transform.tools/html-to-jsx
-        + The entire returned JSX must be wrapped in a single parent element (commonly a `<div>` or `<>...</>` fragment).
-        + The returned element look like HTML (DOM element), but it is actually React elements. `return <h1>Hello</h1>;` is transformed by the build tool Vite into something like `return React.createElement("h1", null, "Hello");`
-    * Remove everything in <head></head>
-        * React components only return body content.
-    * React syntax for conditional rendering shorthand `{showLoginLink && <Link to='/Login'>Already have an account? Login here</Link>}`
-        + Uses JavaScript logical AND (`&&`) for conditional rendering.
-        + React evaluates the expression inside `{}`.
-        + If `showLoginLink` is true, the `<Link>` is rendered.
-        + If `showLoginLink` is false, React renders nothing.
+- Difference in project rendering
+    * In `week10`, we called `renderProjects` inside `loadProjects` to manipulate the DOM and render project elements. 
+    * In React we store project data in state using `const [projects, setProjects] = React.useState([]);` 
+        + `loadProjects` once on component mount inside `React.useEffect(() => {...},[])` 
+        + The UI is then rendered declaratively in JSX by mapping over projects to display them in a table.
+
+> Returned React Fragment
+
+- Convert html (from `register.html`) to jsx (wrapped in a pair of `<>` and `</>` - shorthand for `React.Fragment`) https://transform.tools/html-to-jsx
+    * The entire returned JSX must be wrapped in a single parent element (commonly a `<div>` or `<>...</>` fragment).
+    * The returned element look like HTML (DOM element), but it is actually React elements. `return <h1>Hello</h1>;` is transformed by the build tool Vite into something like `return React.createElement("h1", null, "Hello");`
+- Remove everything in <head></head>
+    * React components only return body content.
+
+> The React `<Link>` component
+
+- It allows client-side navigation without reloading the page, e.g., navigating between routes within the same React application.
+- `import { <Link> } from 'react-router-dom'`
+
+> React syntax for conditional rendering shorthand 
+
+- `{showLoginLink && <Link to='/Login'>Already have an account? Login here</Link>}`
+    * Uses JavaScript logical AND (`&&`) for conditional rendering.
+    * React evaluates the expression inside `{}`.
+    * If `showLoginLink` is true, the `<Link>` is rendered.
+    * If `showLoginLink` is false, React renders nothing.
