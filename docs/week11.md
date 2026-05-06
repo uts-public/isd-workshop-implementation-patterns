@@ -1,6 +1,4 @@
-# The React Way
-
-## React for dynamic project, allocation list update upon CRUD
+# The React Way (Optional, Not Assessed)
 
 React is a modern JavaScript library for building user interfaces designed to improve rendering performance. 
 React allows us to create reusable UI components, making code more modular and maintanable. React attaches its own "virtual DOM" to manage rendering and enable components to be imported and composed.
@@ -78,7 +76,7 @@ createRoot(document.getElementById('root')).render(
 ```
 
 - `App.jsx`
-    * `function App(){...}` defines a React functional component
+    * `function App(){...}` defines a React function component
     * `return (...)` specifies what JSX is rendered
     * `Router` wraps your app to enable client-side routing
     * `Routes` is the container for all route definitions
@@ -159,41 +157,77 @@ function ProjectDashboard() {
 export default ProjectDashboard;
 ```
 
-> Function Components and Module Export in React
+### Function Components and Module Export in React
 
-- `function ProjectDashboard() {...};` is a *function component* (or *functional component*) 
+- `function ProjectDashboard() {...};` is a *function component*
     * Function components are plain JavaScript functions that accept data as input (called *props*) and return React elements that describe what should be rendered.
 - `export default ProjectDashboard` 
     * `export` allows this module/file to share something with other files.
     * `default` means this is the primary export of the file.
     * Now you can use `import ProjectDashboard from './ProjectDashboard.jsx';` to import the `ProjectDashboard` component in `App.jsx`.
 
-> React Hooks: `useState` and `useEffect` for State and Side Effects
+### React Hooks
+
+React Hooks are special functions used inside React function components. Hooks let components store and update data, control when to execute data fetching functions, access shared global data, etc. 
+
+- React `useState`
+    * Adds state variables to function components and provides a function to update them.
+    * Used when a function component needs to remember data across re-renders and that data affects the user interface.
 
 - React `useEffect`
-    * A built-in React hook
+    * Used to handle side effects, i.e., things that happen outside the normal rendering of your UI.
+        * API calls; synchronize component with an external system
+        * State updates
+        * Subscriptions/event listeners
+    * Syntax `React.useEffect(() => {},[])`
+        * `()` is for parameters
+        * `{}` is for side effect logic
+        * `[]` dependency array, controls when the effect runs; commonly used options are
+            + `useEffect(() => {})        // every render`
+            + `useEffect(() => {}, [])    // once (on mount)`
+            + `useEffect(() => {}, [x])   // when x changes`
+    * Rules
         * Only call Hooks at the top-level, not inside loops, conditions or nested functions.
         * Only call Hooks from React function components.
-    * A function that allows you to perform side effects, e.g., data fetching, manually modifying the DOM
-        + A side effect is any operation that interacts with systems beyond the scope of the current component and its rendering process.
-    * Use the `useEffect` Hook when you need to synchronize your component with an external system.
-    * Calling `loadSomething` inside `useEffect` prevents it to be called in every render to avoid infinite loops or triggering duplicated API calls.
-        + `dependencies` tells React to run this effect again when these values change.
-- React `useState`
-    * A built-in React hook
-    * Adds state variables to functional components and provides a function to update them.
-    * Use `useState` when a functional component needs to remember data across re-renders and that data affects the user interface.
-    * Prevents triggering duplicated API calls.
-- Difference in project rendering
-    * In `week10`, we called `renderProjects` inside `loadProjects` to manipulate the DOM and render project elements. 
-    * In React we store project data in state using `const [projects, setProjects] = React.useState([]);` 
-        + `loadProjects` once on component mount inside `React.useEffect(() => {...},[])` 
-        + The UI is then rendered declaratively in JSX by mapping over projects to display them in a table.
+        * Define state outside of `useEffect` and update it inside `useEffect`.
+
+- React `useNavigate`
+    * Allows you to programmatically navigate between routes (inside the same website).
+    * Syntax
+        + `const navigate = useNavigate();`
+        + Then use it as `navigate("/home");`
+
+### Difference in project rendering
+In `week10`, we called `renderProjects` inside `loadProjects` to manipulate the DOM and render project elements. 
+
+In React we store project data in state using `const [projects, setProjects] = React.useState([]);` 
+- `loadProjects` once on component mount inside `useEffect` 
+- The UI is then rendered declaratively in JSX by mapping over projects to display them in a table.
+
+### Common React Syntax Patterns
+
+> Event Handling and Parameter Passing in React
+
+- React only passes events (automatically) in direct handler assignment `onClick={handleViewProject}`
+- If you need both event + data, you must explicitly pass the event: `onClick={(e) => handleViewProject(project, e)}
+
+> The React `<Link>` Component
+
+- Used to display a clickable element that navigates.
+- Allows client-side navigation without reloading the page, e.g., navigating between routes within the same React application.
+- Syntax: `import { <Link> } from 'react-router-dom'`
+
+> Shorthand for Conditional Rendering
+
+Use `{showLoginLink && <Link to='/Login'>Already have an account? Login here</Link>}` for conditional rendering (only "if", no "else").
+
+Use `{showLoginLink ? <Link to="/first">first link</Link> : <Link to="/second">second link</Link>}` for `if...else...`
+
+React evaluates the expression inside `{}`, while the shorthand syntax is provided by JavaScript.
 
 > Arrow Functions
 
-Arrow functions are common in React. 
-You may re-write the event handlers and API functions with the arrow function syntax illustrated below.
+Arrow functions are common in React. You may re-write the event handlers and API functions with the arrow function syntax illustrated below.
 
 ``` jsx
 const fetchUserRole = async() => {
@@ -209,28 +243,11 @@ const fetchUserRole = async() => {
 }
 ```
 
-> Event Handling and Parameter Passing in React
+### Returned React Fragment
 
-- React only passes events (automatically) in direct handler assignment `onClick={handleViewProject}`
-- If you need both event + data, you must explicitly pass the event: `onClick={(e) => handleViewProject(project, e)}`
-
-> Returned React Fragment
-
-- Convert html (from `register.html`) to jsx (wrapped in a pair of `<>` and `</>` - shorthand for `React.Fragment`) https://transform.tools/html-to-jsx
-    * The entire returned JSX must be wrapped in a single parent element (commonly a `<div>` or `<>...</>` fragment).
-    * The returned element look like HTML (DOM element), but it is actually React elements. `return <h1>Hello</h1>;` is transformed by the build tool Vite into something like `return React.createElement("h1", null, "Hello");`
-- Remove everything in <head></head>
-    * React components only return body content.
-
-> The React `<Link>` component
-
-- It allows client-side navigation without reloading the page, e.g., navigating between routes within the same React application.
-- `import { <Link> } from 'react-router-dom'`
-
-> React syntax for conditional rendering shorthand 
-
-- `{showLoginLink && <Link to='/Login'>Already have an account? Login here</Link>}`
-    * Uses JavaScript logical AND (`&&`) for conditional rendering.
-    * React evaluates the expression inside `{}`.
-    * If `showLoginLink` is true, the `<Link>` is rendered.
-    * If `showLoginLink` is false, React renders nothing.
+- Convert HTML (from `register.html`) to JSX (wrapped in a pair of `<>` and `</>` - shorthand for `React.Fragment`) 
+    * Use a [HTML to JSX Converter](https://transform.tools/html-to-jsx) to start with
+        + Remove everything in <head></head>, as React components only return body content.
+    * The entire returned JSX must be wrapped in a single root element (commonly a `<div>` or `<>...</>` fragment).
+    * The returned element look like HTML (DOM element), but it is actually a React element. 
+        + `return <h1>Hello</h1>;` is transformed by the build tool Vite into something like `return React.createElement("h1", null, "Hello");`
