@@ -1,147 +1,133 @@
-# Connecting Backend to the Database
+# Controller of MVC
 
-> Model-View-Controller (MVC)
+We continue to work on the backend to improve modularity and testability of different components.
 
-MVC is an architectural pattern commonly used to enable modular designs and enforce separation of concerns based on the responsibility of each component. 
-- View is the interface that presents information to and accepts it from the user.
-- Model represents application data, enforces business rules, and manages database access.
-- Controller orchestrates requests from the view to the Model by interpreting the requests and invoking appropriate logics on the Model; it also decides how responses from the Model should be rendered on the View.
+## Modelling Entities & Attributes – Model (of MVC) Refactoring
 
-In ISD, we use a hybrid frontend-backend MVC, with the frontend serving as the View. With a pure server-side rendering (SSR) framework, the entire MVC pattern can be embedded in the backend.
+We create a `User` class to be used in the DAL `db_crud.py`. This changes return values from `sqlite3.Row` objects to `User` objects for read operations such as `get_user_by_email`, `get_user_by_id`, and `get_all_users`.
 
-> Data Access layer (DAL)
-Here we introduce a manual DAL as part of the Model of our MVC, implemented in `db_crud.py` in the `/backend/model/` folder. The DAL handles database connections, queries and commands, and maps database records to application data structures. 
+Modelling entities helps ensure consistent formatting across return values and supports maintainability as the project evolves.
 
-The `add_user()` function below defines how to insert a new user record in the database. We use the `get_connection()` function defined in previous weeks. Once we create a `cursor()` instance, we execute the SQL query to insert a user record to the database. 
+## Separating Controllers From Routes
 
-An `sqlite3.IntegrityError` occurs when a database operation violates a constraint defined in the SQLite table schema. The schema is defined in `db_init.py` which requires the email field to be `UNIQUE`. Hence if a user tries to register with an already registered email, an error will be raised. 
+We separate `auth.py` and `users.py` into routes and controller modules.
 
-``` python
-def add_user(name, email, password,gender, favcol):
-    """Insert a new user into the database."""
-    conn = get_connection()
-    cursor = conn.cursor()
-    try:
-        cursor.execute("""
-            INSERT INTO users (name, email, password, gender, favcol)
-            VALUES (?, ?, ?, ?, ?)
-        """, (name, email, password, gender, favcol))
-        conn.commit()
-    except sqlite3.IntegrityError as e:
-        raise ValueError(f"Email '{email}' already exists.") from e
-    finally:
-        conn.close()
-```
+> Routes
 
-In the code snippet below, if the queries user doesn't exist, `fetchone()` will return `None` and `fetchall()` will return an empty list. 
-``` python
-    cursor.execute("SELECT * FROM users WHERE email = ?", ("nonexistent@example.com",))
-    user = cursor.fetchone()
-    users = cursor.fetchall()
-```
-
-Sometimes the errors returned directly from the db can be hard to interpret; therefore, it is helpful to return meaningful error messages when defining route functions to improve usability and assit with debugging.
-
-Note that because we still pass raw SQL queries directly, this manual DAL is not considered an ORM.
-
-> Data Access Object (DAO)
-
-Our DAL is written in plain functions. It is optional to wrap the functions into DAO classes (common in enterprise applications). For ISD projects, a function-based DAL is sufficient and keeps the design simple.
-
-## Flask Routes & Blueprints
-
-Routes accept HTTP requests and query the database through methods defined in the Model (mapping of URL -> function). A route module (i.e., Blueprint) can define multiple API endpoints, each of which specifies the path, HTTP method, request parsing, validation, business logic calls, and response construction.
-
-> Flask Blueprints
-
-Flask Blueprints help organize routes into modular, reusable components. A Blueprint represents a group of related routes. You can develop, test, and maintain different parts of your app separately, and then register them with your main application.
-
-In the `/backend/routes/` folder we created two routes modules. 
-- `auth.py` for managing authentication, e.g., login, registration 
-- `users.py` for managing users, which is primarily accessed by the system admin to manage user information. In `app.py`, we import the two Blueprints and register them with the application as follows.
+Routes expose API endpoints, get data from the request, and format responses as `jsonify(response), status`.
 
 ``` python
-app.register_blueprint(users_bp,url_prefix = "/users")
-app.register_blueprint(auth_bp,url_prefix = "/auth")
-```
+from backend.controllers.auth_controller import login_user
 
-> Endpoint function
+auth_bp = Blueprint("auth", __name__)
 
-An endpoint defines the access point (a URL + an HTTP method); the endpoint function defines the behavior. Let's look at the implementation of API endpoint: `http://127.0.0.1/auth/login` in `auth.py`.
-
-``` python
-auth_bp = Blueprint("auth",__name__)
-
-@auth_bp.route('/login',methods=["POST"])
+@auth_bp.route("/login", methods=["POST"])
 def login():
     data = request.json
+    response, status = login_user(data)
+    return jsonify(response), status
+```
+
+> Controllers
+
+Controllers use CRUD functions defined in the DAL and return values in the format `{"status": "<success/error>", "message": "..."}, status_code`.
+
+``` python
+def login_user(data):
     email = data.get("email")
     password = data.get("password")
 
-    # server-side validation
     if not email or not password:
-        return jsonify({"status":"error", "message":"Email and password required"}), 400
+        return {"status": "error", "message": "Email and password required"}, 400
 
-    user_row = get_user_by_email(email) # returns a tuple not an object
-    if user_row is None:
-        return jsonify({"status":"error", "message": "Email doesn't exist. Please register."}), 404
-    
-    if user_row[3] != password:
-        return jsonify({"status":"error", "message": "Incorrect password."}), 401
-    
-    return jsonify({
-        "status": "success",
-        "message": "Login successful",
-        "user": {
-            "name": user_row[1],
-            "email": user_row[2],
-            "gender": user_row[4],
-            "favcol": user_row[5]
-        }
-    }), 200
+    user = get_user_by_email(email)
+    if user is None:
+        return {"status": "error", "message": "Email doesn't exist. Please register."}, 404
+
+    if user.password != password:
+        return {"status": "error", "message": "Incorrect password."}, 401
+
+    return {"status": "success", "message": "Login successful", "user": {
+        "name": user.name,
+        "email": user.email,
+        "gender": user.gender,
+        "favcol": user.favcol
+    }}, 200
 ```
 
-- `auth_bp = Blueprint("auth",__name__)` creates a Blueprint object
-- the `@auth_bp` decorator tells Flask to register this function as a route under the auth Blueprint.
-- the `@auth_bp` decorator is followed by an *endpoint function* `login()`. When a matching request arrives, Flask invokes this function. Each endpoint is mapped to exactly one endpoint function. 
-- this API endpoint accepts `POST` http requests; 
-- it retrieves the email and password fields from the request's payload
-- it validates (server-side validation) if the email or password is empty
-- it uses `get_user_by_email(email)` to fetch the user record (if found) as a `sqlite3.row` object and checks if the password entered matches with the database record.
-- the return values are in a unified format (across all endpoints): `{"status":"error" | "success", "message":<meaningful message>}, <status-code>`. 
+> Format Validation
 
-> API Key
+We implement server-side validation for email and password format during registration in `auth_controller.py`.
 
-All users including students and the admin need to log in through the authentication process. However, user management is primarily relevant to the admin only, and one user should not have access to other users' information.
-
-A common way to restrict access is through an API Key, which is only known to the user who should have access to the particular data. 
-
-We define a `require_api_key` decorator as follow:
 ``` python
-ADMIN_API_KEY = "admin-secret-key"
+import re
 
-def require_api_key(f):
-    @wraps(f)
-    def decorated(*args, **kwargs):
-
-        # the actual decorator logic
-        api_key = request.headers.get("x-api-key")
-        if api_key != ADMIN_API_KEY:
-            return jsonify({"status": "error", "message": "Invalid or missing API key"}), 401
-
-        return f(*args, **kwargs)
-    return decorated
+def is_email_valid(email):
+    return bool(re.match(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$', email))
 ```
 
-The line `api_key = request.headers.get("x-api-key")` requires that the request to this API endpoint includes a header `x-api-key`. We then check if it is equal to the `ADMIN_API_KEY`, which is hardcoded in the backend in this case. For real-world security, the API key would typically be generated and managed dynamically. 
+The password pattern requires at least one lowercase letter, one uppercase letter, one digit, and one special character (`@$#%`), and a length between 6 and 20 characters.
 
-`@wraps(f)` wraps the `decorated` function; `return wrapper` then turns `require_api_key` into a decorator; `f` refers to the function that will later be decorated.
-To apply the decorator, you place it directly above the endpoint function that you want to restrict access to with `@require_api_key`.
+> CORS
 
-## Unit Testing for DAL
+The frontend and backend use different ports, so the browser treats them as different origins. Cross-Origin Resource Sharing (CORS) allows the backend to accept requests from the frontend origin.
 
-We create a test class TestDBCRUD in `backend/tests/test_db.py`. In `setUp()` we drop the existing `users` table (this must never be done against a production database) and create a new one to ensure a clean test state, and in `tearDown()` we drop the users table created.
+``` python
+CORS(app, origins=["http://127.0.0.1:8000", "http://localhost:8000"])
+```
 
-Note that `conn.commit()` is called in all functions in `db_crud.py`. As a result, when these tests are executed, database state changes are persisted to the database until they are explicitly reset (for example, in `setUp()` or `tearDown()`).
+## Request Flow
 
-Run the test with `python -m unittest backend.tests.test_db`.
+```mermaid
+flowchart BT
+    Database["Database"]
+    DAL["DAL (Model)"]
+    Controller["Controller"]
+    APIEndpoints["API Endpoints"]
+    Frontend["Frontend"]
+
+    Frontend -- "HTTP request" --> APIEndpoints
+    APIEndpoints -- "Route request to controller" --> Controller
+    Controller -- "Invoke business logic & send requests to access/modify data" --> DAL
+    DAL -- "Execute SQL query" --> Database
+    Database -- "Return query results" --> DAL
+    DAL -- "Return data and status" --> Controller
+    Controller -- "Prepare API response" --> APIEndpoints
+    APIEndpoints -- "HTTP response" --> Frontend
+```
+
+## Testing
+
+Separating controllers from routes allows controllers to be tested separately without starting the API server.
+
+The script `backend/tests/test_auth_api.py` contains tests for API endpoints. We use `unittest` and `requests`:
+
+``` python
+response = requests.post(
+    f"{BASE_AUTH_URL}/register",
+    json=TEST_USER,
+    headers=HEADERS
+)
+```
+
+- `response.status_code` gets the status code.
+- `response.text` gets the response message.
+- `response.json()` parses JSON.
+
+## Security Enhancement
+
+We limit the maximum number of fields in POST requests to prevent abuse or denial-of-service attacks.
+
+``` python
+MAX_FIELDS = 5
+
+@app.before_request
+def limit_request_fields():
+    if request.method == "POST":
+        data = request.json
+        if data and len(data) > MAX_FIELDS:
+            return jsonify({
+                "status": "error",
+                "message": f"Too many fields in request. Maximum allowed is {MAX_FIELDS}."
+            }), 400
+```

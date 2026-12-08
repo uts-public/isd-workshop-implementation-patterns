@@ -1,272 +1,397 @@
-# Extending Software Features
+# Week 10 — Connecting Frontend & Backend (Student Walkthrough)
 
-Now let's extend the functionality of the software (with a focus on the frontend). We also introduce a new role — the admin, who has different access from a student. We will enable the admin to manage projects (CRUD) and allow students to self-assign to projects.
+Welcome! This week we're going to take everything you've learned so far and **wire it all together** to build a real, dynamic web app.
 
-## Modular Function-Based Code Structure (Recommended for Readability)
+By the end, you'll be able to:
 
-We add a project dashboard with new files `project-dashboard.html` and `project-dashboard.js`.
-As our codebase becomes more complex, we refactor the frontend into a more modular design by defining multiple functions. These functions can be:
+- Send data between a JavaScript frontend and a Python (Flask) backend
+- Fetch data from an API and display it on a page
+- React to user input (clicks, typing) and update the UI
+- Understand *why* `async`/`await` matters
+- Run an end-to-end test that drives a real browser
 
-- Handlers: functions that respond to events, e.g., user actions or system events
-- Data-fetching: functions that retrieve data from external sources, APIs or backend services, often using `fetch`
-- Rendering: functions that create or modify DOM elements, often using `document.createElement("<element-name>")`
+> **How to use this guide:** Read each section, run the code yourself, and try the *Think about it* questions before peeking at the answers. Don't just copy — type it out.
 
-> Caveat: You can define the functions outside of `document.addEventListener("DOMContentLoaded", async () => {...})`, but you need to make sure they are used at the proper time, e.g., after the DOM content/specific HTML elements are loaded. 
+---
 
-``` javascript
-document.addEventListener("DOMContentLoaded", async () => {
-  const dashboard = document.getElementById("project-dashboard");
-  const tableBody = document.getElementById("project-table-body");
-  const searchInput = document.getElementById("project-search");
-  const logoutBtn = document.getElementById("logoutBtn");
+## What You Should Already Know
 
-  let allProjects = [];
-  let role = null;
+Before starting, you should be comfortable with:
 
-  /* =========================
-   FUNCTIONS
-   ========================= */
+- JavaScript basics (variables, functions, arrays)
+- Event handlers — `onclick`, `addEventListener`
+- `async` / `await`
+- A basic Flask backend (routes, returning JSON)
 
-  // Data-fetching   
-  async function fetchUserRole() {...}
-  async function loadProjects() {...}
+If any of these feel shaky, go back and review **Week 2** before continuing.
 
-  // Handlers
-  function handleCreateProject() {...}
-  async function handleLogout() {...}
-  function handleSearchInput(event) {...}
-  async function handleViewProject(projectName) {...}
-  function handleEditProject(projectName) {...}
-  async function handleRemoveProject(projectName) {...}
+---
 
-  // Rendering
-  function renderProjects(projects) {...}
-  function setupAdminUI() {...}      
+## 1. The Big Picture
 
-  /* =========================
-   SHARED HTML ELEMENTS
-   ========================= */
-  logoutBtn.addEventListener("click", handleLogout);
-  searchInput.addEventListener("input", handleSearchInput);
+Every modern web app follows roughly the same flow:
 
-  /* =========================
-   CONDITIONAL RENDERING
-   ========================= */
-  await fetchUserRole();
-  setupAdminUI();
-
-  /* =========================
-   LISTING ALL PROJECTS - SHARED
-   ========================= */
-  await loadProjects();
-});
+```
+User Action → JavaScript → fetch() → Backend (Flask) → Database → Response → UI Update
 ```
 
-The following code snippet shows the implementation of some of the functions above.
+Each arrow is a step where things can go wrong, so it pays to know exactly which piece is doing what.
 
-- `fetchUserRole` is an asynchronous function that retrieves user information from the backend API. 
-    * `async` as it contains a `fetch` call to the backend API, which waits for the server response.
-    * When calling an asynchronous function, you can use `await` to pause execution until the function resolves, e.g., `await fetchUserRole();`.
-- `loadProjects` handles project loading and initial display.
-    * It fetches project data from the backend API.
-    * Internally calls `renderProjects` to display all projects on the UI.
-- `handleSearchInput` filters projects based on user input.
-    * It checks whether the entered text exists as a substring in either the project name or client name.
-    * The event `input` in `searchInput.addEventListener("input", handleSearchInput);` enables the string match to update dynamically as user types.
-    * It calls `renderProjects` to display the filtered projects.
+> **Think about it:** Where does JavaScript run? Where does Python run?
+>
+> <details><summary>Show answer</summary>
+>
+> JavaScript runs **in the user's browser** (client-side). Python/Flask runs **on the server** (your laptop, or a deployed machine). They communicate over HTTP.
+>
+> </details>
 
-``` javascript
-let role = null; 
+---
 
-async function fetchUserRole() {
-    try {
-        const response = await fetch("http://127.0.0.1:8080/auth/me", {
-            credentials: "include"
-        });
-        const data = await response.json();
-        role = data.user.name;
-    } catch (err) {
-        console.error("Failed to fetch role:", err);
-    }
-}
+## 2. Frontend Code Structure
 
-async function loadProjects() {
-    try {
-        const response = await fetch("http://127.0.0.1:8080/projects/list");
-        const data = await response.json();
+When your `script.js` grows past ~50 lines, you'll want to split it into three clear sections:
 
-        if (data.status !== "success") return;
+```js
+// ─── Data ────────────────────────────────
+async function loadData() { /* fetch from backend */ }
 
-        allProjects = data.projects;
-        renderProjects(allProjects);
-    } catch (err) {
-        console.error("Error loading projects:", err);
-    }
-}
+// Handlers
+function handleClick() {}
 
-function handleSearchInput(event) {
-    const query = event.target.value.toLowerCase();
+// ─── Rendering ───────────────────────────
+function renderData() { /* update the UI */ }
+```
 
-    const filtered = allProjects.filter(
-        project =>
-        project.name.toLowerCase().includes(query) ||
-        project.client.toLowerCase().includes(query)
-    );
+Why three groups?
 
-    renderProjects(filtered);
+| Group | Job |
+|---|---|
+| **Data** | Talk to the backend, get/send data |
+| **Handlers** | React to what the user does |
+| **Rendering** | Put data on screen |
+
+> **Think about it:** Why not just put everything inside one big function?
+>
+> <details><summary>Show answer</summary>
+>
+> - Hard to read (you scroll forever)
+> - Hard to debug (where's the bug? somewhere in 200 lines…)
+> - Not reusable (you can't call "the rendering part" by itself)
+>
+> </details>
+
+---
+
+## 3. Fetching Data from the Backend
+
+This is the bridge between your frontend and backend:
+
+```js
+async function loadData() {
+  const response = await fetch("http://127.0.0.1:8080/data");
+  const data = await response.json();
+  console.log(data);
 }
 ```
 
-## Conditional Rendering
+Breakdown:
 
-Different users sometimes need to access different UI components on the same page. 
-We can use a selection statement to render UI depending on the user's role.
+- `fetch(...)` — sends an HTTP request to the URL
+- `await` — waits for the network response before continuing
+- `.json()` — parses the JSON body into a JS object
 
-``` javascript
-await fetchUserRole();
+> **Think about it:** What happens if you remove `await`?
+>
+> <details><summary>Show answer</summary>
+>
+> `fetch()` returns a **Promise** — a placeholder for a future result. Without `await`, `response` would be a Promise object, not the actual response, and `response.json()` would crash.
+>
+> </details>
 
+---
+
+## 4. Rendering Data to the UI
+
+Once you have the data, you need to put it on screen. The pattern is **clear, then build**:
+
+```js
+function renderData(items) {
+  container.innerHTML = "";
+
+  items.forEach(item => {
+    const div = document.createElement("div");
+    div.textContent = item.name;
+    container.appendChild(div);
+  });
+}
+```
+
+What's happening:
+
+- `container.innerHTML = ""` — wipe whatever was there before
+- `document.createElement("div")` — build a new DOM element in memory
+- `appendChild(div)` — actually attach it to the page
+
+> **Think about it:** Why do we clear `innerHTML` first?
+>
+> <details><summary>Show answer</summary>
+>
+> Otherwise every time `renderData()` runs, it **adds** more items on top of the old ones — you'll end up with duplicates piling up forever.
+>
+> </details>
+
+---
+
+## 5. Handling User Input
+
+Most interactivity comes from listening to events on inputs:
+
+```js
+function handleSearch(event) {
+  const value = event.target.value;
+  console.log("User typed:", value);
+}
+
+searchBox.addEventListener("input", handleSearch);
+```
+
+> **Think about it:** Where does the `event` parameter come from? You never call `handleSearch(event)` yourself.
+>
+> <details><summary>Show answer</summary>
+>
+> The browser passes it in automatically. When the event fires (the user types), the browser calls **your** function with an `Event` object describing what happened.
+>
+> </details>
+
+---
+
+## 6. Conditional UI Rendering
+
+Different users see different things. Admins see admin buttons, regular users don't:
+
+```js
 if (role === "admin") {
-    renderCreateMode();
-} else {
-    renderSomethingElse();
+  showAdminControls();
 }
 ```
 
-## Handling Asynchronous Updates
+> **Think about it:** Is hiding the admin button enough to make the system secure?
+>
+> <details><summary>Show answer</summary>
+>
+> **No.** Anyone can open DevTools and unhide the button, or just hit the admin endpoint directly with `fetch()`. Frontend hiding is for *user experience*, not *security*. Real security must be enforced on the **backend** by checking the user's role on every request.
+>
+> </details>
 
-### Asynchronous Loading
-Creating a new or modifying an existing project updates the project list, if you want continuous updates of projects, you can configure `loadProjects` to be called at a specific interval (e.g., every 5000 ms) with
+---
 
-``` javascript
-setInterval(loadProjects, 5000);
+## 7. Async Gotchas (Race Conditions)
+
+Here's a bug that catches almost everyone the first time:
+
+```js
+// BROKEN
+fetchUserRole();
+if (role === "admin") { /* ... */ }
 ```
 
-### Avoid Race Conditions
-Asynchronous operations (Promises, `setTimeout`, `fetch`, event listeners) can complete in an unpredictable order, resulting in race conditions. For example, we want to make sure only the admin can create a project (only the admin can access the create-project page). If we check the user's role and render the UI in the following manner, we may have a race condition, as `fetch` is async and the role check is not guaranteed to complete before the UI is rendered.
+The `if` runs *before* `fetchUserRole()` has finished, so `role` is still undefined.
 
-``` javascript
-let role = null;
-
-fetch("http://127.0.0.1:8080/auth/me", {
-    credentials: "include"
-})
-.then(response => response.json())
-.then(data => {
-    if (data.status === "success") {
-        role = data.user.name;
-    } else {
-        console.error("Failed to fetch role:", data.message);
-    }
-})
-
-if (role === "admin") {...}
+```js
+// FIXED
+await fetchUserRole();
+if (role === "admin") { /* ... */ }
 ```
 
-Therefore we should wait for the role check to complete before rendering the UI:
+> **Think about it:** Why does the first version fail?
+>
+> <details><summary>Show answer</summary>
+>
+> `fetchUserRole()` is asynchronous — it kicks off a request and returns immediately. JavaScript doesn't wait. By the time the data arrives, the `if` line has already been evaluated (and skipped). `await` forces JavaScript to pause until the promise resolves.
+>
+> </details>
 
-``` javascript
-let role = null;
+---
 
-fetch("http://127.0.0.1:8080/auth/me", {
-    credentials: "include"
-})
-.then(response => response.json())
-.then(data => {
-    if (data.status === "success") {
-        role = data.user.name;
-        if (role === "admin") {...}
-    } else {
-        console.error("Failed to fetch role:", data.message);
-    }
-})
+## 8. Updating the UI After Changes
+
+When you change something on the backend (delete, update, create), the frontend doesn't know about it until you tell it to refresh:
+
+```js
+await performAction();
+await loadData();
 ```
 
-## E2E Testing
+> **Think about it:** What happens if you skip the second line?
+>
+> <details><summary>Show answer</summary>
+>
+> The backend changes, but the frontend is still showing stale data. Users see the *old* state and think nothing happened. Worst case: they click delete twice.
+>
+> </details>
 
-End-to-end (E2E) testing is performed to verify the overall behavior of a full-stack application. It often focuses on the frontend, simulating user interactions through the browser.
+---
 
-*Selenium* is a widely used framework for E2E testing and is considered an industry standard. It uses drivers to open browsers and perform actions such as entering inputs, clicking buttons, and navigating pages, etc, effectively simulating real user behavior. Selenium tests require the specified browser to be installed; and the frontend server to be running.
+## 9. Optional — Auto Refresh
 
-At this stage, our frontend and backend are not yet integrated, but we can begin implementing frontend E2E tests to validate its behavior independently. Selenium available in Python, JavaScript, etc. In ISD, we only study the Python version of Selenium. 
+If you want the UI to keep itself up to date without the user clicking anything:
 
-### Python Selenium
+```js
+setInterval(loadData, 5000); // every 5 seconds
+```
 
-Selenium interacts with HTML elements, and one method for selecting elements is to get elements by their ID using `find_element(By.ID, <element-id>)`. We will run through a frontend testing example (full implementation available in `test_register_e2e.py`) to test the behavior of our `register.html`. You will need to import the following packages.
+**Use sparingly.** Calling the backend every 5 seconds for every user adds up fast. Only use it when fresh data really matters (live dashboards, chats).
 
-``` python
+---
+
+## 10. End-to-End Testing
+
+Unit tests check **one function**. End-to-end tests check **the whole user journey**, by actually opening a browser:
+
+```python
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.chrome.options import Options
+
+driver = webdriver.Chrome()
+driver.get("http://localhost:8000/page.html")
+
+form = driver.find_element(By.ID, "form")
+form.submit()
 ```
 
-Then you can use the following syntax to perform user actions and access HTML elements.
+> **Think about it:** How is this different from unit testing?
+>
+> <details><summary>Show answer</summary>
+>
+> | Unit test | End-to-end test |
+> |---|---|
+> | Tests one function | Tests the full app |
+> | Fast (milliseconds) | Slow (seconds) |
+> | No browser | Real browser |
+> | Catches logic bugs | Catches integration bugs |
+>
+> You want both — unit tests for fast feedback, E2E tests to catch the things unit tests miss.
+>
+> </details>
 
-- `driver = webdriver.Chrome()` creates a new Selenium WebDriver instance for the Google Chrome browser with default options (nothing is changed from Chrome's normal behavior).
-- `driver.get("http://localhost:8000/register.html")` instructs the driver to navigate to a specific URL.
-- `self.form = self.driver.find_element(By.ID, "register-form")` locates an HTML element with the id `register-form` on the currently loaded page. 
+---
 
-Run the test script with command `python -m unittest frontend/tests/e2e/test_login_e2e.py`.
+## 11. Backend Recap
 
-### Managing Tests
+A Flask endpoint just maps a URL to a function that returns JSON:
 
-We use Python's `unittest` module to organize and run E2E tests similar to what we did for unit tests. While more specialised testing frameworks exist, `unittest` is sufficient functionality our purpose.
-We use one test class for each HTML page. 
-First we create a test class `TestRegister`. In `setUp()` we load the `register.html` page and locate the registration form. In `tearDown()`, we quit the driver instance and call `super.tearDown()` to cleanup. 
-
-Given a test case `test_name_empty`,
-``` python
-def test_name_empty(self):
-    # check the tos box if not already checked
-    tos_checkbox = self.form.find_element(By.ID, "tos-checkbox")
-    if not tos_checkbox.is_selected():
-        tos_checkbox.click()
-
-    # no fields are filled, submit the form
-    self.form.submit()
-
-    form_error = WebDriverWait(self.driver, 5).until(
-        EC.visibility_of_element_located((By.ID, "form-error"))
-    )
-
-    self.assertEqual(
-        form_error.text,
-        "Please enter all required fields."
-    )
+```python
+@app.route("/data")
+def get_data():
+    return {"items": []}
 ```
 
-- `tos_checkbox.click()` simulates a mouse click on the `tos-checkbox` element.
-- `self.form.submit()` submits the form.
-- `WebDriverWait(self.driver, 5).until(EC.visibility_of_element_located((By.ID, "form-error")))` pauses the test execution for up to 5s, until an alert dialog appears.
-- `WebDriverWait(...).until(...)` repeatedly passes the WebDriver into the condition function (i.e., the function defined in `until(...)`); you can define a lambda function if available functions are not sufficient; e.g.,
-    * `WebDriverWait(self.driver, 5).until(lambda d: d.find_element(By.ID, "welcome-message").text != "")`, where
-        + `d` refers to the WebDriver `self.driver`
-    * this stops until the `lambda` function returns `True`
-    * this guarantees that the element `self.driver.find_element(By.ID, "welcome-message")` will have non-empty text field
-<!-- - `alert = self.driver.switch_to.alert` switch the driver's focus from the main page to the alert dialog, and returns an `Alert` object, allowing Selenium to read the alert text and accept or dismiss that alert. -->
+> **Think about it:** Why JSON instead of plain text or HTML?
+>
+> <details><summary>Show answer</summary>
+>
+> JSON is structured — it has lists, objects, numbers, booleans. JavaScript can parse it into native objects in one line (`response.json()`). It's the standard "language" for web APIs.
+>
+> </details>
 
-> Caveat: HTML5 form validation is performed by modern browsers and may cause E2E tests to fail in certain cases. For example, our `<input>` field password is of type password. Chrome automatically displays a browser-generated alert when the field is empty, which differs from our custom alert "Please enter your password.". If the test checks the alert text using exact matching, it will fail.
+---
 
-## Summary of Major Code Changes
-- `auth_controller.py`, `auth.py`
-    * Enables backend session storage for a logged-in user's identity
-    * Enables retrival of user's identity from backend session
-    * Clears backend session when a user logs out
-- `login.js`, `login.html`
-	* Change the password input type to `text` to demonstrate E2E testing (bypassing browsers HTML5 validations)
-    * Enables role selection upon logging in
-    * Enables backend session storage for a logged-in user's identity 
-- `logout.js`
-    * Clears backend session storage through JavaScript `fetch`
-- `test_login_e2e.py`, `test_register_e2e.py`
-    * E2E testing scripts with limited test cases.
-- `welcome.html`, `welcome.js`
-    * Show a link to the project dashboard if no project is found
-- `project-form.html`, `project-form.js`
-    * Enables admin to create and update a project.
-- `project-dashboard.html`, `project-dashboard.js`
-    * Shared by students and admin. Students can view (search) all projects; admin can view (search), create, edit, delete.
-    * Delete a project removes all its allocations.
-- `project-status.html`, `project-status.js`: 
-    * Shared by students and admin. Student can self-assign to one project; admin can assign a student to and remove a student from a project.
+## 12. Database Interaction
+
+Reading from the database:
+
+```python
+conn = get_connection()
+rows = conn.execute("SELECT * FROM users").fetchall()
+conn.close()
+```
+
+Three steps every time: **connect → query → close**.
+
+> **Think about it:** Why isn't there a `conn.commit()` here?
+>
+> <details><summary>Show answer</summary>
+>
+> `commit()` saves *changes* to disk. We're only reading, not changing anything, so there's nothing to save. You only need `commit()` after `INSERT`, `UPDATE`, or `DELETE`.
+>
+> </details>
+
+---
+
+## 13. Running the Full System
+
+Open **two terminals** — one for backend, one for frontend.
+
+**Terminal 1 — backend (Flask):**
+
+```bash
+python -m backend.app
+```
+
+**Terminal 2 — frontend (static file server):**
+
+```bash
+python -m http.server 8000 --directory frontend/
+```
+
+Then open your browser to:
+
+```
+http://127.0.0.1:8000
+```
+
+> **Think about it:** Which port is the frontend? Which is the backend?
+>
+> <details><summary>Show answer</summary>
+>
+> - Frontend: **8000** (the page you visit)
+> - Backend: **8080** (the API the page calls)
+>
+> They run as two separate programs. The browser loads the page from 8000, then the page's JavaScript calls 8080 in the background.
+>
+> </details>
+
+---
+
+## 14. Try It Yourself
+
+Now build a small feature using everything above. Aim to:
+
+1. Fetch a list of items from your backend
+2. Render them to the page
+3. Add a search box that filters the list as the user types
+4. Show or hide a "Delete" button based on whether the user is an admin
+
+Got stuck? Go back to the section that covers that step. Don't ask for help until you've tried for at least 15 minutes — debugging *is* the lesson.
+
+---
+
+## 15. Common Mistakes to Watch For
+
+These are the bugs we see every single semester:
+
+- Forgetting `await` (your data is a Promise, not a value)
+- Forgetting to refresh the UI after changing data
+- Putting fetch + rendering + handling all in one giant function
+- Assuming "if I hide the button, it's secure" (it isn't)
+- Wrong port number in the `fetch()` URL (frontend is 8000, backend is 8080)
+- Forgetting `CORS(app)` on the Flask side → browser blocks the request
+
+---
+
+## 16. Recap
+
+So, what did you build?
+
+- A **dynamic frontend** that updates without page reloads
+- A **backend** that serves JSON over HTTP
+- A **two-way connection** between them via `fetch()`
+- A **real-time UI** that responds to user actions
+
+---
+
+## Final Takeaway
+
+> Frontend sends requests → backend processes → database stores → frontend updates.
+
+That single sentence describes 90% of the web. Every framework you'll ever use (React, Vue, Django, Rails, Express) is just a different flavour of this same pattern.

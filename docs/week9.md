@@ -49,6 +49,20 @@ fetch("http://127.0.0.1:8080/auth/login", {
 	.catch((error) => console.error("Error:", error));
 ```
 
+`login.js` also validates empty fields and the email and password formats before sending the request.
+
+``` javascript
+function isEmailValid(email) {
+	const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+	return emailPattern.test(email);
+}
+
+function isPasswordValid(password) {
+	const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#%])[A-Za-z\d@$#%]{6,20}$/;
+	return passwordPattern.test(password);
+}
+```
+
 ### Frontend Cookie + Backend Session
 In Week 4, we used frontend `sessionStorage` to store a user's information after the user has logged in, and pass variables between pages. However, it is not secure because it is fully accessible to JavaScript and offers no built-in access control. Users who control the browser environment can modify `sessionStorage` values using developer tools. Therefore, `sessionStorage` is generally used only for non-sensitive UI data. User details stored in the frontend `sessionStorage` can be stolen upon a successful XSS (cross-site scripting) attack, where the attacker injects JavaScript inside your page that can read from `sessionStorage`.
 
@@ -80,7 +94,7 @@ The steps below explains how Flask backend `session` works (default behaviour) w
 	- If valid, Flask decodes the session data from the cookie and restores the `session` object.
 	- This allows the server to identify the user and maintain state without a server-side session store.
 
-Even though the data is stord in the frontend cookie, the Flask `session` object provides the simple dictionary interface to encode/decode cookies and sign data, and automatically verifies it on every request.
+Even though the data is stored in the frontend cookie, the Flask `session` object provides the simple dictionary interface to encode/decode cookies and sign data, and automatically verifies it on every request.
 
 > Enabling Flask sessions (Implementation)
 
@@ -92,6 +106,7 @@ app.secret_key = "session-secret-key" # required; Flask uses `secret_key` to sig
 app.config.update( 
 	SESSION_COOKIE_HTTPONLY=True, # mark the cookie HttpOnly; JS cannot read 
 	SESSION_COOKIE_SECURE=False, # allow HTTP for local testing 
+	SESSION_COOKIE_SAMESITE="Lax", # prevents the browser from sending session cookies on cross-site POST requests
 )
 
 # http://127.0.0.1:8000 is the frontend origin allowed
@@ -158,11 +173,19 @@ def logout():
     return jsonify({"status": "success", "message": "Logged out successfully"}), 200
 ```
 
+The `/debug-session` route returns the contents of the current Flask session and can be used while developing session behaviour.
+
+``` python
+@auth_bp.route("/debug-session", methods=["GET"])
+def debug_session():
+    return jsonify(dict(session))
+```
+
 > Digging deeper
 
 Now with the below mock API test case, if we login via the API endpoint `f"{BASE_AUTH_URL}/welcome"` and try to retrieve the logged-in user's identity via the API endpoint `(f"{BASE_AUTH_URL}/me"`, we will receive a `401` error as the Flask `session` cannot be accessed without the frontend cookie. 
 
-The login step was successful, but the session cookie is not preserved and sent back in the second step, and hence the second request will not retrieve the prviously logged-in user.
+The login step was successful, but the session cookie is not preserved and sent back in the second step, and hence the second request will not retrieve the previously logged-in user.
 
 If you log in from the frontend and then try to retrieve the logged-in user from the backend with `curl -X GET http://127.0.0.1:8080/auth/me`, you will not find the logged-in user. However, if instead you enter the URL `http://127.0.0.1:8080/auth/me` in the same browser (assuming the same session), the browser will display the logged-in user as the session cookie is sent together with the request. 
 
@@ -213,12 +236,20 @@ For more details on notations, refer to the guides below:
 - [Alternative Combined Fragments](https://knowhow.visual-paradigm.com/uml/seq-diagram-combined-fragment/)
 
 ## Summary of Major Code Changes
-- `logout.html`
-- `register_successful.html`
+- `login.html`, `login.js`
+	* Adds frontend email and password validation.
+	* Sends login credentials with `credentials: "include"`.
+- `logout.html`, `logout.js`
+	* Logs out through the backend session endpoint.
+- `register-successful.html`, `register-successful.js`
 	* Confirms registration status after successful student registration
-- `welcome.html`
+- `welcome.html`, `welcome.js`
 	* Student page after successful login.
+	* Retrieves and displays the logged-in user and creates the logout button.
+- `auth_controller.py`, `auth.py`
+	* Stores the user identity in the Flask session and provides `/me`, `/logout`, and `/debug-session` endpoints.
 - `app.py`
+	* Configures the session cookie and credential-enabled CORS.
 
 ## Extensions 
 > Server-Side Rendering (SSR)
