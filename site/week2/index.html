@@ -19,15 +19,15 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.5">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Week 2 - ISD Book</title>
+        <title>Week 2 - 41025 Introduction to Software Development (ISD)</title>
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -80,7 +80,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="ISD Book" class="md-header__button md-logo" aria-label="ISD Book" data-md-component="logo">
+    <a href=".." title="41025 Introduction to Software Development (ISD)" class="md-header__button md-logo" aria-label="41025 Introduction to Software Development (ISD)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -94,7 +94,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            ISD Book
+            41025 Introduction to Software Development (ISD)
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -178,13 +178,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="ISD Book" class="md-nav__button md-logo" aria-label="ISD Book" data-md-component="logo">
+    <a href=".." title="41025 Introduction to Software Development (ISD)" class="md-nav__button md-logo" aria-label="41025 Introduction to Software Development (ISD)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    ISD Book
+    41025 Introduction to Software Development (ISD)
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -434,6 +434,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../week3-initial-commit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 3 Cond
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../week4/" class="md-nav__link">
         
   
@@ -542,33 +569,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../week8/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Week 8
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../week9/" class="md-nav__link">
         
   
@@ -623,7 +623,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../week.md" class="md-nav__link">
+      <a href="../week11/" class="md-nav__link">
         
   
   
@@ -772,21 +772,21 @@
 <h1 id="web-basics">Web Basics</h1>
 <h2 id="the-client-server-architecture">The Client-Server Architecture</h2>
 <h3 id="illustration">Illustration</h3>
-<pre><code class="language-mermaid">flowchart TB
-    Browser[&quot;Browser (End user)&quot;]
-    Frontend[&quot;Frontend (Client-side application)&quot;]
-    BackendAPI[&quot;BackendAPI (Server-side application)&quot;]
-    Database[&quot;Database (Database Server/Files)&quot;]
+<div class="highlight"><pre><span></span><code>flowchart TB
+    Browser["Browser (End user)"]
+    Frontend["Frontend (Client-side application)"]
+    BackendAPI["BackendAPI (Server-side application)"]
+    Database["Database (Database Server/Files)"]
 
-    Browser -- &quot;HTTP/HTTPS Requests&quot; --&gt; Frontend
-    Frontend -- &quot;HTTP/HTTPS Responses&quot; --&gt; Browser
+    Browser -- "HTTP/HTTPS Requests" --&gt; Frontend
+    Frontend -- "HTTP/HTTPS Responses" --&gt; Browser
 
-    Frontend -- &quot;HTTP/HTTPS Requests&quot; --&gt; BackendAPI
-    BackendAPI -- &quot;HTTP/HTTPS Responses&quot; --&gt; Frontend
+    Frontend -- "HTTP/HTTPS Requests" --&gt; BackendAPI
+    BackendAPI -- "HTTP/HTTPS Responses" --&gt; Frontend
 
-    BackendAPI -- &quot;Database Queries&quot; --&gt; Database
-    Database -- &quot;Query Results&quot; --&gt; BackendAPI
-</code></pre>
+    BackendAPI -- "Database Queries" --&gt; Database
+    Database -- "Query Results" --&gt; BackendAPI
+</code></pre></div>
 <h3 id="ip-addresses-domain-names">IP Addresses &amp; Domain Names</h3>
 <p>An IP (Internet Protocol) address is a unique numeric label assigned to every device connected to a network that uses the Internet Protocol for communication.
 - IPv4 addresses are the most common, with the format <code>xxx.xxx.xxx.xxx</code> and each <code>xxx</code> has a value between 0-255
@@ -794,9 +794,9 @@
 <p>A domain name is a human-readable address used to identify a website on the Internet.</p>
 <p>A Domain Name System (DNS) converts domain names to IP addresses.</p>
 <h3 id="ports-and-urls">Ports and URLs</h3>
-<p>A full URL structure is: </p>
-<pre><code class="language-ruby">&lt;protocol (http or https)&gt;://&lt;domain or ip address&gt;:&lt;port&gt;/&lt;path&gt;
-</code></pre>
+<p>A full URL structure is: 
+<div class="highlight"><pre><span></span><code><span class="o">&lt;</span><span class="n">protocol</span><span class="w"> </span><span class="p">(</span><span class="n">http</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">https</span><span class="p">)</span><span class="o">&gt;</span><span class="ss">:/</span><span class="o">/&lt;</span><span class="n">domain</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">ip</span><span class="w"> </span><span class="n">address</span><span class="o">&gt;</span><span class="ss">:&lt;</span><span class="n">port</span><span class="o">&gt;</span><span class="sr">/&lt;path&gt;</span>
+</code></pre></div></p>
 <blockquote>
 <p>On <code>localhost</code> (for our full-stack development), 
 - Protocol is <code>http</code>.
@@ -966,14 +966,14 @@
 <blockquote>
 <p>Examples</p>
 </blockquote>
-<p>An HTTP request (with cURL) may look like </p>
-<pre><code class="language-bash">curl -X POST http://127.0.0.1:8080/welcome \
-     -H &quot;Content-Type: application/json&quot; \
-     -d '{&quot;name&quot;:&quot;TU1&quot;}'
-</code></pre>
-<p>An HTTP response (in a Python tuple) may look like </p>
-<pre><code class="language-json">({&quot;status&quot;:&quot;success&quot;, &quot;message&quot;: f'Hello, TU1!'}, 200)
-</code></pre>
+<p>An HTTP request (with cURL) may look like 
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8080/welcome<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-d<span class="w"> </span><span class="s1">'{"name":"TU1"}'</span>
+</code></pre></div></p>
+<p>An HTTP response (in a Python tuple) may look like 
+<div class="highlight"><pre><span></span><code><span class="err">(</span><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"success"</span><span class="p">,</span><span class="w"> </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="kc">f</span><span class="err">'Hello</span><span class="p">,</span><span class="w"> </span><span class="err">TU</span><span class="mi">1</span><span class="err">!'</span><span class="p">},</span><span class="w"> </span><span class="mi">200</span><span class="err">)</span>
+</code></pre></div></p>
 <h2 id="web-servers">Web Servers</h2>
 <p>Web servers, or more specifically, web server software, are programs that listen for HTTP requests and serve web pages or application content. They are not to be confused with the "server" of the "client-server architecture". Some of the popular web servers are as follow.</p>
 <table>
@@ -1058,10 +1058,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

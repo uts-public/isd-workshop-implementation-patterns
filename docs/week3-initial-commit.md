@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 ## Passing Data Between Pages
 
-The registered name and email can be stored in `sessionStorage`.
+The registered name and email can be stored in the browser's `sessionStorage`.
 
 ``` javascript
 const user = { "name": name, "email": email };

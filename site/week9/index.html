@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../week8/">
+        <link rel="prev" href="../week7/">
       
       
         <link rel="next" href="../week10/">
@@ -19,15 +19,15 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.5">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Week 9 - ISD Book</title>
+        <title>Week 9 - 41025 Introduction to Software Development (ISD)</title>
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -64,7 +64,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#frontend-backend-integration" class="md-skip">
+        <a href="#controller-of-mvc" class="md-skip">
           Skip to content
         </a>
       
@@ -80,7 +80,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="ISD Book" class="md-header__button md-logo" aria-label="ISD Book" data-md-component="logo">
+    <a href=".." title="41025 Introduction to Software Development (ISD)" class="md-header__button md-logo" aria-label="41025 Introduction to Software Development (ISD)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -94,7 +94,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            ISD Book
+            41025 Introduction to Software Development (ISD)
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -178,13 +178,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="ISD Book" class="md-nav__button md-logo" aria-label="ISD Book" data-md-component="logo">
+    <a href=".." title="41025 Introduction to Software Development (ISD)" class="md-nav__button md-logo" aria-label="41025 Introduction to Software Development (ISD)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    ISD Book
+    41025 Introduction to Software Development (ISD)
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -285,6 +285,33 @@
     
   
     Week 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week3-initial-commit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 3 Cond
   
 
     
@@ -409,33 +436,6 @@
       
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../week8/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Week 8
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -499,44 +499,55 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#implementation" class="md-nav__link">
+  <a href="#modelling-entities-attributes-model-of-mvc-refactoring" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation
+        Modelling Entities &amp; Attributes – Model (of MVC) Refactoring
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Implementation">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#separating-controllers-from-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separating Controllers From Routes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request Flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Testing">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#sending-http-requests-with-javascript-fetch" class="md-nav__link">
+  <a href="#testing-flask-sessions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sending HTTP requests with JavaScript fetch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#frontend-cookie-backend-session" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Frontend Cookie + Backend Session
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dom-manipulation-with-javascript" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DOM Manipulation With JavaScript
+        Testing Flask sessions
       
     </span>
   </a>
@@ -549,32 +560,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#uml-sequence-diagram" class="md-nav__link">
+  <a href="#security-enhancement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        UML Sequence Diagram
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#summary-of-major-code-changes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Summary of Major Code Changes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#extensions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Extensions
+        Security Enhancement
       
     </span>
   </a>
@@ -623,7 +612,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../week.md" class="md-nav__link">
+      <a href="../week11/" class="md-nav__link">
         
   
   
@@ -670,44 +659,55 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#implementation" class="md-nav__link">
+  <a href="#modelling-entities-attributes-model-of-mvc-refactoring" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation
+        Modelling Entities &amp; Attributes – Model (of MVC) Refactoring
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Implementation">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#separating-controllers-from-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separating Controllers From Routes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request Flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Testing">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#sending-http-requests-with-javascript-fetch" class="md-nav__link">
+  <a href="#testing-flask-sessions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sending HTTP requests with JavaScript fetch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#frontend-cookie-backend-session" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Frontend Cookie + Backend Session
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dom-manipulation-with-javascript" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DOM Manipulation With JavaScript
+        Testing Flask sessions
       
     </span>
   </a>
@@ -720,32 +720,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#uml-sequence-diagram" class="md-nav__link">
+  <a href="#security-enhancement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        UML Sequence Diagram
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#summary-of-major-code-changes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Summary of Major Code Changes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#extensions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Extensions
+        Security Enhancement
       
     </span>
   </a>
@@ -769,175 +747,124 @@
 
 
 
-<h1 id="frontend-backend-integration">Frontend-Backend Integration</h1>
-<h2 id="implementation">Implementation</h2>
-<h3 id="sending-http-requests-with-javascript-fetch">Sending HTTP requests with JavaScript fetch</h3>
-<p>The JavaScript <code>fetch</code> allows sending HTTP requests. It is used to enable the frontend to send HTTP requests to backend APIs. </p>
-<p>We will demonstrate the use of JavaScript <code>fetch</code> through <code>login.js</code>.
-<code>login.js</code> contains the login form that requests the user to enter email and password. </p>
-<pre><code class="language-javascript">/*  use data.status to get HTTP response status (success/error)
-    use data.message to get the human-readable message from the backend
+<h1 id="controller-of-mvc">Controller of MVC</h1>
+<p>We continue to work on the backend to improve modularity and testability of different components.</p>
+<h2 id="modelling-entities-attributes-model-of-mvc-refactoring">Modelling Entities &amp; Attributes – Model (of MVC) Refactoring</h2>
+<p>We create a <code>User</code> class to be used in the DAL <code>db_crud.py</code>. This changes return values from <code>sqlite3.Row</code> objects to <code>User</code> objects for read operations such as <code>get_user_by_email</code>, <code>get_user_by_id</code>, and <code>get_all_users</code>.</p>
+<p>Modelling entities helps ensure consistent formatting across return values and supports maintainability as the project evolves.</p>
+<h2 id="separating-controllers-from-routes">Separating Controllers From Routes</h2>
+<p>We separate <code>auth.py</code> and <code>users.py</code> into routes and controller modules.</p>
+<blockquote>
+<p>Routes</p>
+</blockquote>
+<p>Routes expose API endpoints, get data from the request, and format responses as <code>jsonify(response), status</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">backend.controllers.auth_controller</span><span class="w"> </span><span class="kn">import</span> <span class="n">login_user</span>
 
-    display the HTTP response (error/success) in the frontend
-*/
+<span class="n">auth_bp</span> <span class="o">=</span> <span class="n">Blueprint</span><span class="p">(</span><span class="s2">"auth"</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span>
 
-fetch(&quot;http://127.0.0.1:8080/auth/login&quot;, {
-    method: &quot;POST&quot;,
-    headers: {
-        &quot;Content-Type&quot;: &quot;application/json&quot;,
-    },
-    body: JSON.stringify(credentials),
-    credentials: &quot;include&quot; // ensures browser includes cookies
-})
-    .then((response) =&gt; response.json())
-    .then((data) =&gt; {
-        if (data.status === &quot;success&quot;) {
-            const user = data.user;
-            console.log(&quot;Login successful:&quot;, user.name, user.email);
-            window.location.href = &quot;welcome.html&quot;;
-        } else if (data.message === &quot;Email doesn't exist. Please register.&quot;) {
-            // display an inline error if the email is not registered
-            emailError.textContent = &quot;The email address you entered isn't connected to an account.&quot;;
-            emailError.style.display = &quot;block&quot;;
-            document.getElementById(&quot;email&quot;).focus();
-            console.error(&quot;Login failed:&quot;, data.message);
-        } else if (data.message === &quot;Incorrect password.&quot;) {
-            passwordError.textContent = &quot;The password that you've entered is incorrect.&quot;;
-            passwordError.style.display = &quot;block&quot;;
-            document.getElementById(&quot;password&quot;).focus();
-            console.error(&quot;Login failed:&quot;, data.message);
-        }
-    })
-    // Network / request-level failure (not application error)
-    // Examples:
-    // - server down
-    // - CORS failure
-    // - network disconnected
-    .catch((error) =&gt; console.error(&quot;Error:&quot;, error));
-</code></pre>
-<h3 id="frontend-cookie-backend-session">Frontend Cookie + Backend Session</h3>
-<p>In Week 4, we used frontend <code>sessionStorage</code> to store a user's information after the user has logged in, and pass variables between pages. However, it is not secure because it is fully accessible to JavaScript and offers no built-in access control. Users who control the browser environment can modify <code>sessionStorage</code> values using developer tools. Therefore, <code>sessionStorage</code> is generally used only for non-sensitive UI data. User details stored in the frontend <code>sessionStorage</code> can be stolen upon a successful XSS (cross-site scripting) attack, where the attacker injects JavaScript inside your page that can read from <code>sessionStorage</code>.</p>
-<p>One common mitigation strategy is to use the pattern <em>frontend cookie + backend session</em>. We will walk through how it works using the user login example.</p>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/login"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">():</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">json</span>
+    <span class="n">response</span><span class="p">,</span> <span class="n">status</span> <span class="o">=</span> <span class="n">login_user</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">response</span><span class="p">),</span> <span class="n">status</span>
+</code></pre></div>
 <blockquote>
-<p>Frontend Cookie
-- A frontend cookie is a small key-value data stored in the user's browser. It is automatically sent to the server with each request.
-- You can control the cookie-sending behavior by setting the <code>credentials</code> option in the <code>fetch</code> request. <code>credentials: "include"</code> tells the browser to include cookies (and HTTP auth headers) with all requests, including cross-origin requests. This requires server to allow it via CORS (Cross-Origin Resource Sharing).
-- If the cookie is <code>HttpOnly</code>, JavaScript cannot read it via <code>document.cookie</code> -&gt; inspect with your browser's developer tools (e.g., on Chrome, Inspect -&gt; Application -&gt; Cookies).</p>
-<p>Backend Flask <code>session</code></p>
+<p>Controllers</p>
 </blockquote>
-<p>Storing data in the backend session (physically on the server) is more secure than storing it in the frontend. The steps below explains how Flask backend <code>session</code> works with the frontend cookie.
-1. Flask session creation
-    - when a user logs in, Flask generates a session ID and stores the user info
-    - the session data is not sent to the client - only the session ID is
-2. Session cookie
-    - Flask sends a session cookie to the browser, containing only the session ID
-    - the cookie can be configured with flags like <code>HttpOnly</code>, <code>SameSite</code>, etc
-3. Request identification
-    - on subsequent request, the browser automatically sends the session cookie
-    - Flask reads the session ID from the cookie and retrieves the corresponding session data from the server
-    - this allows the server to identify the user and maintain state securely</p>
-<blockquote>
-<p>Enabling Flask sessions</p>
-</blockquote>
-<p>Add the below settings in <code>app.py</code> to enable Flask sessions.</p>
-<pre><code class="language-python">app.secret_key = &quot;session-secret-key&quot; # required; Flask uses `secret_key` to sign session cookies
+<p>Controllers use CRUD functions defined in the DAL and return values in the format <code>{"status": "&lt;success/error&gt;", "message": "..."}, status_code</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">login_user</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="n">email</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">)</span>
+    <span class="n">password</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"password"</span><span class="p">)</span>
 
-app.config.update( 
-    SESSION_COOKIE_HTTPONLY=True, # JS cannot read 
-    SESSION_COOKIE_SECURE=False, # allow HTTP for local testing 
-)
-</code></pre>
-<p>The configuration below specifies the frontend origin allowed for HTTP requests. Now you need to access your frontend through the URL "http://127.0.0.1:8000", note that Flask (and the browser's same-origin policy) considers <code>localhost</code> and <code>127.0.0.1</code> as different origins, and hence if you use the URL "http://localhost:8000" the HTTP request will fail the CORS check. </p>
-<pre><code class="language-python"># http://127.0.0.1:8000 is the frontend origin allowed
-# r&quot;/*&quot; matches all backend api endpoints
-# supports_credentials=True tells Flask to send the proper CORS headers so that browsers will include and accept cookies for cross-origin requests
-# altogether: all backend endpoints are configured to allow cross-origin access from http://127.0.0.1:8000.
-CORS(app,
-    resources={r&quot;/*&quot;: {&quot;origins&quot;: &quot;http://127.0.0.1:8000&quot;}},
-    supports_credentials=True)
-</code></pre>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">email</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">password</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Email and password required"</span><span class="p">},</span> <span class="mi">400</span>
+
+    <span class="n">user</span> <span class="o">=</span> <span class="n">get_user_by_email</span><span class="p">(</span><span class="n">email</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">user</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Email doesn't exist. Please register."</span><span class="p">},</span> <span class="mi">404</span>
+
+    <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">password</span> <span class="o">!=</span> <span class="n">password</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Incorrect password."</span><span class="p">},</span> <span class="mi">401</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"success"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Login successful"</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+        <span class="s2">"email"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">,</span>
+        <span class="s2">"gender"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">gender</span><span class="p">,</span>
+        <span class="s2">"favcol"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">favcol</span>
+    <span class="p">}},</span> <span class="mi">200</span>
+</code></pre></div>
 <blockquote>
-<p>Storing user data after the user has logged in</p>
+<p>Format Validation</p>
 </blockquote>
-<p>We add the following to the function <code>login_user</code> on <code>auth_controller.py</code> to store the user data in the backend <code>session</code>.</p>
-<pre><code class="language-python">session.clear() # clears the session for the newly logged in user
-session[&quot;user_name&quot;] = user.name # stores key-value pair &quot;user_name&quot;: user.name in the session object
-session[&quot;user_email&quot;] = user.email # stores key-value pair &quot;user_email&quot;: user.email in the session object
-</code></pre>
+<p>We implement server-side validation for email and password format during registration in <code>auth_controller.py</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_email_valid</span><span class="p">(</span><span class="n">email</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'</span><span class="p">,</span> <span class="n">email</span><span class="p">))</span>
+</code></pre></div>
+<p>The password pattern requires at least one lowercase letter, one uppercase letter, one digit, and one special character (<code>@$#%</code>), and a length between 6 and 20 characters.</p>
 <blockquote>
-<p>Retrieving user identity from the backend <code>session</code></p>
+<p>CORS</p>
 </blockquote>
-<p>We have created a <code>/me</code> endpoint in <code>auth.py</code> which allows HTTP GET requests from the frontend to retrieve the user's identity from the backend <code>session</code>.</p>
-<pre><code class="language-python">@auth_bp.route(&quot;/me&quot;, methods=[&quot;GET&quot;])
-def me():
-    if &quot;user_name&quot; not in session:
-        return jsonify({&quot;status&quot;: &quot;error&quot;, &quot;message&quot;: &quot;Not logged in&quot;}), 401
-    return jsonify({
-        &quot;status&quot;: &quot;success&quot;,
-        &quot;user&quot;: {
-            &quot;name&quot;: session[&quot;user_name&quot;],
-            &quot;email&quot;: session[&quot;user_email&quot;],
-        }
-    }), 200
-</code></pre>
-<p>On the frontend welcome page, once a user is logged in and directed to the welcome page, we confirm the user's identity with the following <code>fetch</code> script.</p>
-<pre><code class="language-javascript">fetch(&quot;http://127.0.0.1:8080/auth/me&quot;, {
-    method: &quot;GET&quot;,
-    credentials: &quot;include&quot;, // include cookies in the request
-})
-</code></pre>
-<blockquote>
-<p>Clear session storage</p>
-</blockquote>
-<p>We also create an api endpoint <code>/logout</code> on <code>auth.py</code>, which clears the backend <code>session</code>.
-This is called by the frontend when a user clicks the logout button.</p>
-<pre><code class="language-python">@auth_bp.route(&quot;/logout&quot;, methods=[&quot;GET&quot;])
-def logout():
-    session.clear()
-    return jsonify({&quot;status&quot;: &quot;success&quot;, &quot;message&quot;: &quot;Logged out successfully&quot;}), 200
-</code></pre>
-<h3 id="dom-manipulation-with-javascript">DOM Manipulation With JavaScript</h3>
-<p>On the welcome page, we display a logout button for logged-in users and a message prompting users to log in if they are not authenticated. This requires different UI for different users. We use JavaScript below to insert the logout button so that it is only rendered for logged-in users.
-- <code>document.createElement</code> creates the <code>button</code> element
-- <code>appendChild</code> appends the logout button to the <code>mainContainer</code> element</p>
-<pre><code class="language-javascript">const logoutBtn = document.createElement(&quot;button&quot;);
-logoutBtn.id = &quot;logoutBtn&quot;;
-logoutBtn.textContent = &quot;Logout&quot;;
-mainContainer.appendChild(logoutBtn);
-</code></pre>
-<h2 id="uml-sequence-diagram">UML Sequence Diagram</h2>
-<p>Now let's visualise how the entire system connects thorugh a sequence diagram. You can refer to the example <a href="https://miro.com/app/board/uXjVGCAiuyA=/?share_link_id=10398528666">Login Sequence Diagram</a> on Miro.</p>
-<p>A sequence diagram is an interaction diagram that emphasizes the time-ordering of messages. It can be used to illustrate particular senarios involving the user interacting with the system. It should include:
-- External actor 
-- Lifeline of all participants
-- Messages
-- Sequence fragments (also called combined fragments, including loops, branches, alternatives)</p>
-<p>For more details on notations, refer to the <a href="https://www.visual-paradigm.com/learning/handbooks/software-design-handbook/sequence-diagram.jsp">Visual Paradiagm Guide</a>.</p>
-<h2 id="summary-of-major-code-changes">Summary of Major Code Changes</h2>
+<p>The frontend and backend use different ports, so the browser treats them as different origins. Cross-Origin Resource Sharing (CORS) allows the backend to accept requests from the frontend origin.</p>
+<div class="highlight"><pre><span></span><code><span class="n">CORS</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">origins</span><span class="o">=</span><span class="p">[</span><span class="s2">"http://127.0.0.1:8000"</span><span class="p">,</span> <span class="s2">"http://localhost:8000"</span><span class="p">])</span>
+</code></pre></div>
+<h2 id="request-flow">Request Flow</h2>
+<div class="highlight"><pre><span></span><code>flowchart BT
+    Database["Database"]
+    DAL["DAL (Model)"]
+    Controller["Controller"]
+    APIEndpoints["API Endpoints"]
+    Frontend["Frontend"]
+
+    Frontend -- "HTTP request" --&gt; APIEndpoints
+    APIEndpoints -- "Route request to controller" --&gt; Controller
+    Controller -- "Invoke business logic &amp; send requests to access/modify data" --&gt; DAL
+    DAL -- "Execute SQL query" --&gt; Database
+    Database -- "Return query results" --&gt; DAL
+    DAL -- "Return data and status" --&gt; Controller
+    Controller -- "Prepare API response" --&gt; APIEndpoints
+    APIEndpoints -- "HTTP response" --&gt; Frontend
+</code></pre></div>
+<h2 id="testing">Testing</h2>
+<p>Separating controllers from routes allows controllers to be tested separately without starting the API server.</p>
+<p>The script <code>backend/tests/test_auth_api.py</code> contains tests for API endpoints. We use <code>unittest</code> and <code>requests</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/register"</span><span class="p">,</span>
+    <span class="n">json</span><span class="o">=</span><span class="n">TEST_USER</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span>
+<span class="p">)</span>
+</code></pre></div>
 <ul>
-<li><code>logout.html</code></li>
-<li><code>register_successful.html</code><ul>
-<li>Confirms registration status after successful student registration</li>
+<li><code>response.status_code</code> gets the status code.</li>
+<li><code>response.text</code> gets the response message.</li>
+<li><code>response.json()</code> parses JSON.</li>
 </ul>
-</li>
-<li><code>welcome.html</code><ul>
-<li>Student page after successful login.</li>
-</ul>
-</li>
-<li><code>app.py</code></li>
-</ul>
-<h2 id="extensions">Extensions</h2>
-<blockquote>
-<p>Server-Side Rendering (SSR)
-Server-side rendering (<a href="https://developer.mozilla.org/en-US/docs/Glossary/SSR">SSR</a>) is the process of generating the HTML of a web page on the server instead of in the browser. 
-The fully rendered page is then sent to the client, which reduces the amount of client-side JavaScript execution. 
-Frameworks such as <a href="https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering">Next.js</a> supports built-in SSR. SEO and performance are also improved because crawlers receive fully rendered HTML.
-Secure webside design considerations
-- HTTPS
-- Input validation &amp; output Encoding
-- Secure cookies
-- Many more ...</p>
-</blockquote>
+<h3 id="testing-flask-sessions">Testing Flask sessions</h3>
+<p>The following illustrative test logs in with an existing user, then requests their identity without sending the session cookie:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_get_session_failure</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">login_response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/login"</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">TEST_USER</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">login_response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/me"</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">401</span><span class="p">)</span>
+</code></pre></div>
+<p>The login succeeds, but these separate <code>requests</code> calls do not automatically share cookies. The <code>/me</code> request therefore has no session cookie and returns <code>401</code>. A browser that has retained the login cookie can send it with a subsequent request to <code>http://127.0.0.1:8080/auth/me</code> and retrieve the user's identity.</p>
+<p>To retain cookies across requests in a test, use <code>requests.Session()</code>. The API tests use this to log in and then access <code>/welcome</code>; their unauthenticated tests request <code>/me</code> or <code>/welcome</code> without a session cookie.</p>
+<p><code>requests</code> is a synchronous HTTP client: <code>requests.post(...)</code> waits for the response before execution continues.</p>
+<h2 id="security-enhancement">Security Enhancement</h2>
+<p>We limit the maximum number of fields in POST requests to prevent abuse or denial-of-service attacks.</p>
+<div class="highlight"><pre><span></span><code><span class="n">MAX_FIELDS</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">before_request</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">limit_request_fields</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"POST"</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">json</span>
+        <span class="k">if</span> <span class="n">data</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_FIELDS</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span>
+                <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"error"</span><span class="p">,</span>
+                <span class="s2">"message"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Too many fields in request. Maximum allowed is </span><span class="si">{</span><span class="n">MAX_FIELDS</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">}),</span> <span class="mi">400</span>
+</code></pre></div>
 
 
 
@@ -987,10 +914,10 @@ Secure webside design considerations
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
