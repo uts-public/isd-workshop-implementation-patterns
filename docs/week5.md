@@ -61,8 +61,6 @@ cursor.execute("""
 conn.commit()
 ```
 
-> Think: How would you design your tests when testing databases? Choices include temporarily or permanently changing the database state.
-
 ## Database Design
 
 ### Primary Key & Foreign Key
@@ -118,13 +116,12 @@ Relationships between tables can be expressed using an Entity-Relationship Diagr
 
 > Many-to-many relationships
 
-For subject enrolment, one student can enrol in multiple subjects, and one subject can have multiple students. Introduce a junction table to store the mappings, with a compound key containing the primary keys of both tables.
+For subject enrolment, one student can enrol in multiple subjects, and one subject can have multiple students. Introduce a junction table to store the mappings.
 
 > Workshop case study
 
-There is a one-to-many relationship between projects and students. A project can have multiple students allocated, and a student can be uniquely assigned to a project. The sample source code creates an `Allocations` table to store unique student-project pairs and can include additional columns, such as a role.
+There is a one-to-many relationship between projects and students. A project can have multiple students allocated, and a student can be uniquely assigned to a project. The sample source code creates an `allocations` table with an `id` primary key and a unique `student` foreign key that references `users(name)`. The `project` column references `projects(name)`.
 
-For simplicity, the admin details are hard-coded in `models/admin.py`, not stored in the database.
 
 ### Data Flow Diagram (DFD)
 

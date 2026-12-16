@@ -126,7 +126,7 @@ Example HTTP Request headers
 
 | <header> | <value> | Description |
 | ----------- | ----------- | ----------- |
-| Host | `http://127.0.0.1:8080` | Specifies the hostname and port number of the target server handling the request. |
+| Host | `127.0.0.1:8080` | Specifies the hostname and port number of the target server handling the request. |
 | Content-Type | `application/json` | Indicates that the request payload is formatted as json. Most commonly used. |
 | Authorization | `Bearer <token>` | Provides a bearer token [^1] used by the server to authenticate the client. `Bearer` is part of the header value string. |
 
@@ -134,7 +134,7 @@ Example HTTP Response headers [^2]
 | <header> | <value> | Description |
 | ----------- | ----------- | ----------- |
 | Content-Type | `text/html`, `application/json` | `text/html` for a string return or `application/json` for a json. |
-| Cotnent-Length | 512 | Specifies the size of the response body. |
+| Content-Length | 512 | Specifies the size of the response body. |
 | Server | SimpleHTTP/0.6 Python/3.12.1 | Identifies the web server software (Python's built-in http.server). |
 | Date | Thu, 22 Jan 2026 01:15:30 GMT | Indicates the date and time at which the response was generated (in GMT). |
 
@@ -159,7 +159,7 @@ More details on [MDN HTTP Response Status Code](https://developer.mozilla.org/en
 
 > Examples
 
-An HTTP request (with cURL) may look like 
+An HTTP request (with cURL) may look like
 ``` bash
 curl -X POST http://127.0.0.1:8080/welcome \
      -H "Content-Type: application/json" \

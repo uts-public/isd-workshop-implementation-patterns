@@ -4,7 +4,7 @@ React is a modern JavaScript library for building user interfaces designed to im
 React allows us to create reusable UI components, making code more modular and maintanable. React attaches its own "virtual DOM" to manage rendering and enable components to be imported and composed.
 React is a library, not a full framework, meaning that we can integrate it gradually into existing projects without having to refactor everything.
 
-> React may not be the optimal choice for simple static websites and does not support SSR.
+> React may not be the optimal choice for simple static websites.
 
 ## Installation & Setup
 
@@ -40,7 +40,7 @@ The `package-lock.json` ensures that everyone installs the exact same package ve
 
 ```
 week11/
-├── frontend/
+├── frontend-react/
 │   ├── src/                  # The source folder that contains most of the source code.
 |   │   ├── main.jsx          # More details provided below.
 │   │   ├── App.jsx           # More details provided below.
@@ -68,6 +68,11 @@ week11/
     * `StrictMode` wraps the app for development checks (detects unsafe lifecycles, deprecated APIs, etc.).
 
 ``` jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './assets/style.css'
+import App from './App.jsx'
+
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <App />
@@ -215,7 +220,7 @@ In React we store project data in state using `const [projects, setProjects] = R
 
 - Used to display a clickable element that navigates.
 - Allows client-side navigation without reloading the page, e.g., navigating between routes within the same React application.
-- Syntax: `import { <Link> } from 'react-router-dom'`
+- Syntax: `import { Link } from 'react-router-dom'`
 
 > Shorthand for Conditional Rendering
 
@@ -236,7 +241,7 @@ const fetchUserRole = async() => {
             credentials: "include"
         });
         const data = await response.json();
-        role = data.user.name;
+        setRole(data.user.name);
     } catch (err) {
         console.error("Failed to fetch role:", err);
     }

@@ -88,9 +88,11 @@ This is the bridge between your frontend and backend:
 
 ```js
 async function loadData() {
-  const response = await fetch("http://127.0.0.1:8080/data");
+  const response = await fetch("http://127.0.0.1:8080/projects/list");
   const data = await response.json();
-  console.log(data);
+  if (data.status === "success") {
+    renderProjects(data.projects);
+  }
 }
 ```
 
@@ -115,22 +117,26 @@ Breakdown:
 Once you have the data, you need to put it on screen. The pattern is **clear, then build**:
 
 ```js
-function renderData(items) {
-  container.innerHTML = "";
+function renderProjects(projects) {
+  const tableBody = document.getElementById("project-table-body");
+  tableBody.innerHTML = "";
 
-  items.forEach(item => {
-    const div = document.createElement("div");
-    div.textContent = item.name;
-    container.appendChild(div);
+  projects.forEach(project => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${project.name}</td>
+      <td>${project.client}</td>
+    `;
+    tableBody.appendChild(row);
   });
 }
 ```
 
 What's happening:
 
-- `container.innerHTML = ""` — wipe whatever was there before
-- `document.createElement("div")` — build a new DOM element in memory
-- `appendChild(div)` — actually attach it to the page
+- `tableBody.innerHTML = ""` — wipe whatever was there before
+- `document.createElement("tr")` — build a new table row in memory
+- `appendChild(row)` — actually attach it to the table body
 
 > **Think about it:** Why do we clear `innerHTML` first?
 >
@@ -147,12 +153,16 @@ What's happening:
 Most interactivity comes from listening to events on inputs:
 
 ```js
-function handleSearch(event) {
-  const value = event.target.value;
-  console.log("User typed:", value);
-}
+const searchInput = document.getElementById("project-search");
 
-searchBox.addEventListener("input", handleSearch);
+searchInput.addEventListener("input", function () {
+  const searchTerm = searchInput.value.toLowerCase();
+  const filteredProjects = allProjects.filter(project =>
+    project.name.toLowerCase().includes(searchTerm) ||
+    project.client.toLowerCase().includes(searchTerm)
+  );
+  renderProjects(filteredProjects);
+});
 ```
 
 > **Think about it:** Where does the `event` parameter come from? You never call `handleSearch(event)` yourself.
@@ -171,7 +181,11 @@ Different users see different things. Admins see admin buttons, regular users do
 
 ```js
 if (role === "admin") {
-  showAdminControls();
+  const createButton = document.createElement("button");
+  createButton.textContent = "Create New Project";
+  createButton.id = "project-create-button";
+  createButton.addEventListener("click", handleCreateProject);
+  dashboard.insertBefore(createButton, searchInput);
 }
 ```
 
@@ -218,8 +232,8 @@ if (role === "admin") { /* ... */ }
 When you change something on the backend (delete, update, create), the frontend doesn't know about it until you tell it to refresh:
 
 ```js
-await performAction();
-await loadData();
+await handleRemoveProject(projectName);
+loadProjects();
 ```
 
 > **Think about it:** What happens if you skip the second line?
@@ -246,33 +260,105 @@ setInterval(loadData, 5000); // every 5 seconds
 
 ## 10. End-to-End Testing
 
-Unit tests check **one function**. End-to-end tests check **the whole user journey**, by actually opening a browser:
+Unit tests check **one function**. End-to-end (E2E) tests check the **whole user journey** by opening a real browser and interacting with the frontend. The Week 10 test suite uses Selenium WebDriver with Chrome to test the registration page.
 
-```python
-from selenium import webdriver
-from selenium.webdriver.common.by import By
+Install Selenium in the virtual environment:
 
-driver = webdriver.Chrome()
-driver.get("http://localhost:8000/page.html")
-
-form = driver.find_element(By.ID, "form")
-form.submit()
+```bash
+pip install selenium
 ```
 
-> **Think about it:** How is this different from unit testing?
->
-> <details><summary>Show answer</summary>
->
-> | Unit test | End-to-end test |
-> |---|---|
-> | Tests one function | Tests the full app |
-> | Fast (milliseconds) | Slow (seconds) |
-> | No browser | Real browser |
-> | Catches logic bugs | Catches integration bugs |
->
-> You want both — unit tests for fast feedback, E2E tests to catch the things unit tests miss.
->
-> </details>
+Create the test file `frontend/tests/e2e/test_register_e2e.py`. Import Selenium and the database helper used to prepare test data:
+
+```python
+import unittest
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.chrome.options import Options
+from backend.models.db_crud import add_user, delete_user
+```
+
+Before each test, `setUp()` removes stale test users and opens Chrome on `http://127.0.0.1:8000/register.html`. It also locates the registration form and its input fields:
+
+```python
+def setUp(self):
+    delete_user(TEST_USER["email"])
+    delete_user(TEST_USER["duplicated_email"])
+
+    self.driver = webdriver.Chrome(options=Options())
+    self.driver.get("http://127.0.0.1:8000/register.html")
+
+    self.form = self.driver.find_element(By.ID, "register-form")
+    self.name_input = self.driver.find_element(By.ID, "name")
+    self.email_input = self.driver.find_element(By.ID, "email")
+    self.password_input = self.driver.find_element(By.ID, "password")
+    self.gender_input = self.driver.find_element(By.ID, "gender")
+    self.favcol_input = self.driver.find_element(By.ID, "favcol")
+    self.tos_checkbox = self.driver.find_element(By.ID, "tos-checkbox")
+```
+
+After each test, `tearDown()` removes test users and closes the browser:
+
+```python
+def tearDown(self):
+    delete_user(TEST_USER["email"])
+    delete_user(TEST_USER["duplicated_email"])
+    self.driver.quit()
+```
+
+For example, the invalid-email test enters values into the form and submits it. Selenium waits for the inline error to become visible before checking its text:
+
+```python
+def test_email_invalid(self):
+    self.tos_checkbox.click()
+    self.name_input.send_keys(TEST_USER["name"])
+    self.email_input.send_keys(TEST_USER["invalid_email"])
+    self.password_input.send_keys(TEST_USER["password"])
+    self.gender_input.send_keys(TEST_USER["gender"])
+    self.favcol_input.send_keys(TEST_USER["favcol"])
+
+    self.form.submit()
+
+    email_error = WebDriverWait(self.driver, 5).until(
+        EC.visibility_of_element_located((By.ID, "email-error"))
+    )
+    self.assertEqual(
+        email_error.text,
+        "Please enter a valid email address."
+    )
+```
+
+The registration test suite covers these user journeys:
+
+- Empty name: submitting the form displays `Please enter all required fields.`
+- Invalid email: submitting the form displays `Please enter a valid email address.`
+- Invalid password: submitting the form displays `Password must contain at least one number, one uppercase letter, one lowercase letter, one special character ($, @, #, %) and be between 6 and 20 characters long.`
+- Terms not accepted: submitting the form displays `You must agree to the Terms of Service.` in a browser alert.
+- Successful registration: submitting valid details redirects to `register-successful.html`.
+- Duplicate email: a user already in the database causes the email error to display `Email already in use. Try logging in instead.`
+
+Because JavaScript and network requests can take time, use `WebDriverWait` instead of immediately reading the result:
+
+```python
+WebDriverWait(self.driver, 5).until(
+    EC.url_contains("register-successful.html")
+)
+```
+
+Start both servers before running the tests:
+
+```bash
+# Terminal 1: serve the frontend
+python -m http.server 8000 --directory frontend
+
+# Terminal 2: run the Flask backend
+python -m backend.app
+
+# Terminal 3: run the E2E test
+python -m unittest frontend.tests.e2e.test_register_e2e
+```
 
 ---
 

@@ -311,7 +311,7 @@
   <span class="md-ellipsis">
     
   
-    Week 3 Cond
+    Week 3 cont.
   
 
     
@@ -772,49 +772,48 @@
 <h1 id="frontend-backend-integration">Frontend-Backend Integration</h1>
 <h2 id="implementation">Implementation</h2>
 <h3 id="sending-http-requests-with-javascript-fetch">Sending HTTP requests with JavaScript fetch</h3>
-<p>The JavaScript <code>fetch</code> allows sending HTTP requests. It is used to enable the frontend to send HTTP requests to backend APIs. </p>
+<p>The JavaScript <code>fetch</code> allows sending HTTP requests. It is used to enable the frontend to send HTTP requests to backend APIs.</p>
 <p>We will demonstrate the use of JavaScript <code>fetch</code> through <code>login.js</code>.
-<code>login.js</code> contains the login form that requests the user to enter email and password. </p>
-<div class="highlight"><pre><span></span><code><span class="cm">/*  use data.status to get HTTP response status (success/error)</span>
-<span class="cm">    use data.message to get the human-readable message from the backend</span>
-
-<span class="cm">    display the HTTP response (error/success) in the frontend</span>
-<span class="cm">*/</span>
-
-<span class="nx">fetch</span><span class="p">(</span><span class="s2">"http://127.0.0.1:8080/auth/login"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<code>login.js</code> contains the login form that requests the user to enter email and password.
+The form submission is handled with <code>addEventListener("submit", ...)</code>. Before sending the request, <code>login.js</code> validates that the fields are not empty and that the email and password formats are valid.</p>
+<div class="highlight"><pre><span></span><code><span class="nx">fetch</span><span class="p">(</span><span class="s2">"http://127.0.0.1:8080/auth/login"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="p">,</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">credentials</span><span class="p">),</span>
-<span class="w">    </span><span class="nx">credentials</span><span class="o">:</span><span class="w"> </span><span class="s2">"include"</span><span class="w"> </span><span class="c1">// ensures browser includes cookies</span>
+<span class="w">    </span><span class="nx">credentials</span><span class="o">:</span><span class="w"> </span><span class="s2">"include"</span><span class="p">,</span><span class="w"> </span><span class="c1">// ensures browser includes and accepts cookies</span>
 <span class="p">})</span>
-<span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">((</span><span class="nx">response</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">())</span>
-<span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">((</span><span class="nx">data</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"success"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">user</span><span class="p">;</span>
-<span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Login successful:"</span><span class="p">,</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">email</span><span class="p">);</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">((</span><span class="nx">response</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">        </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">().</span><span class="nx">then</span><span class="p">((</span><span class="nx">data</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">response</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="p">}))</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">(({</span><span class="w"> </span><span class="nx">response</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"success"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nb">window</span><span class="p">.</span><span class="nx">location</span><span class="p">.</span><span class="nx">href</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"welcome.html"</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">message</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"Email doesn't exist. Please register."</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="c1">// display an inline error if the email is not registered</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">404</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nx">emailError</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"The email address you entered isn't connected to an account."</span><span class="p">;</span>
 <span class="w">            </span><span class="nx">emailError</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">display</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"block"</span><span class="p">;</span>
 <span class="w">            </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"email"</span><span class="p">).</span><span class="nx">focus</span><span class="p">();</span>
-<span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">"Login failed:"</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">message</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"Incorrect password."</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">401</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nx">passwordError</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"The password that you've entered is incorrect."</span><span class="p">;</span>
 <span class="w">            </span><span class="nx">passwordError</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">display</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"block"</span><span class="p">;</span>
 <span class="w">            </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"password"</span><span class="p">).</span><span class="nx">focus</span><span class="p">();</span>
-<span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">"Login failed:"</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">formError</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">message</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">"Login failed. Please try again."</span><span class="p">;</span>
+<span class="w">            </span><span class="nx">formError</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">display</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"block"</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">})</span>
-<span class="w">    </span><span class="c1">// Network / request-level failure (not application error)</span>
-<span class="w">    </span><span class="c1">// Examples:</span>
-<span class="w">    </span><span class="c1">// - server down</span>
-<span class="w">    </span><span class="c1">// - CORS failure</span>
-<span class="w">    </span><span class="c1">// - network disconnected</span>
-<span class="w">    </span><span class="p">.</span><span class="k">catch</span><span class="p">((</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">"Error:"</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">));</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="kc">undefined</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">"Login failed:"</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">formError</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Unable to log in. Please try again."</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">formError</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">display</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"block"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">});</span>
 </code></pre></div>
+<p>The first <code>.then()</code> pairs the HTTP <code>response</code> with the parsed JSON <code>data</code>. <code>response.ok</code> indicates whether the HTTP request was successful, while <code>data.status === "success"</code> identifies the application-level login result. HTTP error statuses such as <code>404</code> and <code>401</code> can then be used to display the appropriate inline error.</p>
+<p><code>fetch</code> does not treat HTTP error statuses as network errors, so the code checks the response status instead of relying only on <code>.catch()</code>. The final rejection handler handles request-level failures such as a server being unavailable, a CORS failure, or a disconnected network.</p>
 <p><code>login.js</code> also validates empty fields and the email and password formats before sending the request.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">isEmailValid</span><span class="p">(</span><span class="nx">email</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">emailPattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sr">/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/</span><span class="p">;</span>
@@ -827,7 +826,7 @@
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="frontend-cookie-backend-session">Frontend Cookie + Backend Session</h3>
-<p>In Week 4, we used frontend <code>sessionStorage</code> to store a user's information after the user has logged in, and pass variables between pages. However, it is not secure because it is fully accessible to JavaScript and offers no built-in access control. Users who control the browser environment can modify <code>sessionStorage</code> values using developer tools. Therefore, <code>sessionStorage</code> is generally used only for non-sensitive UI data. User details stored in the frontend <code>sessionStorage</code> can be stolen upon a successful XSS (cross-site scripting) attack, where the attacker injects JavaScript inside your page that can read from <code>sessionStorage</code>.</p>
+<p>In Week 4, we used frontend <code>sessionStorage</code> to store a user's information after the user has registered, and pass variables between pages. However, it is not secure because it is fully accessible to JavaScript and offers no built-in access control. Users who control the browser environment can modify <code>sessionStorage</code> values using developer tools. Therefore, <code>sessionStorage</code> is generally used only for non-sensitive UI data. User details stored in the frontend <code>sessionStorage</code> can be stolen upon a successful XSS (cross-site scripting) attack, where the attacker injects JavaScript inside your page that can read from <code>sessionStorage</code>.</p>
 <p>One common mitigation strategy is to use the pattern <em>frontend cookie + backend session</em>. 
 We will walk through how it works using the user login example.</p>
 <blockquote>
@@ -883,9 +882,11 @@ We will walk through how it works using the user login example.</p>
 <span class="c1"># r"/*" matches all backend api endpoints</span>
 <span class="c1"># supports_credentials=True tells Flask to send the proper CORS headers so that browsers will include and accept cookies for cross-origin requests</span>
 <span class="c1"># altogether: all backend endpoints are configured to allow cross-origin access from http://127.0.0.1:8000.</span>
-<span class="n">CORS</span><span class="p">(</span><span class="n">app</span><span class="p">,</span>
-    <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="sa">r</span><span class="s2">"/*"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"origins"</span><span class="p">:</span> <span class="s2">"http://127.0.0.1:8000"</span><span class="p">}},</span>
-    <span class="n">supports_credentials</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">CORS</span><span class="p">(</span>
+    <span class="n">app</span><span class="p">,</span>
+    <span class="n">origins</span><span class="o">=</span><span class="p">[</span><span class="s2">"http://127.0.0.1:8000"</span><span class="p">],</span>
+    <span class="n">supports_credentials</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
 
 <span class="n">app</span><span class="o">.</span><span class="n">register_blueprint</span><span class="p">(</span><span class="n">users_bp</span><span class="p">,</span><span class="n">url_prefix</span> <span class="o">=</span> <span class="s2">"/users"</span><span class="p">)</span>
 <span class="n">app</span><span class="o">.</span><span class="n">register_blueprint</span><span class="p">(</span><span class="n">auth_bp</span><span class="p">,</span><span class="n">url_prefix</span> <span class="o">=</span> <span class="s2">"/auth"</span><span class="p">)</span>
@@ -925,8 +926,8 @@ This will be used to control access based on user role and identity in future we
 <blockquote>
 <p>Clear Flask backend session</p>
 </blockquote>
-<p>We also create an api endpoint <code>/logout</code> on <code>auth.py</code>, which clears the backend <code>session</code>.
-This is called by the frontend when a user clicks the logout button from a page.</p>
+<p>We also create an api endpoint <code>/logout</code> on <code>auth.py</code>, which clears the backend <code>session</code>.</p>
+<p>When a logged-in user clicks the <code>Logout</code> button on <code>welcome.html</code>, they are navigated to <code>logout.html</code>. The page loads <code>logout.js</code>, which sends a <code>GET</code> <code>fetch</code> request with <code>credentials: "include"</code> to <code>/auth/logout</code> to clear the Flask backend <code>session</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/logout"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">])</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">logout</span><span class="p">():</span>
     <span class="n">session</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
@@ -965,7 +966,7 @@ This is called by the frontend when a user clicks the logout button from a page.
 <span class="nx">mainContainer</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">logoutBtn</span><span class="p">);</span>
 </code></pre></div>
 <h2 id="uml-sequence-diagram">UML Sequence Diagram</h2>
-<p>Now let's visualise how the entire system connects thorugh a sequence diagram. You can refer to the example <a href="https://miro.com/app/board/uXjVGCAiuyA=/?share_link_id=10398528666">Login Sequence Diagram</a> on Miro.</p>
+<p>Now let's visualise how the entire system connects thorugh a sequence diagram. You can refer to the example <a href="../images/login-uml-sequence-diagram.jpg">Login Sequence Diagram</a>.</p>
 <p>A sequence diagram is an interaction diagram that emphasizes the time-ordering of messages. It can be used to illustrate particular senarios involving the user interacting with the system. It should include:
 - External actor 
 - Lifeline of all participants

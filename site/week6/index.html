@@ -311,7 +311,7 @@
   <span class="md-ellipsis">
     
   
-    Week 3 Cond
+    Week 3 cont.
   
 
     
@@ -707,15 +707,36 @@
 </code></pre></div>
 <p>Place <code>@require_api_key</code> above the endpoint function that needs to be protected.</p>
 <h2 id="unit-testing-for-dal">Unit Testing for DAL</h2>
-<p>Create a test class <code>TestDBCRUD</code> in <code>backend/tests/test_db.py</code>. In <code>setUp()</code> drop the existing <code>users</code> table and create a clean test table. In <code>tearDown()</code> remove test rows.</p>
+<blockquote>
+<p>Think: How would you design your tests when testing databases? Choices include temporarily or permanently changing the database state.</p>
+</blockquote>
+<p>Create a test class <code>TestDBCRUD</code> in <code>backend/tests/test_db.py</code>. In <code>setUp()</code>, drop the existing <code>users</code> table and create a clean test table. In <code>tearDown()</code>, delete all test rows from the table.</p>
 <div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TestDBCRUD</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="o">...</span>
+        <span class="n">conn</span> <span class="o">=</span> <span class="n">get_connection</span><span class="p">()</span>
+        <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+        <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"DROP TABLE IF EXISTS users"</span><span class="p">)</span>
+        <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">            CREATE TABLE users (</span>
+<span class="s2">                id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
+<span class="s2">                name TEXT NOT NULL,</span>
+<span class="s2">                email TEXT NOT NULL UNIQUE,</span>
+<span class="s2">                password TEXT NOT NULL,</span>
+<span class="s2">                gender TEXT,</span>
+<span class="s2">                favcol TEXT</span>
+<span class="s2">            )</span>
+<span class="s2">        """</span><span class="p">)</span>
+        <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+        <span class="n">conn</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="o">...</span>
+        <span class="n">conn</span> <span class="o">=</span> <span class="n">get_connection</span><span class="p">()</span>
+        <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+        <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"DELETE FROM users"</span><span class="p">)</span>
+        <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+        <span class="n">conn</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </code></pre></div>
-<p>The tests cover database connection setup, inserting and retrieving users, duplicate email handling, listing users, updating users, and deleting users.</p>
+<p>The tests cover database connection setup, adding and retrieving a user, duplicate email handling, retrieving all users, updating a user, and deleting a user. Duplicate email insertion raises <code>ValueError</code>, and deleting a user makes <code>get_user_by_email()</code> return <code>None</code>.</p>
 <p>Run the test with <code>python -m unittest backend.tests.test_db</code>.</p>
 
 

@@ -311,7 +311,7 @@
   <span class="md-ellipsis">
     
   
-    Week 3 Cond
+    Week 3 cont.
   
 
     
@@ -1083,9 +1083,11 @@
 <h2 id="3-fetching-data-from-the-backend">3. Fetching Data from the Backend</h2>
 <p>This is the bridge between your frontend and backend:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">loadData</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"http://127.0.0.1:8080/data"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"http://127.0.0.1:8080/projects/list"</span><span class="p">);</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"success"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">renderProjects</span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">projects</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Breakdown:</p>
@@ -1103,21 +1105,25 @@
 <hr />
 <h2 id="4-rendering-data-to-the-ui">4. Rendering Data to the UI</h2>
 <p>Once you have the data, you need to put it on screen. The pattern is <strong>clear, then build</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">renderData</span><span class="p">(</span><span class="nx">items</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">container</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">renderProjects</span><span class="p">(</span><span class="nx">projects</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">tableBody</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"project-table-body"</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">tableBody</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
 
-<span class="w">  </span><span class="nx">items</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">item</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">div</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"div"</span><span class="p">);</span>
-<span class="w">    </span><span class="nx">div</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">item</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span>
-<span class="w">    </span><span class="nx">container</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">div</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">projects</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">project</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"tr"</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">row</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span>
+<span class="sb">      &lt;td&gt;</span><span class="si">${</span><span class="nx">project</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">&lt;/td&gt;</span>
+<span class="sb">      &lt;td&gt;</span><span class="si">${</span><span class="nx">project</span><span class="p">.</span><span class="nx">client</span><span class="si">}</span><span class="sb">&lt;/td&gt;</span>
+<span class="sb">    `</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">tableBody</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">row</span><span class="p">);</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>What's happening:</p>
 <ul>
-<li><code>container.innerHTML = ""</code> — wipe whatever was there before</li>
-<li><code>document.createElement("div")</code> — build a new DOM element in memory</li>
-<li><code>appendChild(div)</code> — actually attach it to the page</li>
+<li><code>tableBody.innerHTML = ""</code> — wipe whatever was there before</li>
+<li><code>document.createElement("tr")</code> — build a new table row in memory</li>
+<li><code>appendChild(row)</code> — actually attach it to the table body</li>
 </ul>
 <blockquote>
 <p><strong>Think about it:</strong> Why do we clear <code>innerHTML</code> first?</p>
@@ -1128,12 +1134,16 @@
 <hr />
 <h2 id="5-handling-user-input">5. Handling User Input</h2>
 <p>Most interactivity comes from listening to events on inputs:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">handleSearch</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"User typed:"</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="p">);</span>
-<span class="p">}</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">searchInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"project-search"</span><span class="p">);</span>
 
-<span class="nx">searchBox</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="nx">handleSearch</span><span class="p">);</span>
+<span class="nx">searchInput</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">searchTerm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">searchInput</span><span class="p">.</span><span class="nx">value</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">filteredProjects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">allProjects</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nx">project</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="nx">project</span><span class="p">.</span><span class="nx">name</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">().</span><span class="nx">includes</span><span class="p">(</span><span class="nx">searchTerm</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
+<span class="w">    </span><span class="nx">project</span><span class="p">.</span><span class="nx">client</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">().</span><span class="nx">includes</span><span class="p">(</span><span class="nx">searchTerm</span><span class="p">)</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="w">  </span><span class="nx">renderProjects</span><span class="p">(</span><span class="nx">filteredProjects</span><span class="p">);</span>
+<span class="p">});</span>
 </code></pre></div>
 <blockquote>
 <p><strong>Think about it:</strong> Where does the <code>event</code> parameter come from? You never call <code>handleSearch(event)</code> yourself.</p>
@@ -1145,7 +1155,11 @@
 <h2 id="6-conditional-ui-rendering">6. Conditional UI Rendering</h2>
 <p>Different users see different things. Admins see admin buttons, regular users don't:</p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">role</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">showAdminControls</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">createButton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"button"</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">createButton</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Create New Project"</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">createButton</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"project-create-button"</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">createButton</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="nx">handleCreateProject</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">dashboard</span><span class="p">.</span><span class="nx">insertBefore</span><span class="p">(</span><span class="nx">createButton</span><span class="p">,</span><span class="w"> </span><span class="nx">searchInput</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <blockquote>
@@ -1175,8 +1189,8 @@
 <hr />
 <h2 id="8-updating-the-ui-after-changes">8. Updating the UI After Changes</h2>
 <p>When you change something on the backend (delete, update, create), the frontend doesn't know about it until you tell it to refresh:</p>
-<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">performAction</span><span class="p">();</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">loadData</span><span class="p">();</span>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">handleRemoveProject</span><span class="p">(</span><span class="nx">projectName</span><span class="p">);</span>
+<span class="nx">loadProjects</span><span class="p">();</span>
 </code></pre></div>
 <blockquote>
 <p><strong>Think about it:</strong> What happens if you skip the second line?</p>
@@ -1192,48 +1206,84 @@
 <p><strong>Use sparingly.</strong> Calling the backend every 5 seconds for every user adds up fast. Only use it when fresh data really matters (live dashboards, chats).</p>
 <hr />
 <h2 id="10-end-to-end-testing">10. End-to-End Testing</h2>
-<p>Unit tests check <strong>one function</strong>. End-to-end tests check <strong>the whole user journey</strong>, by actually opening a browser:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">selenium</span><span class="w"> </span><span class="kn">import</span> <span class="n">webdriver</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.common.by</span><span class="w"> </span><span class="kn">import</span> <span class="n">By</span>
-
-<span class="n">driver</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Chrome</span><span class="p">()</span>
-<span class="n">driver</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"http://localhost:8000/page.html"</span><span class="p">)</span>
-
-<span class="n">form</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="s2">"form"</span><span class="p">)</span>
-<span class="n">form</span><span class="o">.</span><span class="n">submit</span><span class="p">()</span>
+<p>Unit tests check <strong>one function</strong>. End-to-end (E2E) tests check the <strong>whole user journey</strong> by opening a real browser and interacting with the frontend. The Week 10 test suite uses Selenium WebDriver with Chrome to test the registration page.</p>
+<p>Install Selenium in the virtual environment:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>selenium
 </code></pre></div>
-<blockquote>
-<p><strong>Think about it:</strong> How is this different from unit testing?</p>
-<p><details><summary>Show answer</summary></p>
-<table>
-<thead>
-<tr>
-<th>Unit test</th>
-<th>End-to-end test</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Tests one function</td>
-<td>Tests the full app</td>
-</tr>
-<tr>
-<td>Fast (milliseconds)</td>
-<td>Slow (seconds)</td>
-</tr>
-<tr>
-<td>No browser</td>
-<td>Real browser</td>
-</tr>
-<tr>
-<td>Catches logic bugs</td>
-<td>Catches integration bugs</td>
-</tr>
-</tbody>
-</table>
-<p>You want both — unit tests for fast feedback, E2E tests to catch the things unit tests miss.</p>
-</details>
-</blockquote>
+<p>Create the test file <code>frontend/tests/e2e/test_register_e2e.py</code>. Import Selenium and the database helper used to prepare test data:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">selenium</span><span class="w"> </span><span class="kn">import</span> <span class="n">webdriver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.common.by</span><span class="w"> </span><span class="kn">import</span> <span class="n">By</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.support.ui</span><span class="w"> </span><span class="kn">import</span> <span class="n">WebDriverWait</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.support</span><span class="w"> </span><span class="kn">import</span> <span class="n">expected_conditions</span> <span class="k">as</span> <span class="n">EC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.chrome.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">Options</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">backend.models.db_crud</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_user</span><span class="p">,</span> <span class="n">delete_user</span>
+</code></pre></div>
+<p>Before each test, <code>setUp()</code> removes stale test users and opens Chrome on <code>http://127.0.0.1:8000/register.html</code>. It also locates the registration form and its input fields:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">delete_user</span><span class="p">(</span><span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"email"</span><span class="p">])</span>
+    <span class="n">delete_user</span><span class="p">(</span><span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"duplicated_email"</span><span class="p">])</span>
+
+    <span class="bp">self</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Chrome</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">Options</span><span class="p">())</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"http://127.0.0.1:8000/register.html"</span><span class="p">)</span>
+
+    <span class="bp">self</span><span class="o">.</span><span class="n">form</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="s2">"register-form"</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">name_input</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">email_input</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="s2">"email"</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">password_input</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">gender_input</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="s2">"gender"</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">favcol_input</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="s2">"favcol"</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">tos_checkbox</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="s2">"tos-checkbox"</span><span class="p">)</span>
+</code></pre></div>
+<p>After each test, <code>tearDown()</code> removes test users and closes the browser:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">delete_user</span><span class="p">(</span><span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"email"</span><span class="p">])</span>
+    <span class="n">delete_user</span><span class="p">(</span><span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"duplicated_email"</span><span class="p">])</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</code></pre></div>
+<p>For example, the invalid-email test enters values into the form and submits it. Selenium waits for the inline error to become visible before checking its text:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_email_invalid</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">tos_checkbox</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">email_input</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"invalid_email"</span><span class="p">])</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">password_input</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"password"</span><span class="p">])</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">gender_input</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"gender"</span><span class="p">])</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">favcol_input</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"favcol"</span><span class="p">])</span>
+
+    <span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">submit</span><span class="p">()</span>
+
+    <span class="n">email_error</span> <span class="o">=</span> <span class="n">WebDriverWait</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">until</span><span class="p">(</span>
+        <span class="n">EC</span><span class="o">.</span><span class="n">visibility_of_element_located</span><span class="p">((</span><span class="n">By</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="s2">"email-error"</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span>
+        <span class="n">email_error</span><span class="o">.</span><span class="n">text</span><span class="p">,</span>
+        <span class="s2">"Please enter a valid email address."</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p>The registration test suite covers these user journeys:</p>
+<ul>
+<li>Empty name: submitting the form displays <code>Please enter all required fields.</code></li>
+<li>Invalid email: submitting the form displays <code>Please enter a valid email address.</code></li>
+<li>Invalid password: submitting the form displays <code>Password must contain at least one number, one uppercase letter, one lowercase letter, one special character ($, @, #, %) and be between 6 and 20 characters long.</code></li>
+<li>Terms not accepted: submitting the form displays <code>You must agree to the Terms of Service.</code> in a browser alert.</li>
+<li>Successful registration: submitting valid details redirects to <code>register-successful.html</code>.</li>
+<li>Duplicate email: a user already in the database causes the email error to display <code>Email already in use. Try logging in instead.</code></li>
+</ul>
+<p>Because JavaScript and network requests can take time, use <code>WebDriverWait</code> instead of immediately reading the result:</p>
+<div class="highlight"><pre><span></span><code><span class="n">WebDriverWait</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">until</span><span class="p">(</span>
+    <span class="n">EC</span><span class="o">.</span><span class="n">url_contains</span><span class="p">(</span><span class="s2">"register-successful.html"</span><span class="p">)</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Start both servers before running the tests:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Terminal 1: serve the frontend</span>
+python<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--directory<span class="w"> </span>frontend
+
+<span class="c1"># Terminal 2: run the Flask backend</span>
+python<span class="w"> </span>-m<span class="w"> </span>backend.app
+
+<span class="c1"># Terminal 3: run the E2E test</span>
+python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>frontend.tests.e2e.test_register_e2e
+</code></pre></div>
 <hr />
 <h2 id="11-backend-recap">11. Backend Recap</h2>
 <p>A Flask endpoint just maps a URL to a function that returns JSON:</p>

@@ -5,12 +5,6 @@
 ### Introduction to Workshop Case Study
 - Read and analyse the project brief
 
-### Tool for Documentation
-- Miro board - Theories
-- Set up a Miro account with your UTS email
-- Constraints and Risks for agile project management
-- You may create a Miro team for your group assignment
-
 ### User Story
 
 User stories are the basis of agile projects. They are expressed from the end users' perspective and focus on the what not the how. The key attributes of user stories are
@@ -92,8 +86,8 @@ UML class diagram is a foundational tool created specifically for object-oriente
 
 > Diagramming Tools
 
-- Visual Paradiagm (Community Version) (good alignment with UML terms)
-- Other diagramming tools are acceptable
+- We will use [Miro](https://miro.com/) for all our demonstrations. 
+- Other diagramming tools are acceptable.
 
 ## GitHub & GitHub Projects
 - Create GitHub account with your UTS email

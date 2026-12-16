@@ -311,7 +311,7 @@
   <span class="md-ellipsis">
     
   
-    Week 3 Cond
+    Week 3 cont.
   
 
     
@@ -698,45 +698,6 @@
 <p>Installation</p>
 </blockquote>
 <p>Flask supports Python v3.9+. Activate your venv and install Flask into it with <code>$ pip install Flask</code>.</p>
-<blockquote>
-<p>Minimal backend app with no framework</p>
-</blockquote>
-<p>The code snippet below shows how we create a minimal backend with the <code>http.server</code> library only. This enables an API endpoint for a POST request.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">http.server</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseHTTPRequestHandler</span><span class="p">,</span> <span class="n">HTTPServer</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-
-<span class="k">class</span><span class="w"> </span><span class="nc">Handler</span><span class="p">(</span><span class="n">BaseHTTPRequestHandler</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">do_POST</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">==</span> <span class="s2">"/welcome"</span><span class="p">:</span>
-            <span class="n">length</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"Content-Length"</span><span class="p">])</span>
-            <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rfile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">length</span><span class="p">))</span>
-            <span class="n">name</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>
-
-            <span class="bp">self</span><span class="o">.</span><span class="n">send_response</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Content-Type"</span><span class="p">,</span> <span class="s2">"application/json"</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">end_headers</span><span class="p">()</span>
-
-            <span class="bp">self</span><span class="o">.</span><span class="n">wfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-                <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
-                    <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"success"</span><span class="p">,</span>
-                    <span class="s2">"message"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!"</span>
-                <span class="p">})</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
-            <span class="p">)</span>
-
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
-    <span class="n">HTTPServer</span><span class="p">((</span><span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="mi">8080</span><span class="p">),</span> <span class="n">Handler</span><span class="p">)</span><span class="o">.</span><span class="n">serve_forever</span><span class="p">()</span>
-</code></pre></div>
-<p>You subclass <code>BaseHTTPRequestHandler</code> and define methods like <code>do_GET</code> and <code>do_POST</code>. The built-in dispatch mechanism maps HTTP methods to reserved method names:</p>
-<ul>
-<li>GET → <code>do_GET()</code></li>
-<li>POST → <code>do_POST()</code></li>
-<li>PUT → <code>do_PUT()</code></li>
-</ul>
-<p>Handle the request with <code>self.path</code>, <code>self.headers</code>, and <code>self.rfile</code>; construct the response with <code>send_response()</code>, <code>send_header()</code>, <code>end_headers()</code>, and <code>wfile.write()</code>.</p>
-<blockquote>
-<p>Equivalence in Flask</p>
-</blockquote>
-<p>With Flask, the above code becomes:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">request</span>
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
@@ -767,12 +728,6 @@
 <li><code>127.0.0.1</code> and <code>8080</code> specify the network interface and port.</li>
 <li>start the server by running <code>$ python -m backend.app</code></li>
 </ul>
-<p>Dynamic routes can capture values from the URL:</p>
-<div class="highlight"><pre><span></span><code><span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/welcome/&lt;username&gt;"</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">welcome_user</span><span class="p">(</span><span class="n">username</span><span class="p">):</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Welcome, </span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">"</span>
-</code></pre></div>
-<p>Visiting <code>http://127.0.0.1:8080/welcome/yh</code> returns <code>Welcome, yh</code>.</p>
 <blockquote>
 <p>Caveat</p>
 </blockquote>
@@ -780,9 +735,9 @@
 <h2 id="unit-testing">Unit Testing</h2>
 <p>Unit testing is a form of software testing by which isolated source code is tested to validate expected behavior. Unit testing describes tests that are run at the unit level, e.g., a single function, method, class, or small module.</p>
 <blockquote>
-<p>Project bidding [^1]</p>
+<p>Project bidding</p>
 </blockquote>
-<p>Project bidding is a simple algorithm to decide if a student can be assigned to a project. The full implementation is provided in <code>week5/backend/project_bidding.py</code>. The bidding rules are:</p>
+<p>Project bidding is a simple algorithm to decide whether a student can be registered for a project and allocated to one. The implementation is provided in <code>backend/project_bidding.py</code> in Week 4. The bidding rules are:</p>
 <ul>
 <li>Each student (user) has 10 bids and can nominate themselves to 1 project.</li>
 <li>Students submit bids to the technical, communication, and innovation categories.</li>
@@ -790,6 +745,8 @@
 <li>The weighted bids are calculated as the sum of the weighted bids in all categories.</li>
 <li>Each project defines the maximum number of students, with 6 as the default maximum.</li>
 <li>Students are ranked based on their weighted bids and the top X students are placed on a project, where X is at most the project maximum.</li>
+<li>Registering negative bids or bids that exceed the available 10 bids should fail.</li>
+<li>A student who has already registered should not be able to register again.</li>
 </ul>
 <blockquote>
 <p>Python's <code>unittest</code></p>
@@ -797,18 +754,44 @@
 <p>The Python <code>unittest</code> module is a built-in testing framework. Create a test class by extending <code>unittest.TestCase</code>, for example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TestAllocation</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
 </code></pre></div>
+<p>The test class in <code>backend/test_project_bidding.py</code> uses <code>setUp()</code> to create a new in-memory <code>DB</code>, an <code>Admin</code>, three <code>Project</code> objects, and 20 <code>User</code> objects before every test. <code>tearDown()</code> clears the in-memory lists and removes the test references after each test.</p>
+<p>Test methods start with <code>test_</code>. For example, the registration test calls <code>User.register()</code> and compares the result with the expected message:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_registration_success</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">student</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">students</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">student</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"Coorporate Website Redesign"</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">registered</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"Registration successful!"</span><span class="p">)</span>
+</code></pre></div>
+<p>The test for duplicate registration first registers a student and then calls <code>register()</code> again:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_duplicated_registration_fail</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">student</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">students</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">student</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"Coorporate Website Redesign"</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">student</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"Coorporate Website Redesign"</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"You have already registered"</span><span class="p">)</span>
+</code></pre></div>
+<p>The allocation test creates random registrations, calls <code>Admin.allocate()</code> for a project, and verifies that the number of allocations does not exceed the project's <code>max_students</code> value:</p>
+<div class="highlight"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">admin</span><span class="o">.</span><span class="n">allocate</span><span class="p">(</span><span class="n">project_name</span><span class="p">)</span>
+<span class="n">project_allocations</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">get_allocations_by_project_name</span><span class="p">(</span><span class="n">project_name</span><span class="p">)</span>
+<span class="n">project</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">get_project_by_name</span><span class="p">(</span><span class="n">project_name</span><span class="p">)</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">project_allocations</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">project</span><span class="o">.</span><span class="n">max_students</span><span class="p">)</span>
+</code></pre></div>
 <ul>
-<li><code>setUp()</code> runs before each test case.</li>
-<li><code>tearDown()</code> runs after each test case.</li>
-<li>Test methods start with <code>test_</code>.</li>
-<li><code>assertEqual()</code>, <code>assertTrue()</code>, and <code>assertIn()</code> check test results.</li>
-<li>Run tests with <code>python -m unittest discover -s &lt;folder-name&gt;</code> or <code>python -m unittest backend/test_project_bidding.py</code>.</li>
+<li><code>setUp()</code> runs before each test method.</li>
+<li><code>tearDown()</code> runs after each test method.</li>
+<li><code>assertEqual()</code> checks whether two values are equal.</li>
+<li><code>assertTrue()</code> checks whether a condition is true.</li>
+<li>Test files and test classes can use <code>random</code> data, but tests should still assert the expected invariants.</li>
 </ul>
+<p>From the <code>week4/</code> folder, run the test file directly with:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>backend.test_project_bidding
+</code></pre></div>
+<p>You can also discover tests in a folder with:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>backend
+</code></pre></div>
 <blockquote>
 <p>Test coverage</p>
 </blockquote>
 <p>Test coverage depends on risk, business needs, quality, and regulatory requirements. Unit tests should cover core business logic, integration tests should cover key workflows, and end-to-end tests should cover core flows.</p>
-<p>[^1]: Project bidding logic is not fully incorporated in the sample code.</p>
 
 
 

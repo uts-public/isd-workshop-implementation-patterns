@@ -100,17 +100,37 @@ Place `@require_api_key` above the endpoint function that needs to be protected.
 
 ## Unit Testing for DAL
 
-Create a test class `TestDBCRUD` in `backend/tests/test_db.py`. In `setUp()` drop the existing `users` table and create a clean test table. In `tearDown()` remove test rows.
+> Think: How would you design your tests when testing databases? Choices include temporarily or permanently changing the database state.
+
+Create a test class `TestDBCRUD` in `backend/tests/test_db.py`. In `setUp()`, drop the existing `users` table and create a clean test table. In `tearDown()`, delete all test rows from the table.
 
 ``` python
 class TestDBCRUD(unittest.TestCase):
     def setUp(self):
-        ...
+        conn = get_connection()
+        cursor = conn.cursor()
+        cursor.execute("DROP TABLE IF EXISTS users")
+        cursor.execute("""
+            CREATE TABLE users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                password TEXT NOT NULL,
+                gender TEXT,
+                favcol TEXT
+            )
+        """)
+        conn.commit()
+        conn.close()
 
     def tearDown(self):
-        ...
+        conn = get_connection()
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM users")
+        conn.commit()
+        conn.close()
 ```
 
-The tests cover database connection setup, inserting and retrieving users, duplicate email handling, listing users, updating users, and deleting users.
+The tests cover database connection setup, adding and retrieving a user, duplicate email handling, retrieving all users, updating a user, and deleting a user. Duplicate email insertion raises `ValueError`, and deleting a user makes `get_user_by_email()` return `None`.
 
 Run the test with `python -m unittest backend.tests.test_db`.

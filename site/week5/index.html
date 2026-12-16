@@ -311,7 +311,7 @@
   <span class="md-ellipsis">
     
   
-    Week 3 Cond
+    Week 3 cont.
   
 
     
@@ -871,9 +871,6 @@
 <span class="s2">"""</span><span class="p">,</span> <span class="p">(</span><span class="s2">"YH"</span><span class="p">,</span> <span class="s2">"yh@email.com"</span><span class="p">,</span> <span class="s2">"pw"</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">,</span> <span class="s2">"yellow"</span><span class="p">))</span>
 <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
 </code></pre></div>
-<blockquote>
-<p>Think: How would you design your tests when testing databases? Choices include temporarily or permanently changing the database state.</p>
-</blockquote>
 <h2 id="database-design">Database Design</h2>
 <h3 id="primary-key-foreign-key">Primary Key &amp; Foreign Key</h3>
 <p>A primary key uniquely identifies each row in a table; it is <code>UNIQUE</code> and <code>NOT NULL</code>.</p>
@@ -994,12 +991,11 @@
 <blockquote>
 <p>Many-to-many relationships</p>
 </blockquote>
-<p>For subject enrolment, one student can enrol in multiple subjects, and one subject can have multiple students. Introduce a junction table to store the mappings, with a compound key containing the primary keys of both tables.</p>
+<p>For subject enrolment, one student can enrol in multiple subjects, and one subject can have multiple students. Introduce a junction table to store the mappings.</p>
 <blockquote>
 <p>Workshop case study</p>
 </blockquote>
-<p>There is a one-to-many relationship between projects and students. A project can have multiple students allocated, and a student can be uniquely assigned to a project. The sample source code creates an <code>Allocations</code> table to store unique student-project pairs and can include additional columns, such as a role.</p>
-<p>For simplicity, the admin details are hard-coded in <code>models/admin.py</code>, not stored in the database.</p>
+<p>There is a one-to-many relationship between projects and students. A project can have multiple students allocated, and a student can be uniquely assigned to a project. The sample source code creates an <code>allocations</code> table with an <code>id</code> primary key and a unique <code>student</code> foreign key that references <code>users(name)</code>. The <code>project</code> column references <code>projects(name)</code>.</p>
 <h3 id="data-flow-diagram-dfd">Data Flow Diagram (DFD)</h3>
 <p>A DFD illustrates the flow of data in a system. It focuses on processes, data stores, and data flows, not implementation. Use arrows to show the direction of data movement.</p>
 

@@ -441,7 +441,7 @@
   <span class="md-ellipsis">
     
   
-    Week 3 Cond
+    Week 3 cont.
   
 
     
@@ -893,7 +893,7 @@
 <tbody>
 <tr>
 <td>Host</td>
-<td><code>http://127.0.0.1:8080</code></td>
+<td><code>127.0.0.1:8080</code></td>
 <td>Specifies the hostname and port number of the target server handling the request.</td>
 </tr>
 <tr>
@@ -912,7 +912,7 @@
 | <header> | <value> | Description |
 | ----------- | ----------- | ----------- |
 | Content-Type | <code>text/html</code>, <code>application/json</code> | <code>text/html</code> for a string return or <code>application/json</code> for a json. |
-| Cotnent-Length | 512 | Specifies the size of the response body. |
+| Content-Length | 512 | Specifies the size of the response body. |
 | Server | SimpleHTTP/0.6 Python/3.12.1 | Identifies the web server software (Python's built-in http.server). |
 | Date | Thu, 22 Jan 2026 01:15:30 GMT | Indicates the date and time at which the response was generated (in GMT). |</p>
 <p>More details on <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers">HTTP Headers</a>.</p>
@@ -966,7 +966,7 @@
 <blockquote>
 <p>Examples</p>
 </blockquote>
-<p>An HTTP request (with cURL) may look like 
+<p>An HTTP request (with cURL) may look like
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8080/welcome<span class="w"> </span><span class="se">\</span>
 <span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">     </span>-d<span class="w"> </span><span class="s1">'{"name":"TU1"}'</span>

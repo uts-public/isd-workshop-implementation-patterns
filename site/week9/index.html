@@ -311,7 +311,7 @@
   <span class="md-ellipsis">
     
   
-    Week 3 Cond
+    Week 3 cont.
   
 
     
@@ -786,13 +786,16 @@
     <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">password</span> <span class="o">!=</span> <span class="n">password</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Incorrect password."</span><span class="p">},</span> <span class="mi">401</span>
 
+    <span class="n">session</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="n">session</span><span class="p">[</span><span class="s2">"user_name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">name</span>
+    <span class="n">session</span><span class="p">[</span><span class="s2">"user_email"</span><span class="p">]</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span>
+
     <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"success"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Login successful"</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"name"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-        <span class="s2">"email"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">,</span>
-        <span class="s2">"gender"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">gender</span><span class="p">,</span>
-        <span class="s2">"favcol"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">favcol</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="n">session</span><span class="p">[</span><span class="s2">"user_name"</span><span class="p">],</span>
+        <span class="s2">"email"</span><span class="p">:</span> <span class="n">session</span><span class="p">[</span><span class="s2">"user_email"</span><span class="p">]</span>
     <span class="p">}},</span> <span class="mi">200</span>
 </code></pre></div>
+<p>The login controller stores only the user's name and email in the Flask session. It clears any existing session data first, then sets <code>session["user_name"]</code> and <code>session["user_email"]</code>. The login response also returns only the name and email under <code>user</code>; fields such as gender and favourite colour are not stored in the session.</p>
 <blockquote>
 <p>Format Validation</p>
 </blockquote>
@@ -807,7 +810,11 @@
 <p>CORS</p>
 </blockquote>
 <p>The frontend and backend use different ports, so the browser treats them as different origins. Cross-Origin Resource Sharing (CORS) allows the backend to accept requests from the frontend origin.</p>
-<div class="highlight"><pre><span></span><code><span class="n">CORS</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">origins</span><span class="o">=</span><span class="p">[</span><span class="s2">"http://127.0.0.1:8000"</span><span class="p">,</span> <span class="s2">"http://localhost:8000"</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="n">CORS</span><span class="p">(</span>
+    <span class="n">app</span><span class="p">,</span>
+    <span class="n">origins</span><span class="o">=</span><span class="p">[</span><span class="s2">"http://127.0.0.1:8000"</span><span class="p">],</span>
+    <span class="n">supports_credentials</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
 </code></pre></div>
 <h2 id="request-flow">Request Flow</h2>
 <div class="highlight"><pre><span></span><code>flowchart BT
@@ -828,29 +835,78 @@
 </code></pre></div>
 <h2 id="testing">Testing</h2>
 <p>Separating controllers from routes allows controllers to be tested separately without starting the API server.</p>
-<p>The script <code>backend/tests/test_auth_api.py</code> contains tests for API endpoints. We use <code>unittest</code> and <code>requests</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/register"</span><span class="p">,</span>
-    <span class="n">json</span><span class="o">=</span><span class="n">TEST_USER</span><span class="p">,</span>
-    <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span>
-<span class="p">)</span>
+<p>The scripts <code>backend/tests/test_auth_api.py</code> and <code>backend/tests/test_users_api.py</code> contain tests for API endpoints. We use <code>unittest</code> and the <code>requests</code> library to send HTTP requests to the running Flask server:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 </code></pre></div>
 <ul>
 <li><code>response.status_code</code> gets the status code.</li>
 <li><code>response.text</code> gets the response message.</li>
 <li><code>response.json()</code> parses JSON.</li>
+<li><code>requests.Session()</code> preserves cookies across multiple requests.</li>
 </ul>
+<p>For the authentication API tests, <code>BASE_AUTH_URL</code> is <code>http://127.0.0.1:8080/auth</code> and <code>HEADERS</code> specifies <code>Content-Type: application/json</code>. The test class uses <code>setUp()</code> and <code>tearDown()</code> to delete any stale test user before and after each test.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_1_register_user</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/register"</span><span class="p">,</span>
+        <span class="n">json</span><span class="o">=</span><span class="n">TEST_USER</span><span class="p">,</span>
+        <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span>
+    <span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">201</span><span class="p">],</span> <span class="s2">"User registration failed"</span><span class="p">)</span>
+</code></pre></div>
+<p>The login test first registers <code>TEST_USER</code>, then uses a <code>requests.Session()</code> so the Flask session cookie is retained:</p>
+<div class="highlight"><pre><span></span><code><span class="n">register_response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/register"</span><span class="p">,</span>
+    <span class="n">json</span><span class="o">=</span><span class="n">TEST_USER</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span>
+<span class="p">)</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="n">register_response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">201</span><span class="p">])</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"email"</span><span class="p">:</span> <span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"email"</span><span class="p">],</span>
+    <span class="s2">"password"</span><span class="p">:</span> <span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"password"</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="k">with</span> <span class="n">requests</span><span class="o">.</span><span class="n">Session</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/login"</span><span class="p">,</span>
+        <span class="n">json</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span>
+        <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span>
+    <span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+
+    <span class="n">me_response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/me"</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">me_response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span>
+        <span class="n">me_response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"user"</span><span class="p">],</span>
+        <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="s2">"email"</span><span class="p">:</span> <span class="n">TEST_USER</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]}</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p>The same session can also access <code>/auth/welcome</code>. This endpoint uses the email stored in the session and returns <code>Welcome back, &lt;email&gt;!</code>.</p>
+<p>The user API tests use <code>setUp()</code> to remove stale test users and create five test users. <code>tearDown()</code> removes them after the test. They test the list, view, add, and update endpoints. Requests to the protected list endpoint include the API key header <code>x-api-key: admin-secret-key</code>.</p>
 <h3 id="testing-flask-sessions">Testing Flask sessions</h3>
-<p>The following illustrative test logs in with an existing user, then requests their identity without sending the session cookie:</p>
+<p>The session-failure test registers and logs in a user, then uses separate <code>requests</code> calls so that the session cookie is not retained:</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_get_session_failure</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">register_response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/register"</span><span class="p">,</span>
+        <span class="n">json</span><span class="o">=</span><span class="n">TEST_USER</span><span class="p">,</span>
+        <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span>
+    <span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="n">register_response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">201</span><span class="p">])</span>
+
     <span class="n">login_response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/login"</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">TEST_USER</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">login_response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+
     <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_AUTH_URL</span><span class="si">}</span><span class="s2">/me"</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">401</span><span class="p">)</span>
 </code></pre></div>
 <p>The login succeeds, but these separate <code>requests</code> calls do not automatically share cookies. The <code>/me</code> request therefore has no session cookie and returns <code>401</code>. A browser that has retained the login cookie can send it with a subsequent request to <code>http://127.0.0.1:8080/auth/me</code> and retrieve the user's identity.</p>
-<p>To retain cookies across requests in a test, use <code>requests.Session()</code>. The API tests use this to log in and then access <code>/welcome</code>; their unauthenticated tests request <code>/me</code> or <code>/welcome</code> without a session cookie.</p>
+<p>The unauthenticated welcome test also requests <code>/welcome</code> without a session cookie and expects <code>401</code>.</p>
 <p><code>requests</code> is a synchronous HTTP client: <code>requests.post(...)</code> waits for the response before execution continues.</p>
+<p>Start the Flask server before running the API test scripts. From the <code>week9/</code> folder, run:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>backend.tests.test_auth_api
+python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>backend.tests.test_users_api
+</code></pre></div>
 <h2 id="security-enhancement">Security Enhancement</h2>
 <p>We limit the maximum number of fields in POST requests to prevent abuse or denial-of-service attacks.</p>
 <div class="highlight"><pre><span></span><code><span class="n">MAX_FIELDS</span> <span class="o">=</span> <span class="mi">5</span>

@@ -309,7 +309,7 @@
   <span class="md-ellipsis">
     
   
-    Week 3 Cond
+    Week 3 cont.
   
 
     
@@ -894,7 +894,7 @@
 React allows us to create reusable UI components, making code more modular and maintanable. React attaches its own "virtual DOM" to manage rendering and enable components to be imported and composed.
 React is a library, not a full framework, meaning that we can integrate it gradually into existing projects without having to refactor everything.</p>
 <blockquote>
-<p>React may not be the optimal choice for simple static websites and does not support SSR.</p>
+<p>React may not be the optimal choice for simple static websites.</p>
 </blockquote>
 <h2 id="installation-setup">Installation &amp; Setup</h2>
 <h3 id="install-nodejs">Install <a href="https://nodejs.org/en/download">Node.js</a></h3>
@@ -919,7 +919,7 @@ When working on a React project with other developers, you share <code>package.j
 The <code>package-lock.json</code> ensures that everyone installs the exact same package versions, providing consistency across different development environments.</p>
 <h3 id="new-frontend-folder-structure">New frontend folder structure</h3>
 <div class="highlight"><pre><span></span><code>week11/
-├── frontend/
+├── frontend-react/
 │   ├── src/                  # The source folder that contains most of the source code.
 |   │   ├── main.jsx          # More details provided below.
 │   │   ├── App.jsx           # More details provided below.
@@ -950,7 +950,12 @@ The <code>package-lock.json</code> ensures that everyone installs the exact same
 </ul>
 </li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nx">createRoot</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'root'</span><span class="p">)).</span><span class="nx">render</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StrictMode</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'react'</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createRoot</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'react-dom/client'</span>
+<span class="k">import</span><span class="w"> </span><span class="s1">'./assets/style.css'</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">App</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./App.jsx'</span>
+
+<span class="nx">createRoot</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'root'</span><span class="p">)).</span><span class="nx">render</span><span class="p">(</span>
 <span class="w">    </span><span class="p">&lt;</span><span class="nt">StrictMode</span><span class="p">&gt;</span>
 <span class="w">        </span><span class="p">&lt;</span><span class="nt">App</span><span class="w"> </span><span class="p">/&gt;</span>
 <span class="w">    </span><span class="p">&lt;/</span><span class="nt">StrictMode</span><span class="p">&gt;,</span>
@@ -1115,7 +1120,7 @@ The high-level structure of this component is as follow. </p>
 <ul>
 <li>Used to display a clickable element that navigates.</li>
 <li>Allows client-side navigation without reloading the page, e.g., navigating between routes within the same React application.</li>
-<li>Syntax: <code>import { &lt;Link&gt; } from 'react-router-dom'</code></li>
+<li>Syntax: <code>import { Link } from 'react-router-dom'</code></li>
 </ul>
 <blockquote>
 <p>Shorthand for Conditional Rendering</p>
@@ -1133,7 +1138,7 @@ The high-level structure of this component is as follow. </p>
 <span class="w">            </span><span class="nx">credentials</span><span class="o">:</span><span class="w"> </span><span class="s2">"include"</span>
 <span class="w">        </span><span class="p">});</span>
 <span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
-<span class="w">        </span><span class="nx">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">setRole</span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">"Failed to fetch role:"</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>

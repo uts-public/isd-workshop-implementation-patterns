@@ -2,52 +2,53 @@
 
 ## Implementation
 ### Sending HTTP requests with JavaScript fetch
-The JavaScript `fetch` allows sending HTTP requests. It is used to enable the frontend to send HTTP requests to backend APIs. 
+The JavaScript `fetch` allows sending HTTP requests. It is used to enable the frontend to send HTTP requests to backend APIs.
 
 We will demonstrate the use of JavaScript `fetch` through `login.js`.
-`login.js` contains the login form that requests the user to enter email and password. 
+`login.js` contains the login form that requests the user to enter email and password.
+The form submission is handled with `addEventListener("submit", ...)`. Before sending the request, `login.js` validates that the fields are not empty and that the email and password formats are valid.
 
 ``` javascript
-/*  use data.status to get HTTP response status (success/error)
-	use data.message to get the human-readable message from the backend
-
-	display the HTTP response (error/success) in the frontend
-*/
-
 fetch("http://127.0.0.1:8080/auth/login", {
 	method: "POST",
 	headers: {
 		"Content-Type": "application/json",
 	},
 	body: JSON.stringify(credentials),
-	credentials: "include" // ensures browser includes cookies
+	credentials: "include", // ensures browser includes and accepts cookies
 })
-	.then((response) => response.json())
-	.then((data) => {
-		if (data.status === "success") {
-			const user = data.user;
-			console.log("Login successful:", user.name, user.email);
+	.then((response) =>
+		response.json().then((data) => ({ response, data }))
+	)
+	.then(({ response, data }) => {
+		if (response.ok && data.status === "success") {
 			window.location.href = "welcome.html";
-		} else if (data.message === "Email doesn't exist. Please register.") {
-			// display an inline error if the email is not registered
+			return;
+		}
+
+		if (response.status === 404) {
 			emailError.textContent = "The email address you entered isn't connected to an account.";
 			emailError.style.display = "block";
 			document.getElementById("email").focus();
-			console.error("Login failed:", data.message);
-		} else if (data.message === "Incorrect password.") {
+		} else if (response.status === 401) {
 			passwordError.textContent = "The password that you've entered is incorrect.";
 			passwordError.style.display = "block";
 			document.getElementById("password").focus();
-			console.error("Login failed:", data.message);
+		} else {
+			formError.textContent = data.message || "Login failed. Please try again.";
+			formError.style.display = "block";
 		}
 	})
-	// Network / request-level failure (not application error)
-	// Examples:
-    // - server down
-    // - CORS failure
-    // - network disconnected
-	.catch((error) => console.error("Error:", error));
+	.then(undefined, (error) => {
+		console.error("Login failed:", error);
+		formError.textContent = "Unable to log in. Please try again.";
+		formError.style.display = "block";
+	});
 ```
+
+The first `.then()` pairs the HTTP `response` with the parsed JSON `data`. `response.ok` indicates whether the HTTP request was successful, while `data.status === "success"` identifies the application-level login result. HTTP error statuses such as `404` and `401` can then be used to display the appropriate inline error.
+
+`fetch` does not treat HTTP error statuses as network errors, so the code checks the response status instead of relying only on `.catch()`. The final rejection handler handles request-level failures such as a server being unavailable, a CORS failure, or a disconnected network.
 
 `login.js` also validates empty fields and the email and password formats before sending the request.
 
@@ -64,7 +65,7 @@ function isPasswordValid(password) {
 ```
 
 ### Frontend Cookie + Backend Session
-In Week 4, we used frontend `sessionStorage` to store a user's information after the user has logged in, and pass variables between pages. However, it is not secure because it is fully accessible to JavaScript and offers no built-in access control. Users who control the browser environment can modify `sessionStorage` values using developer tools. Therefore, `sessionStorage` is generally used only for non-sensitive UI data. User details stored in the frontend `sessionStorage` can be stolen upon a successful XSS (cross-site scripting) attack, where the attacker injects JavaScript inside your page that can read from `sessionStorage`.
+In Week 4, we used frontend `sessionStorage` to store a user's information after the user has registered, and pass variables between pages. However, it is not secure because it is fully accessible to JavaScript and offers no built-in access control. Users who control the browser environment can modify `sessionStorage` values using developer tools. Therefore, `sessionStorage` is generally used only for non-sensitive UI data. User details stored in the frontend `sessionStorage` can be stolen upon a successful XSS (cross-site scripting) attack, where the attacker injects JavaScript inside your page that can read from `sessionStorage`.
 
 One common mitigation strategy is to use the pattern *frontend cookie + backend session*. 
 We will walk through how it works using the user login example.
@@ -113,9 +114,11 @@ app.config.update(
 # r"/*" matches all backend api endpoints
 # supports_credentials=True tells Flask to send the proper CORS headers so that browsers will include and accept cookies for cross-origin requests
 # altogether: all backend endpoints are configured to allow cross-origin access from http://127.0.0.1:8000.
-CORS(app,
-	resources={r"/*": {"origins": "http://127.0.0.1:8000"}},
-	supports_credentials=True)
+CORS(
+	app,
+	origins=["http://127.0.0.1:8000"],
+	supports_credentials=True
+)
 
 app.register_blueprint(users_bp,url_prefix = "/users")
 app.register_blueprint(auth_bp,url_prefix = "/auth")
@@ -164,7 +167,8 @@ fetch("http://127.0.0.1:8080/auth/me", {
 > Clear Flask backend session
 
 We also create an api endpoint `/logout` on `auth.py`, which clears the backend `session`.
-This is called by the frontend when a user clicks the logout button from a page.
+
+When a logged-in user clicks the `Logout` button on `welcome.html`, they are navigated to `logout.html`. The page loads `logout.js`, which sends a `GET` `fetch` request with `credentials: "include"` to `/auth/logout` to clear the Flask backend `session`.
 
 ``` python
 @auth_bp.route("/logout", methods=["GET"])
@@ -204,7 +208,7 @@ mainContainer.appendChild(logoutBtn);
 ```
 
 ## UML Sequence Diagram
-Now let's visualise how the entire system connects thorugh a sequence diagram. You can refer to the example [Login Sequence Diagram](https://miro.com/app/board/uXjVGCAiuyA=/?share_link_id=10398528666) on Miro.
+Now let's visualise how the entire system connects thorugh a sequence diagram. You can refer to the example [Login Sequence Diagram](images/login-uml-sequence-diagram.jpg).
 
 A sequence diagram is an interaction diagram that emphasizes the time-ordering of messages. It can be used to illustrate particular senarios involving the user interacting with the system. It should include:
 - External actor 

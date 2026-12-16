@@ -28,48 +28,6 @@ In Python, a relative path is resolved relative to the current working directory
 
 Flask supports Python v3.9+. Activate your venv and install Flask into it with `$ pip install Flask`.
 
-> Minimal backend app with no framework
-
-The code snippet below shows how we create a minimal backend with the `http.server` library only. This enables an API endpoint for a POST request.
-
-``` python
-from http.server import BaseHTTPRequestHandler, HTTPServer
-import json
-
-class Handler(BaseHTTPRequestHandler):
-    def do_POST(self):
-        if self.path == "/welcome":
-            length = int(self.headers["Content-Length"])
-            data = json.loads(self.rfile.read(length))
-            name = data.get("name")
-
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-
-            self.wfile.write(
-                json.dumps({
-                    "status": "success",
-                    "message": f"Hello, {name}!"
-                }).encode()
-            )
-
-if __name__ == "__main__":
-    HTTPServer(("127.0.0.1", 8080), Handler).serve_forever()
-```
-
-You subclass `BaseHTTPRequestHandler` and define methods like `do_GET` and `do_POST`. The built-in dispatch mechanism maps HTTP methods to reserved method names:
-
-- GET → `do_GET()`
-- POST → `do_POST()`
-- PUT → `do_PUT()`
-
-Handle the request with `self.path`, `self.headers`, and `self.rfile`; construct the response with `send_response()`, `send_header()`, `end_headers()`, and `wfile.write()`.
-
-> Equivalence in Flask
-
-With Flask, the above code becomes:
-
 ``` python
 from flask import Flask, request
 
@@ -100,16 +58,6 @@ Flask simplifies the coding by:
   - `127.0.0.1` and `8080` specify the network interface and port.
 - start the server by running `$ python -m backend.app`
 
-Dynamic routes can capture values from the URL:
-
-``` python
-@app.route("/welcome/<username>")
-def welcome_user(username):
-    return f"Welcome, {username}"
-```
-
-Visiting `http://127.0.0.1:8080/welcome/yh` returns `Welcome, yh`.
-
 > Caveat
 
 You normally create a GET endpoint to retrieve data. According to the HTTP specification, GET requests should not include a body, and Flask does not reliably process a payload in a GET request. If you need to send a request with a body, use a POST endpoint.
@@ -118,9 +66,9 @@ You normally create a GET endpoint to retrieve data. According to the HTTP speci
 
 Unit testing is a form of software testing by which isolated source code is tested to validate expected behavior. Unit testing describes tests that are run at the unit level, e.g., a single function, method, class, or small module.
 
-> Project bidding [^1]
+> Project bidding
 
-Project bidding is a simple algorithm to decide if a student can be assigned to a project. The full implementation is provided in `week5/backend/project_bidding.py`. The bidding rules are:
+Project bidding is a simple algorithm to decide whether a student can be registered for a project and allocated to one. The implementation is provided in `backend/project_bidding.py` in Week 4. The bidding rules are:
 
 - Each student (user) has 10 bids and can nominate themselves to 1 project.
 - Students submit bids to the technical, communication, and innovation categories.
@@ -128,6 +76,8 @@ Project bidding is a simple algorithm to decide if a student can be assigned to 
 - The weighted bids are calculated as the sum of the weighted bids in all categories.
 - Each project defines the maximum number of students, with 6 as the default maximum.
 - Students are ranked based on their weighted bids and the top X students are placed on a project, where X is at most the project maximum.
+- Registering negative bids or bids that exceed the available 10 bids should fail.
+- A student who has already registered should not be able to register again.
 
 > Python's `unittest`
 
@@ -137,14 +87,55 @@ The Python `unittest` module is a built-in testing framework. Create a test clas
 class TestAllocation(unittest.TestCase):
 ```
 
-- `setUp()` runs before each test case.
-- `tearDown()` runs after each test case.
-- Test methods start with `test_`.
-- `assertEqual()`, `assertTrue()`, and `assertIn()` check test results.
-- Run tests with `python -m unittest discover -s <folder-name>` or `python -m unittest backend/test_project_bidding.py`.
+The test class in `backend/test_project_bidding.py` uses `setUp()` to create a new in-memory `DB`, an `Admin`, three `Project` objects, and 20 `User` objects before every test. `tearDown()` clears the in-memory lists and removes the test references after each test.
+
+Test methods start with `test_`. For example, the registration test calls `User.register()` and compares the result with the expected message:
+
+``` python
+def test_registration_success(self):
+    student = self.students[0]
+    m = student.register("Coorporate Website Redesign", 5, 3, 2)
+    self.assertEqual(student.registered, True)
+    self.assertEqual(m, "Registration successful!")
+```
+
+The test for duplicate registration first registers a student and then calls `register()` again:
+
+``` python
+def test_duplicated_registration_fail(self):
+    student = self.students[0]
+    student.register("Coorporate Website Redesign", 5, 3, 2)
+    m = student.register("Coorporate Website Redesign", 5, 3, 2)
+    self.assertEqual(m, "You have already registered")
+```
+
+The allocation test creates random registrations, calls `Admin.allocate()` for a project, and verifies that the number of allocations does not exceed the project's `max_students` value:
+
+``` python
+self.admin.allocate(project_name)
+project_allocations = self.db.get_allocations_by_project_name(project_name)
+project = self.db.get_project_by_name(project_name)
+self.assertTrue(len(project_allocations) <= project.max_students)
+```
+
+- `setUp()` runs before each test method.
+- `tearDown()` runs after each test method.
+- `assertEqual()` checks whether two values are equal.
+- `assertTrue()` checks whether a condition is true.
+- Test files and test classes can use `random` data, but tests should still assert the expected invariants.
+
+From the `week4/` folder, run the test file directly with:
+
+``` bash
+python -m unittest backend.test_project_bidding
+```
+
+You can also discover tests in a folder with:
+
+``` bash
+python -m unittest discover -s backend
+```
 
 > Test coverage
 
 Test coverage depends on risk, business needs, quality, and regulatory requirements. Unit tests should cover core business logic, integration tests should cover key workflows, and end-to-end tests should cover core flows.
-
-[^1]: Project bidding logic is not fully incorporated in the sample code.
