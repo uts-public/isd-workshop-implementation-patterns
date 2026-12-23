@@ -12,7 +12,7 @@ Modern browsers like Chrome and Firefox can render HTML files. You can double-cl
 
 To serve the files through a local server, run the default Python server:
 
-``` bash
+```bash
 python -m http.server 8000 --directory frontend/
 ```
 
@@ -29,7 +29,7 @@ Run the command in the `weekX/` folder. This command looks for an `index.html` f
 
 The following `index.html` creates a home page with a heading, navigation links, and an image.
 
-``` html
+```html
 <!doctype html>
 <html>
   <head>
@@ -60,7 +60,7 @@ The `<link>` element connects `style.css` to the HTML page.
 
 `style.css` applies the layout and appearance of the pages. For example:
 
-``` css
+```css
 body {
   font-family: Arial, sans-serif;
   background-color: #f5f5f5;
@@ -74,7 +74,7 @@ body {
 
 The `.content-container` class styles the form and page container.
 
-``` css
+```css
 .content-container {
   background: white;
   padding: 30px 40px;
@@ -91,7 +91,7 @@ The same stylesheet also styles navigation links, images, inputs, buttons, and e
 
 `register.html` contains a registration form with fields for email, name, password, gender, favourite colour, and terms of service.
 
-``` html
+```html
 <form id="register-form">
   <input type="text" id="email" name="email" />
   <input type="text" id="name" name="name" />
@@ -106,7 +106,7 @@ The same stylesheet also styles navigation links, images, inputs, buttons, and e
 
 The JavaScript file is loaded at the end of the HTML page:
 
-``` html
+```html
 <script src="register.js"></script>
 ```
 
@@ -147,11 +147,11 @@ Load/unload events:
 
 Events can be mapped to JavaScript through inline event attributes, event properties, or `addEventListener()`.
 
-``` html
+```html
 <button onclick="myFunction()">Register</button>
 ```
 
-``` javascript
+```javascript
 element.onclick = myFunction;
 element.addEventListener("click", myFunction);
 ```
@@ -162,7 +162,7 @@ element.addEventListener("click", myFunction);
 
 `DOMContentLoaded` fires after the DOM content has loaded.
 
-``` javascript
+```javascript
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("register-form");
 
@@ -179,19 +179,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
 ## Passing Data Between Pages
 
-The registered name and email can be stored in the browser's `sessionStorage`.
+The registered name and email can be stored in the browser's `sessionStorage` (see [Week 2](week2.md#cookies-and-browser-storage)).
 
-``` javascript
+```javascript
 const user = { "name": name, "email": email };
 sessionStorage.setItem("user", JSON.stringify(user));
 window.location.href = "welcome.html";
 ```
 
-`sessionStorage` stores data for the current browser session. `JSON.stringify()` converts the user object to a JSON string before storing it.
+`JSON.stringify()` converts the user object to a JSON string before storing it.
 
 On `welcome.html`, the stored user data can be retrieved with:
 
-``` javascript
+```javascript
 const user = JSON.parse(sessionStorage.getItem("user"));
 
 if (user) {
@@ -204,7 +204,7 @@ if (user) {
 
 The logout button clears the stored data and opens `logout.html`.
 
-``` javascript
+```javascript
 logoutButton.addEventListener("click", function () {
   sessionStorage.clear();
   window.location.href = "logout.html";
@@ -213,14 +213,14 @@ logoutButton.addEventListener("click", function () {
 
 Data can also be passed through URL query parameters. This is less suitable for sensitive information because the values are visible in the URL.
 
-``` javascript
+```javascript
 window.location.href =
   `welcome.html?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}`;
 ```
 
 To retrieve the query parameters:
 
-``` javascript
+```javascript
 const params = new URLSearchParams(window.location.search);
 const name = params.get("name");
 const email = params.get("email");
@@ -228,7 +228,7 @@ const email = params.get("email");
 
 ## Use a Hard Reload/Refresh
 
-A hard reload forces the browser to bypass the cache and reload all resources:
+To perform a hard reload (see [Week 2](week2.md#browser-cache)):
 
 - Ctrl + F5
 - Shift + F5

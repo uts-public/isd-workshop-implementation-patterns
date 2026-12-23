@@ -12,11 +12,11 @@ Modelling entities helps ensure consistent formatting across return values and s
 
 We separate `auth.py` and `users.py` into routes and controller modules.
 
-> Routes
+### Routes
 
 Routes expose API endpoints, get data from the request, and format responses as `jsonify(response), status`.
 
-``` python
+```python
 from backend.controllers.auth_controller import login_user
 
 auth_bp = Blueprint("auth", __name__)
@@ -28,11 +28,11 @@ def login():
     return jsonify(response), status
 ```
 
-> Controllers
+### Controllers
 
 Controllers use CRUD functions defined in the DAL and return values in the format `{"status": "<success/error>", "message": "..."}, status_code`.
 
-``` python
+```python
 def login_user(data):
     email = data.get("email")
     password = data.get("password")
@@ -59,11 +59,11 @@ def login_user(data):
 
 The login controller stores only the user's name and email in the Flask session. It clears any existing session data first, then sets `session["user_name"]` and `session["user_email"]`. The login response also returns only the name and email under `user`; fields such as gender and favourite colour are not stored in the session.
 
-> Format Validation
+### Format Validation
 
 We implement server-side validation for email and password format during registration in `auth_controller.py`.
 
-``` python
+```python
 import re
 
 def is_email_valid(email):
@@ -72,11 +72,11 @@ def is_email_valid(email):
 
 The password pattern requires at least one lowercase letter, one uppercase letter, one digit, and one special character (`@$#%`), and a length between 6 and 20 characters.
 
-> CORS
+### CORS
 
-The frontend and backend use different ports, so the browser treats them as different origins. Cross-Origin Resource Sharing (CORS) allows the backend to accept requests from the frontend origin.
+See [Week 2](week2.md#the-client-server-architecture) for an introduction to origins and Cross-Origin Resource Sharing (CORS).
 
-``` python
+```python
 CORS(
     app,
     origins=["http://127.0.0.1:8000"],
@@ -110,7 +110,7 @@ Separating controllers from routes allows controllers to be tested separately wi
 
 The scripts `backend/tests/test_auth_api.py` and `backend/tests/test_users_api.py` contain tests for API endpoints. We use `unittest` and the `requests` library to send HTTP requests to the running Flask server:
 
-``` python
+```python
 import unittest
 import requests
 ```
@@ -122,7 +122,7 @@ import requests
 
 For the authentication API tests, `BASE_AUTH_URL` is `http://127.0.0.1:8080/auth` and `HEADERS` specifies `Content-Type: application/json`. The test class uses `setUp()` and `tearDown()` to delete any stale test user before and after each test.
 
-``` python
+```python
 def test_1_register_user(self):
     response = requests.post(
         f"{BASE_AUTH_URL}/register",
@@ -134,7 +134,7 @@ def test_1_register_user(self):
 
 The login test first registers `TEST_USER`, then uses a `requests.Session()` so the Flask session cookie is retained:
 
-``` python
+```python
 register_response = requests.post(
     f"{BASE_AUTH_URL}/register",
     json=TEST_USER,
@@ -171,7 +171,7 @@ The user API tests use `setUp()` to remove stale test users and create five test
 
 The session-failure test registers and logs in a user, then uses separate `requests` calls so that the session cookie is not retained:
 
-``` python
+```python
 def test_get_session_failure(self):
     register_response = requests.post(
         f"{BASE_AUTH_URL}/register",
@@ -195,7 +195,7 @@ The unauthenticated welcome test also requests `/welcome` without a session cook
 
 Start the Flask server before running the API test scripts. From the `week9/` folder, run:
 
-``` bash
+```bash
 python -m unittest backend.tests.test_auth_api
 python -m unittest backend.tests.test_users_api
 ```
@@ -204,7 +204,7 @@ python -m unittest backend.tests.test_users_api
 
 We limit the maximum number of fields in POST requests to prevent abuse or denial-of-service attacks.
 
-``` python
+```python
 MAX_FIELDS = 5
 
 @app.before_request

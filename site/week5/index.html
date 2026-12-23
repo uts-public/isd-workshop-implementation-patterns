@@ -449,6 +449,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="SQLite">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating a table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -488,6 +505,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Data Types &amp; Constraints">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -499,6 +533,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="No Multi-Valued Fields">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bad-multi-valued-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bad: multi-valued cells
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bad-repeating-column-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bad: repeating column names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#good-only-single-valued-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good: only single-valued cells
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -509,6 +582,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Entity-Relationship Diagram (ERD)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#many-to-many-relationships" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Many-to-many relationships
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workshop-case-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workshop case study
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -729,6 +830,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="SQLite">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating a table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -768,6 +886,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Data Types &amp; Constraints">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -779,6 +914,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="No Multi-Valued Fields">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bad-multi-valued-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bad: multi-valued cells
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bad-repeating-column-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bad: repeating column names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#good-only-single-valued-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good: only single-valued cells
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -789,6 +963,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Entity-Relationship Diagram (ERD)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#many-to-many-relationships" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Many-to-many relationships
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workshop-case-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workshop case study
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -846,9 +1048,7 @@
     <span class="k">return</span> <span class="n">conn</span>
 </code></pre></div>
 <p><code>conn.row_factory = sqlite3.Row</code> returns dictionary-like rows. Fields can be accessed with <code>u["name"]</code> and <code>u["email"]</code>.</p>
-<blockquote>
-<p>Creating a table</p>
-</blockquote>
+<h4 id="creating-a-table">Creating a table</h4>
 <div class="highlight"><pre><span></span><code><span class="n">conn</span> <span class="o">=</span> <span class="n">get_connection</span><span class="p">()</span>
 <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
 <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""</span>
@@ -877,9 +1077,7 @@
 <p>A foreign key links one table to another; it is a column that refers to a primary key in another table.</p>
 <h3 id="data-types-constraints">Data Types &amp; Constraints</h3>
 <p>Data types define what kind of data can go into a column, e.g., <code>INT</code>, <code>VARCHAR/TEXT</code>, <code>DATE</code>, <code>BOOLEAN</code>.</p>
-<blockquote>
-<p>Common constraints</p>
-</blockquote>
+<h4 id="common-constraints">Common constraints</h4>
 <table>
 <thead>
 <tr>
@@ -916,9 +1114,7 @@
 </table>
 <h3 id="no-multi-valued-fields">No Multi-Valued Fields</h3>
 <p>Referred to as <em>First Normal Form (1NF)</em> in database design theory.</p>
-<blockquote>
-<p>Bad: multi-valued cells</p>
-</blockquote>
+<h4 id="bad-multi-valued-cells">Bad: multi-valued cells</h4>
 <table>
 <thead>
 <tr>
@@ -937,9 +1133,7 @@
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Bad: repeating column names</p>
-</blockquote>
+<h4 id="bad-repeating-column-names">Bad: repeating column names</h4>
 <table>
 <thead>
 <tr>
@@ -961,9 +1155,7 @@
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Good: only single-valued cells</p>
-</blockquote>
+<h4 id="good-only-single-valued-cells">Good: only single-valued cells</h4>
 <table>
 <thead>
 <tr>
@@ -988,13 +1180,9 @@
 </table>
 <h3 id="entity-relationship-diagram-erd">Entity-Relationship Diagram (ERD)</h3>
 <p>Relationships between tables can be expressed using an Entity-Relationship Diagram (ERD).</p>
-<blockquote>
-<p>Many-to-many relationships</p>
-</blockquote>
+<h4 id="many-to-many-relationships">Many-to-many relationships</h4>
 <p>For subject enrolment, one student can enrol in multiple subjects, and one subject can have multiple students. Introduce a junction table to store the mappings.</p>
-<blockquote>
-<p>Workshop case study</p>
-</blockquote>
+<h4 id="workshop-case-study">Workshop case study</h4>
 <p>There is a one-to-many relationship between projects and students. A project can have multiple students allocated, and a student can be uniquely assigned to a project. The sample source code creates an <code>allocations</code> table with an <code>id</code> primary key and a unique <code>student</code> foreign key that references <code>users(name)</code>. The <code>project</code> column references <code>projects(name)</code>.</p>
 <h3 id="data-flow-diagram-dfd">Data Flow Diagram (DFD)</h3>
 <p>A DFD illustrates the flow of data in a system. It focuses on processes, data stores, and data flows, not implementation. Use arrows to show the direction of data movement.</p>

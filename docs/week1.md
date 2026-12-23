@@ -17,7 +17,7 @@ User stories are the basis of agile projects. They are expressed from the end us
 - Feature
 - Develop user stories for the workshop case study
 
-> Good user story criteria
+#### Good user story criteria
 
 | Criterium | Description |
 |---|---------|
@@ -55,13 +55,13 @@ UML stands for Unified Modeling Language. It is a standardized, general-purpose 
 
 UML class diagram is a foundational tool created specifically for object-oriented programming (OOP). A UML class diagram uses classes to represent entities or objects in the system, uses relationships and multiplicity to visualize the system structure. It serves as a blueprint for coding.
 
-> Classes
+#### Classes
 
 - Classname: CamelCase
 - Attributes: name, type, visibility (public, protected, private, package)
 - Methods: name, parameters, return type, visibility
 
-> Relationships
+#### Relationships
 
 | Relationship | Description | Illustration | Implementation (Typical) | 
 |---|--------|----------|-------|
@@ -72,7 +72,7 @@ UML class diagram is a foundational tool created specifically for object-oriente
 | Aggregation | Weak "has-a" relationship; parts can live without the whole | Solid line; hollow diamond arrowhead; arrow points to the whole | Independently created objects that are referenced by another class |
 | Composition | Strong "has-a" relationship; parts cannot exist without the whole; whole controls parts' lifecycle | Solid line; filled diamond arrowhead; arrow points to the whole | Objects created and owned by another object, with their lifecycle bound to that object (created and destroyed together) |
 
-> Multiplicity
+#### Multiplicity
 
 | Notation | Meaning |
 |---|--------|
@@ -84,7 +84,7 @@ UML class diagram is a foundational tool created specifically for object-oriente
 | n	| Exactly n |
 | m..n | Between m and n |
 
-> Diagramming Tools
+#### Diagramming Tools
 
 - We will use [Miro](https://miro.com/) for all our demonstrations. 
 - Other diagramming tools are acceptable.

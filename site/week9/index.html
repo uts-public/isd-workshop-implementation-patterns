@@ -518,6 +518,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Separating Controllers From Routes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controllers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#format-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Format Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CORS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -678,6 +728,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Separating Controllers From Routes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controllers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#format-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Format Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CORS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -754,9 +854,7 @@
 <p>Modelling entities helps ensure consistent formatting across return values and supports maintainability as the project evolves.</p>
 <h2 id="separating-controllers-from-routes">Separating Controllers From Routes</h2>
 <p>We separate <code>auth.py</code> and <code>users.py</code> into routes and controller modules.</p>
-<blockquote>
-<p>Routes</p>
-</blockquote>
+<h3 id="routes">Routes</h3>
 <p>Routes expose API endpoints, get data from the request, and format responses as <code>jsonify(response), status</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">backend.controllers.auth_controller</span><span class="w"> </span><span class="kn">import</span> <span class="n">login_user</span>
 
@@ -768,9 +866,7 @@
     <span class="n">response</span><span class="p">,</span> <span class="n">status</span> <span class="o">=</span> <span class="n">login_user</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">response</span><span class="p">),</span> <span class="n">status</span>
 </code></pre></div>
-<blockquote>
-<p>Controllers</p>
-</blockquote>
+<h3 id="controllers">Controllers</h3>
 <p>Controllers use CRUD functions defined in the DAL and return values in the format <code>{"status": "&lt;success/error&gt;", "message": "..."}, status_code</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">login_user</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
     <span class="n">email</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">)</span>
@@ -796,9 +892,7 @@
     <span class="p">}},</span> <span class="mi">200</span>
 </code></pre></div>
 <p>The login controller stores only the user's name and email in the Flask session. It clears any existing session data first, then sets <code>session["user_name"]</code> and <code>session["user_email"]</code>. The login response also returns only the name and email under <code>user</code>; fields such as gender and favourite colour are not stored in the session.</p>
-<blockquote>
-<p>Format Validation</p>
-</blockquote>
+<h3 id="format-validation">Format Validation</h3>
 <p>We implement server-side validation for email and password format during registration in <code>auth_controller.py</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 
@@ -806,10 +900,8 @@
     <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'</span><span class="p">,</span> <span class="n">email</span><span class="p">))</span>
 </code></pre></div>
 <p>The password pattern requires at least one lowercase letter, one uppercase letter, one digit, and one special character (<code>@$#%</code>), and a length between 6 and 20 characters.</p>
-<blockquote>
-<p>CORS</p>
-</blockquote>
-<p>The frontend and backend use different ports, so the browser treats them as different origins. Cross-Origin Resource Sharing (CORS) allows the backend to accept requests from the frontend origin.</p>
+<h3 id="cors">CORS</h3>
+<p>See <a href="../week2/#the-client-server-architecture">Week 2</a> for an introduction to origins and Cross-Origin Resource Sharing (CORS).</p>
 <div class="highlight"><pre><span></span><code><span class="n">CORS</span><span class="p">(</span>
     <span class="n">app</span><span class="p">,</span>
     <span class="n">origins</span><span class="o">=</span><span class="p">[</span><span class="s2">"http://127.0.0.1:8000"</span><span class="p">],</span>

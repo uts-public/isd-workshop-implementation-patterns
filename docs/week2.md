@@ -33,52 +33,57 @@ A Domain Name System (DNS) converts domain names to IP addresses.
 ### Ports and URLs
 
 A full URL structure is: 
-``` ruby
+```ruby
 <protocol (http or https)>://<domain or ip address>:<port>/<path>
 ```
 
-> On `localhost` (for our full-stack development), 
+#### On `localhost` (for our full-stack development)
 - Protocol is `http`.
 - Domain/IP address is (typically) `localhost` or `127.0.0.1`.
 - Port specifies which port to connect to. Some frameworks use default ports if none is specified (e.g., 3000 for React Dev Server, 5000 for Flask).
 - Path specifies the location of a specific resource or page on the server.
 
-> Same-origin (as opposed to cross-origin)
+#### Same-origin (as opposed to cross-origin)
 - Same protocol: `http` or `https`
 - Same domain (host): `localhost`, `127.0.0.1`, etc
 - Same port
 
+#### Cross-Origin Resource Sharing (CORS)
+
+The browser's same-origin policy restricts JavaScript from reading responses from a different origin. CORS allows a server to specify which origins may access its responses using HTTP headers. For example, `http://127.0.0.1:8000` and `http://127.0.0.1:8080` are different origins because their ports differ. See [Week 7](week7.md) and [Week 9](week9.md) for CORS configuration.
+
 ### Explanation
 
-> A Full-Stack Application
+#### A Full-Stack Application
 - Client (Frontend)
-    * Runs in the browser or client application.
-    * Responsible for rendering the user interface, capturing user input, sending requests to the server, and displaying responses from the server.
-    * Doesn't contain business logic or access the database directly.
+    - Runs in the browser or client application.
+    - Even if client code is hosted on a server, it doesn't execute there. The client code renders in the user's web browser.
+    - Responsible for rendering the user interface, capturing user input, sending requests to the server, and displaying responses from the server.
+    - Doesn't contain business logic or access the database directly.
+- Browser
+    - Example correct statement: "When I access the Google website, Google’s servers deliver the frontend resources (HTML, CSS, and JavaScript). These resources are then executed and rendered locally in my browser, where the user interface is displayed and user interactions occur."
 - Server (Backend)
-    * Handles application logic.
-    * Responsible for defining API endpoints (routes), validating user input, enforcing authentication and authorization, implementing business rules, and coordinating data access, etc. 
+    - Handles application logic.
+    - Responsible for defining API endpoints (routes), validating user input, enforcing authentication and authorization, implementing business rules, and coordinating data access, etc.
 - Database
-    * The database stores and manages the application's persistent data.
-    * Examples include SQLite, PostgreSQL, MySQL.
-    * Responsible for storing application data, enforcing data integrity and constraints, executing queries sent by the server, etc.
-- Caveat
-    * Client and server describe roles, not physical machines/technology stacks.
-    * Frontend and backend describe architectural components, and are often tied to implementation and deployment choices.
-    * Even if client code is hosted on a server, it doesn't execute there. The client code renders in the user's web browser.
-    * Example correct statement: "When I access the Google website, Google’s servers deliver the frontend resources (HTML, CSS, and JavaScript). These resources are then executed and rendered locally in my browser, where the user interface is displayed and user interactions occur."
+    - The database stores and manages the application's persistent data.
+    - Examples include SQLite, PostgreSQL, MySQL.
+    - Responsible for storing application data, enforcing data integrity and constraints, executing queries sent by the server, etc.
+- Client/server roles vs frontend/backend
+    - Client and server describe roles, not physical machines/technology stacks.
+    - Frontend and backend describe architectural components, and are often tied to implementation and deployment choices.
 - `localhost`
-    * `localhost` refers to your own computer acting as the server.
-    * Typically resolves to IP address `127.0.0.1`.
-    * Network requests sent to `localhost` never leave your machine.
-    * Typically used for development and testing.
-    * For local development, specify a port number in the URL, e.g., `http://127.0.0.1:<port-number>`, following standard port conventions.
-    * `localhost` != `127.0.0.1` (are considered different origins) in Flask Cross-Origin Resource Sharing (CORS) (more in Week 9)
+    - `localhost` refers to your own computer acting as the server.
+    - Typically resolves to IP address `127.0.0.1`.
+    - Network requests sent to `localhost` never leave your machine.
+    - Typically used for development and testing.
+    - For local development, specify a port number in the URL, e.g., `http://127.0.0.1:<port-number>`, following standard port conventions.
+    - `localhost` and `127.0.0.1` are considered different origins. For example, if the backend allows `http://127.0.0.1:8000` but the frontend is opened at `http://localhost:8000`, the browser sees different origins.
 - Static & Dynamic Content in Browser Rendering
-    * Static content doesn't change per user or request, e.g., HTML content served as-is from the frontend.
-    * Dynamic content changes depending on user, data, or context, e.g., HTML generated by the backend, API responses.
+    - Static content doesn't change per user or request, e.g., HTML content served as-is from the frontend.
+    - Dynamic content changes depending on user, data, or context, e.g., HTML generated by the backend, API responses.
 
-> Client-Server (Frontend-Backend) Communication
+#### Client-Server (Frontend-Backend) Communication
 
 - The client communicates with the server using the HTTP or HTTPS protocol (an application-layer web protocol). 
 - When a user performs an action, such as submitting a form or clicking a button, the client sends an HTTP request to the server. 
@@ -87,28 +92,28 @@ A full URL structure is:
 - The response may contain data, status codes indicating success or failure, and headers. 
 - The server sends this response back to the client, which then updates the user interface accordingly.
 
-> Server-Database Communication
+#### Server-Database Communication
 - The server interacts with the database to create, retrieve, update, or delete (CRUD) data. 
 - This communication typically occurs through database queries, such as SQL statements.
 - The database executes the query and returns the result set or confirmation of the operation. 
 - The server then processes this data and incorporates it into its response to the client.
 - The communication protocol is in general a database protocol, not HTTP.
 
-> API
+#### API
 - Short for Application Programming Interface.
 - Refers to the Interface Between Client and Server in web development.
 - Typically refers to RESTful (Representational State Transfer, an architectural style) APIs using HTTP methods (GET, POST, PUT, DELETE).
 - Provides a contract (between the client and the server) for:
-    * What data can be requested or modified
-    * How requests should be structured
-    * What responses will be returned
+    - What data can be requested or modified
+    - How requests should be structured
+    - What responses will be returned
 - APIs decouple the frontend from the backend, improving maintainability and scalability.
 
 ## HTTP Requests & Responses
 
 Each HTTP method maps to a specific operation, such as creating, reading, updating, or deleting a resource, and an HTTP method must be included with every request to a REST API.
 
-> Common HTTP methods
+### Common HTTP methods
 
 HTTP methods are part of the HTTP specification, which defines their intended semantics, but they are not always strictly enforced by servers or clients. Common usage in RESTful APIs are:
 
@@ -118,7 +123,7 @@ HTTP methods are part of the HTTP specification, which defines their intended se
 - PATCH for updating an existing resource.
 - DELETE for removing data from a database.
 
-> HTTP Headers
+### HTTP Headers
 
 HTTP headers let the client and the server pass additional information with a message in a request or response.
 
@@ -140,7 +145,7 @@ Example HTTP Response headers [^2]
 
 More details on [HTTP Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers).
 
-> Response Status Code
+### Response Status Code
 
 HTTP response status codes indicate whether a specific HTTP request has been successfully completed.
 
@@ -157,19 +162,43 @@ Common status codes
 
 More details on [MDN HTTP Response Status Code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
 
-> Examples
+### Examples
 
 An HTTP request (with cURL) may look like
-``` bash
+```bash
 curl -X POST http://127.0.0.1:8080/welcome \
      -H "Content-Type: application/json" \
      -d '{"name":"TU1"}'
 ```
 
 An HTTP response (in a Python tuple) may look like 
-``` json
+```json
 ({"status":"success", "message": f'Hello, TU1!'}, 200)
 ```
+
+## Browser Developer Tools
+
+Chrome and Firefox are our recommended browsers. Both include developer tools for inspecting and debugging webpages. Open them with `F12` or right-click and select **Inspect**.
+
+- **Elements** (Chrome) / **Inspector** (Firefox): inspect and temporarily change a page's HTML and CSS.
+- **Console**: see JavaScript messages and errors.
+- **Network**: reload the page to inspect requests, responses, status codes, and headers.
+- **Application → Storage** (Chrome) / **Storage** (Firefox): inspect cookies and browser storage.
+
+Changes made to the page in developer tools affect your browser, not the server. Users can inspect and modify frontend content, so security checks must be enforced on the backend.
+
+## Cookies and Browser Storage
+
+- **Cookies** store small pieces of data in the browser. The browser sends matching cookies with HTTP requests, subject to their settings.
+- **`sessionStorage`** stores data for a browser tab's session; to clear **`sessionStorage`**, select **Console** and run `sessionStorage.clear();` or close the tab to end its session. A normal reload does not clear it.
+- **`localStorage`** persists until cleared. Unlike cookies, neither is automatically sent with HTTP requests.
+- JavaScript can access browser storage, so avoid storing sensitive information in it.
+
+See [Week 3](week3-initial-commit.md) for `sessionStorage` and [Week 7](week7.md) for cookies and session security.
+
+## Browser Cache
+
+The browser cache stores copies of resources such as HTML, CSS, and JavaScript so they can be reused instead of downloaded again. Cached files may cause a page to show older changes during development. A hard reload can bypass the browser cache; see [Week 3](week3-initial-commit.md#use-a-hard-reloadrefresh).
 
 ## Web Servers
 

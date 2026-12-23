@@ -16,7 +16,7 @@ SQLite is a lightweight SQL database that does not require a dedicated database 
 
 The Python module `sqlite3` provides methods to connect to a SQLite database, create tables, and perform CRUD operations.
 
-``` python
+```python
 import sqlite3
 import os
 
@@ -31,9 +31,9 @@ def get_connection():
 
 `conn.row_factory = sqlite3.Row` returns dictionary-like rows. Fields can be accessed with `u["name"]` and `u["email"]`.
 
-> Creating a table
+#### Creating a table
 
-``` python
+```python
 conn = get_connection()
 cursor = conn.cursor()
 cursor.execute("""
@@ -53,7 +53,7 @@ conn.commit()
 
 In `db_init.py`, `CREATE TABLE IF NOT EXISTS` creates the table when it does not already exist. `INSERT OR IGNORE` adds initial records without replacing an existing record.
 
-``` python
+```python
 cursor.execute("""
     INSERT OR IGNORE INTO users (name, email, password, gender, favcol)
     VALUES (?, ?, ?, ?, ?)
@@ -73,7 +73,7 @@ A foreign key links one table to another; it is a column that refers to a primar
 
 Data types define what kind of data can go into a column, e.g., `INT`, `VARCHAR/TEXT`, `DATE`, `BOOLEAN`.
 
-> Common constraints
+#### Common constraints
 
 | Constraint | Description |
 |----|----------|
@@ -88,21 +88,21 @@ Data types define what kind of data can go into a column, e.g., `INT`, `VARCHAR/
 
 Referred to as *First Normal Form (1NF)* in database design theory.
 
-> Bad: multi-valued cells
+#### Bad: multi-valued cells
 
 | Student | Subjects |
 |---|---------|
 | Alice | Math, Science |
 | Bob | English |
 
-> Bad: repeating column names
+#### Bad: repeating column names
 
 | Student | Subject1 | Subject2 |
 |---|-------|-------|
 | Alice | Math | Science |
 | Bob | English | Literature |
 
-> Good: only single-valued cells
+#### Good: only single-valued cells
 
 | Student | Subject |
 |---|-------|
@@ -114,11 +114,11 @@ Referred to as *First Normal Form (1NF)* in database design theory.
 
 Relationships between tables can be expressed using an Entity-Relationship Diagram (ERD).
 
-> Many-to-many relationships
+#### Many-to-many relationships
 
 For subject enrolment, one student can enrol in multiple subjects, and one subject can have multiple students. Introduce a junction table to store the mappings.
 
-> Workshop case study
+#### Workshop case study
 
 There is a one-to-many relationship between projects and students. A project can have multiple students allocated, and a student can be uniquely assigned to a project. The sample source code creates an `allocations` table with an `id` primary key and a unique `student` foreign key that references `users(name)`. The `project` column references `projects(name)`.
 

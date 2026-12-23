@@ -1,6 +1,6 @@
 # Connecting Backend to the Database
 
-> Model-View-Controller (MVC)
+## Model-View-Controller (MVC)
 
 MVC is an architectural pattern commonly used to enable modular designs and enforce separation of concerns.
 
@@ -10,11 +10,11 @@ MVC is an architectural pattern commonly used to enable modular designs and enfo
 
 In ISD, we use a hybrid frontend-backend MVC, with the frontend serving as the View.
 
-> Data Access Layer (DAL)
+## Data Access Layer (DAL)
 
 We introduce a manual DAL as part of the Model, implemented in `db_crud.py`. The DAL handles database connections, queries, commands, and mapping database records to application data structures.
 
-``` python
+```python
 def add_user(name, email, password, gender, favcol):
     conn = get_connection()
     cursor = conn.cursor()
@@ -34,17 +34,17 @@ If a queried user does not exist, `fetchone()` returns `None`, and `fetchall()` 
 
 Note that we pass raw SQL queries directly, so this manual DAL is not an ORM.
 
-> Flask Blueprints
+## Flask Blueprints
 
 Flask Blueprints help organize routes into modular, reusable components. Add an empty `__init__.py` file to `backend/` to turn it into an importable Python package.
 
-``` bash
+```bash
 python -m backend.app
 ```
 
 Import the Blueprints in `app.py`:
 
-``` python
+```python
 from backend.routes.users import users_bp
 from backend.routes.auth import auth_bp
 
@@ -54,11 +54,11 @@ app.register_blueprint(auth_bp, url_prefix="/auth")
 
 `auth.py` manages authentication, while `users.py` manages user information, primarily for the system admin.
 
-> Endpoint function
+## Endpoint function
 
 An endpoint defines a URL and HTTP method. The endpoint function defines the behavior.
 
-``` python
+```python
 @auth_bp.route("/login", methods=["POST"])
 def login():
     data = request.json
@@ -75,15 +75,15 @@ def login():
 
 The response values use a unified format:
 
-``` python
+```python
 {"status": "error" | "success", "message": "..."}, status_code
 ```
 
-> API Key
+## API Key
 
 User management is primarily relevant to the admin. We restrict access with an API key known only to the authorized user.
 
-``` python
+```python
 ADMIN_API_KEY = "admin-secret-key"
 
 def require_api_key(f):
@@ -104,7 +104,7 @@ Place `@require_api_key` above the endpoint function that needs to be protected.
 
 Create a test class `TestDBCRUD` in `backend/tests/test_db.py`. In `setUp()`, drop the existing `users` table and create a clean test table. In `tearDown()`, delete all test rows from the table.
 
-``` python
+```python
 class TestDBCRUD(unittest.TestCase):
     def setUp(self):
         conn = get_connection()

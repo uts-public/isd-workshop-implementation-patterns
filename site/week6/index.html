@@ -445,6 +445,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#model-view-controller-mvc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model-View-Controller (MVC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-access-layer-dal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Access Layer (DAL)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flask-blueprints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flask Blueprints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endpoint-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endpoint function
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unit-testing-for-dal" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -598,6 +653,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#model-view-controller-mvc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model-View-Controller (MVC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-access-layer-dal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Access Layer (DAL)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flask-blueprints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flask Blueprints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endpoint-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endpoint function
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unit-testing-for-dal" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -626,9 +736,7 @@
 
 
 <h1 id="connecting-backend-to-the-database">Connecting Backend to the Database</h1>
-<blockquote>
-<p>Model-View-Controller (MVC)</p>
-</blockquote>
+<h2 id="model-view-controller-mvc">Model-View-Controller (MVC)</h2>
 <p>MVC is an architectural pattern commonly used to enable modular designs and enforce separation of concerns.</p>
 <ul>
 <li>View is the interface that presents information to and accepts it from the user.</li>
@@ -636,9 +744,7 @@
 <li>Controller orchestrates requests from the View to the Model and determines how responses are rendered.</li>
 </ul>
 <p>In ISD, we use a hybrid frontend-backend MVC, with the frontend serving as the View.</p>
-<blockquote>
-<p>Data Access Layer (DAL)</p>
-</blockquote>
+<h2 id="data-access-layer-dal">Data Access Layer (DAL)</h2>
 <p>We introduce a manual DAL as part of the Model, implemented in <code>db_crud.py</code>. The DAL handles database connections, queries, commands, and mapping database records to application data structures.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_user</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">email</span><span class="p">,</span> <span class="n">password</span><span class="p">,</span> <span class="n">gender</span><span class="p">,</span> <span class="n">favcol</span><span class="p">):</span>
     <span class="n">conn</span> <span class="o">=</span> <span class="n">get_connection</span><span class="p">()</span>
@@ -656,9 +762,7 @@
 </code></pre></div>
 <p>If a queried user does not exist, <code>fetchone()</code> returns <code>None</code>, and <code>fetchall()</code> returns an empty list.</p>
 <p>Note that we pass raw SQL queries directly, so this manual DAL is not an ORM.</p>
-<blockquote>
-<p>Flask Blueprints</p>
-</blockquote>
+<h2 id="flask-blueprints">Flask Blueprints</h2>
 <p>Flask Blueprints help organize routes into modular, reusable components. Add an empty <code>__init__.py</code> file to <code>backend/</code> to turn it into an importable Python package.</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>backend.app
 </code></pre></div>
@@ -670,9 +774,7 @@
 <span class="n">app</span><span class="o">.</span><span class="n">register_blueprint</span><span class="p">(</span><span class="n">auth_bp</span><span class="p">,</span> <span class="n">url_prefix</span><span class="o">=</span><span class="s2">"/auth"</span><span class="p">)</span>
 </code></pre></div>
 <p><code>auth.py</code> manages authentication, while <code>users.py</code> manages user information, primarily for the system admin.</p>
-<blockquote>
-<p>Endpoint function</p>
-</blockquote>
+<h2 id="endpoint-function">Endpoint function</h2>
 <p>An endpoint defines a URL and HTTP method. The endpoint function defines the behavior.</p>
 <div class="highlight"><pre><span></span><code><span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/login"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">])</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">():</span>
@@ -690,9 +792,7 @@
 <p>The response values use a unified format:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"error"</span> <span class="o">|</span> <span class="s2">"success"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"..."</span><span class="p">},</span> <span class="n">status_code</span>
 </code></pre></div>
-<blockquote>
-<p>API Key</p>
-</blockquote>
+<h2 id="api-key">API Key</h2>
 <p>User management is primarily relevant to the admin. We restrict access with an API key known only to the authorized user.</p>
 <div class="highlight"><pre><span></span><code><span class="n">ADMIN_API_KEY</span> <span class="o">=</span> <span class="s2">"admin-secret-key"</span>
 

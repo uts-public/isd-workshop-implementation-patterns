@@ -12,7 +12,6 @@ By the end, you'll be able to:
 
 > **How to use this guide:** Read each section, run the code yourself, and try the *Think about it* questions before peeking at the answers. Don't just copy — type it out.
 
----
 
 ## What You Should Already Know
 
@@ -25,9 +24,8 @@ Before starting, you should be comfortable with:
 
 If any of these feel shaky, go back and review **Week 2** before continuing.
 
----
 
-## 1. The Big Picture
+## The Big Picture
 
 Every modern web app follows roughly the same flow:
 
@@ -37,17 +35,10 @@ User Action → JavaScript → fetch() → Backend (Flask) → Database → Resp
 
 Each arrow is a step where things can go wrong, so it pays to know exactly which piece is doing what.
 
-> **Think about it:** Where does JavaScript run? Where does Python run?
->
-> <details><summary>Show answer</summary>
->
-> JavaScript runs **in the user's browser** (client-side). Python/Flask runs **on the server** (your laptop, or a deployed machine). They communicate over HTTP.
->
-> </details>
+For a refresher on the browser, frontend, and backend, see [Week 2](week2.md).
 
----
 
-## 2. Frontend Code Structure
+## Frontend Code Structure
 
 When your `script.js` grows past ~50 lines, you'll want to split it into three clear sections:
 
@@ -80,9 +71,8 @@ Why three groups?
 >
 > </details>
 
----
 
-## 3. Fetching Data from the Backend
+## Fetching Data from the Backend
 
 This is the bridge between your frontend and backend:
 
@@ -110,9 +100,8 @@ Breakdown:
 >
 > </details>
 
----
 
-## 4. Rendering Data to the UI
+## Rendering Data to the UI
 
 Once you have the data, you need to put it on screen. The pattern is **clear, then build**:
 
@@ -146,9 +135,8 @@ What's happening:
 >
 > </details>
 
----
 
-## 5. Handling User Input
+## Handling User Input
 
 Most interactivity comes from listening to events on inputs:
 
@@ -173,9 +161,8 @@ searchInput.addEventListener("input", function () {
 >
 > </details>
 
----
 
-## 6. Conditional UI Rendering
+## Conditional UI Rendering
 
 Different users see different things. Admins see admin buttons, regular users don't:
 
@@ -193,13 +180,12 @@ if (role === "admin") {
 >
 > <details><summary>Show answer</summary>
 >
-> **No.** Anyone can open DevTools and unhide the button, or just hit the admin endpoint directly with `fetch()`. Frontend hiding is for *user experience*, not *security*. Real security must be enforced on the **backend** by checking the user's role on every request.
+> **No.** Anyone can open DevTools and unhide the button, or just hit the admin endpoint directly with `fetch()`. Frontend hiding is for *user experience*, not *security*. The backend must check the user's role on every request. See [Week 2](week2.md#browser-developer-tools) for browser developer tools and security.
 >
 > </details>
 
----
 
-## 7. Async Gotchas (Race Conditions)
+## Async Gotchas (Race Conditions)
 
 Here's a bug that catches almost everyone the first time:
 
@@ -225,9 +211,8 @@ if (role === "admin") { /* ... */ }
 >
 > </details>
 
----
 
-## 8. Updating the UI After Changes
+## Updating the UI After Changes
 
 When you change something on the backend (delete, update, create), the frontend doesn't know about it until you tell it to refresh:
 
@@ -244,9 +229,8 @@ loadProjects();
 >
 > </details>
 
----
 
-## 9. Optional — Auto Refresh
+## Optional — Auto Refresh
 
 If you want the UI to keep itself up to date without the user clicking anything:
 
@@ -256,9 +240,8 @@ setInterval(loadData, 5000); // every 5 seconds
 
 **Use sparingly.** Calling the backend every 5 seconds for every user adds up fast. Only use it when fresh data really matters (live dashboards, chats).
 
----
 
-## 10. End-to-End Testing
+## End-to-End Testing
 
 Unit tests check **one function**. End-to-end (E2E) tests check the **whole user journey** by opening a real browser and interacting with the frontend. The Week 10 test suite uses Selenium WebDriver with Chrome to test the registration page.
 
@@ -360,9 +343,8 @@ python -m backend.app
 python -m unittest frontend.tests.e2e.test_register_e2e
 ```
 
----
 
-## 11. Backend Recap
+## Backend Recap
 
 A Flask endpoint just maps a URL to a function that returns JSON:
 
@@ -380,9 +362,8 @@ def get_data():
 >
 > </details>
 
----
 
-## 12. Database Interaction
+## Database Interaction
 
 Reading from the database:
 
@@ -402,9 +383,8 @@ Three steps every time: **connect → query → close**.
 >
 > </details>
 
----
 
-## 13. Running the Full System
+## Running the Full System
 
 Open **two terminals** — one for backend, one for frontend.
 
@@ -437,9 +417,8 @@ http://127.0.0.1:8000
 >
 > </details>
 
----
 
-## 14. Try It Yourself
+## Try It Yourself
 
 Now build a small feature using everything above. Aim to:
 
@@ -450,9 +429,8 @@ Now build a small feature using everything above. Aim to:
 
 Got stuck? Go back to the section that covers that step. Don't ask for help until you've tried for at least 15 minutes — debugging *is* the lesson.
 
----
 
-## 15. Common Mistakes to Watch For
+## Common Mistakes to Watch For
 
 These are the bugs we see every single semester:
 
@@ -463,9 +441,8 @@ These are the bugs we see every single semester:
 - Wrong port number in the `fetch()` URL (frontend is 8000, backend is 8080)
 - Forgetting `CORS(app)` on the Flask side → browser blocks the request
 
----
 
-## 16. Recap
+## Recap
 
 So, what did you build?
 
@@ -474,7 +451,6 @@ So, what did you build?
 - A **two-way connection** between them via `fetch()`
 - A **real-time UI** that responds to user actions
 
----
 
 ## Final Takeaway
 

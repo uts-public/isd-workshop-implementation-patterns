@@ -676,6 +676,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Common React Syntax Patterns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#event-handling-and-parameter-passing-in-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event Handling and Parameter Passing in React
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-react-link-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The React &lt;Link&gt; Component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shorthand-for-conditional-rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shorthand for Conditional Rendering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arrow-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arrow Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -853,6 +903,56 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Common React Syntax Patterns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#event-handling-and-parameter-passing-in-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event Handling and Parameter Passing in React
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-react-link-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The React &lt;Link&gt; Component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shorthand-for-conditional-rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shorthand for Conditional Rendering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arrow-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arrow Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -1107,30 +1207,22 @@ The high-level structure of this component is as follow. </p>
 - <code>loadProjects</code> once on component mount inside <code>useEffect</code> 
 - The UI is then rendered declaratively in JSX by mapping over projects to display them in a table.</p>
 <h3 id="common-react-syntax-patterns">Common React Syntax Patterns</h3>
-<blockquote>
-<p>Event Handling and Parameter Passing in React</p>
-</blockquote>
+<h4 id="event-handling-and-parameter-passing-in-react">Event Handling and Parameter Passing in React</h4>
 <ul>
 <li>React only passes events (automatically) in direct handler assignment <code>onClick={handleViewProject}</code></li>
 <li>If you need both event + data, you must explicitly pass the event: `onClick={(e) =&gt; handleViewProject(project, e)}</li>
 </ul>
-<blockquote>
-<p>The React <code>&lt;Link&gt;</code> Component</p>
-</blockquote>
+<h4 id="the-react-link-component">The React <code>&lt;Link&gt;</code> Component</h4>
 <ul>
 <li>Used to display a clickable element that navigates.</li>
 <li>Allows client-side navigation without reloading the page, e.g., navigating between routes within the same React application.</li>
 <li>Syntax: <code>import { Link } from 'react-router-dom'</code></li>
 </ul>
-<blockquote>
-<p>Shorthand for Conditional Rendering</p>
-</blockquote>
+<h4 id="shorthand-for-conditional-rendering">Shorthand for Conditional Rendering</h4>
 <p>Use <code>{showLoginLink &amp;&amp; &lt;Link to='/Login'&gt;Already have an account? Login here&lt;/Link&gt;}</code> for conditional rendering (only "if", no "else").</p>
 <p>Use <code>{showLoginLink ? &lt;Link to="/first"&gt;first link&lt;/Link&gt; : &lt;Link to="/second"&gt;second link&lt;/Link&gt;}</code> for <code>if...else...</code></p>
 <p>React evaluates the expression inside <code>{}</code>, while the shorthand syntax is provided by JavaScript.</p>
-<blockquote>
-<p>Arrow Functions</p>
-</blockquote>
+<h4 id="arrow-functions">Arrow Functions</h4>
 <p>Arrow functions are common in React. You may re-write the event handlers and API functions with the arrow function syntax illustrated below.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">fetchUserRole</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
@@ -1152,7 +1244,7 @@ The high-level structure of this component is as follow. </p>
 </ul>
 </li>
 <li>The entire returned JSX must be wrapped in a single root element (commonly a <code>&lt;div&gt;</code> or <code>&lt;&gt;...&lt;/&gt;</code> fragment).</li>
-<li>The returned element look like HTML (DOM element), but it is actually a React element. <ul>
+<li>The returned element look like HTML (DOM element), but it is actually a React element.<ul>
 <li><code>return &lt;h1&gt;Hello&lt;/h1&gt;;</code> is transformed by the build tool Vite into something like <code>return React.createElement("h1", null, "Hello");</code></li>
 </ul>
 </li>

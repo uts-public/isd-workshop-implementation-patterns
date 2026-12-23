@@ -948,12 +948,12 @@
 </code></pre></div>
 <p><code>event.preventDefault()</code> stops the form from automatically submitting and reloading the page.</p>
 <h2 id="passing-data-between-pages">Passing Data Between Pages</h2>
-<p>The registered name and email can be stored in the browser's <code>sessionStorage</code>.</p>
+<p>The registered name and email can be stored in the browser's <code>sessionStorage</code> (see <a href="../week2/#cookies-and-browser-storage">Week 2</a>).</p>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="s2">"email"</span><span class="o">:</span><span class="w"> </span><span class="nx">email</span><span class="w"> </span><span class="p">};</span>
 <span class="nx">sessionStorage</span><span class="p">.</span><span class="nx">setItem</span><span class="p">(</span><span class="s2">"user"</span><span class="p">,</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">user</span><span class="p">));</span>
 <span class="nb">window</span><span class="p">.</span><span class="nx">location</span><span class="p">.</span><span class="nx">href</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"welcome.html"</span><span class="p">;</span>
 </code></pre></div>
-<p><code>sessionStorage</code> stores data for the current browser session. <code>JSON.stringify()</code> converts the user object to a JSON string before storing it.</p>
+<p><code>JSON.stringify()</code> converts the user object to a JSON string before storing it.</p>
 <p>On <code>welcome.html</code>, the stored user data can be retrieved with:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">sessionStorage</span><span class="p">.</span><span class="nx">getItem</span><span class="p">(</span><span class="s2">"user"</span><span class="p">));</span>
 
@@ -980,7 +980,7 @@
 <span class="kd">const</span><span class="w"> </span><span class="nx">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">params</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">);</span>
 </code></pre></div>
 <h2 id="use-a-hard-reloadrefresh">Use a Hard Reload/Refresh</h2>
-<p>A hard reload forces the browser to bypass the cache and reload all resources:</p>
+<p>To perform a hard reload (see <a href="../week2/#browser-cache">Week 2</a>):</p>
 <ul>
 <li>Ctrl + F5</li>
 <li>Shift + F5</li>
